@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-11-30",
+    "version": 1,
+    "title": "LS AX 리포트 - 암환자 입원비와 의료비 지원, 복용약 확인",
+    "path": "/reports/daily/ls-ax-2026-11-30.html",
+    "sha256": "1038657afe52b2c06be4b45481e91f5f500b995beaac640fee851ef98276f903"
+  },
+  {
+    "date": "2026-11-23",
+    "version": 1,
+    "title": "LS AX 리포트 - 첫 방문 진료기록 준비와 당뇨 동반 항암 환자 식사",
+    "path": "/reports/daily/ls-ax-2026-11-23.html",
+    "sha256": "978790cd4f36e076a4f9ca5948d3f6c416905f10b3f18d598c9bf9909e818d94"
+  },
+  {
+    "date": "2026-11-20",
+    "version": 1,
+    "title": "LS AX 리포트 - 항암 탈모·림프부종 지원과 실손 청구·입원 상담 개선",
+    "path": "/reports/daily/ls-ax-2026-11-20.html",
+    "sha256": "d80687f486104e8a733dc68aee12f6cbfcd896fdc40d63103cb921d1cb15d704"
+  },
+  {
     "date": "2026-11-18",
     "version": 1,
     "title": "LS AX 리포트 - 병동 이동·재활과 B형간염 재활성화 예방",

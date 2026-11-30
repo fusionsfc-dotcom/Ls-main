@@ -20,6 +20,74 @@ export interface InsightItem {
 
 export const insightsData: InsightItem[] = [
   {
+    "domain": "healthcare",
+    "medicalBoard": "cancer-report",
+    "category": "LS AX 리포트",
+    "title": "LS AX 리포트 - 암환자 입원비와 의료비 지원, 복용약 확인",
+    "date": "2026.11.30",
+    "publishedAt": "2026-11-30",
+    "excerpt": "암환자 입원 전 확인할 병실료와 퇴원 전 의료비 지원, 입원 첫날 복용약 확인을 정리합니다. 보험금 지급 지연과 청년 암생존자 연구도 적용 조건과 함께 살펴봅니다.",
+    "readTime": "종합 리포트",
+    "highlights": [
+      "입원 전 병실료 확인",
+      "퇴원 전 긴급복지 의료지원 요청",
+      "입원 첫날 복용약 확인"
+    ],
+    "isFeatured": true,
+    "link": "/reports/daily/ls-ax-2026-11-30.html"
+  },
+  {
+    "domain": "healthcare",
+    "medicalBoard": "cancer-report",
+    "category": "LS AX 리포트",
+    "title": "LS AX 리포트 - 위암 치료 급여와 위절제 후 추적관리",
+    "date": "2026.11.30",
+    "publishedAt": "2026-11-30",
+    "excerpt": "위암 1차 치료 급여의 적용 조건과 병기별 상대생존율, 위절제 후 합병증과 추적 외래에서 확인할 항목을 정리합니다.",
+    "readTime": "위암 특집",
+    "highlights": [
+      "치료 급여",
+      "수술 후 회복",
+      "추적 외래"
+    ],
+    "isFeatured": true,
+    "link": "/reports/daily/ls-ax-2026-11-30-gastric.html"
+  },
+  {
+    "domain": "healthcare",
+    "medicalBoard": "cancer-report",
+    "category": "LS AX 리포트",
+    "title": "LS AX 리포트 - 첫 방문 진료기록 준비와 당뇨 동반 항암 환자 식사",
+    "date": "2026.11.23",
+    "publishedAt": "2026-11-23",
+    "excerpt": "첫 방문 진료기록과 영상 준비, 당뇨 동반 항암 환자의 식사 부담을 환자 경험과 근거로 살펴봅니다. 진료정보교류 사례와 원무·상담·영양·간호의 개선 제안, 항암제 공급 불안정 보도를 정리합니다.",
+    "readTime": "종합 리포트",
+    "highlights": [
+      "첫 방문 기록 준비와 전송 요청",
+      "당뇨 동반 항암 환자의 식사·체중",
+      "항암제 공급 불안정과 일정 확인"
+    ],
+    "isFeatured": true,
+    "link": "/reports/daily/ls-ax-2026-11-23.html"
+  },
+  {
+    "domain": "healthcare",
+    "medicalBoard": "cancer-report",
+    "category": "LS AX 리포트",
+    "title": "LS AX 리포트 - 항암 탈모·림프부종 지원과 실손 청구·입원 상담 개선",
+    "date": "2026.11.20",
+    "publishedAt": "2026-11-20",
+    "excerpt": "항암 탈모와 림프부종을 겪는 환자의 목소리에서 병원 서비스 개선 과제를 살펴봅니다. 실손 청구 서류, 입원 상담, 재활 수가와 정책 보도의 조건·확인 사항을 정리합니다.",
+    "readTime": "종합 리포트",
+    "highlights": [
+      "탈모 상담과 가발 지원 안내",
+      "림프부종 착용 점검과 기록",
+      "입원 상담의 제도 오해 줄이기"
+    ],
+    "isFeatured": true,
+    "link": "/reports/daily/ls-ax-2026-11-20.html"
+  },
+  {
   "domain": "healthcare",
   "medicalBoard": "cancer-report",
   "category": "LS AX 리포트",
