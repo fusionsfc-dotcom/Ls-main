@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-02",
+    "version": 1,
+    "title": "LS AX 리포트 - 위 수술 뒤 식사, 케모포트 관리와 폐암 호흡재활",
+    "path": "/reports/daily/ls-ax-2026-12-02.html",
+    "sha256": "b5d65eb4886a66144302b11d4a68d6ebdee60b837982a408dbf53bc863bd85bc"
+  },
+  {
     "date": "2026-11-30",
     "version": 1,
     "title": "LS AX 리포트 - 암환자 입원비와 의료비 지원, 복용약 확인",

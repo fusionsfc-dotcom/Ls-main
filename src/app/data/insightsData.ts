@@ -20,6 +20,23 @@ export interface InsightItem {
 
 export const insightsData: InsightItem[] = [
   {
+  "domain": "healthcare",
+  "medicalBoard": "cancer-report",
+  "category": "LS AX 리포트",
+  "title": "LS AX 리포트 - 위 수술 뒤 식사, 케모포트 관리와 폐암 호흡재활",
+  "date": "2026.12.02",
+  "publishedAt": "2026-12-02",
+  "excerpt": "위 수술 뒤 식후 증상과 식사 관리, 케모포트 이상 증상과 관리 기관, 폐암 수술 뒤 호흡재활을 정리했습니다. 환자와 보호자가 물어볼 일과 병원 부서별 검토 과제를 함께 담았습니다.",
+  "readTime": "종합 리포트",
+  "highlights": [
+    "위 수술 뒤 식사와 증상 기록",
+    "케모포트 관리 기관 확인",
+    "폐 수술 뒤 호흡재활 상담"
+  ],
+  "isFeatured": true,
+  "link": "/reports/daily/ls-ax-2026-12-02.html"
+},
+  {
     "domain": "healthcare",
     "medicalBoard": "cancer-report",
     "category": "LS AX 리포트",
