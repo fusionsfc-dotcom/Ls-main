@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-04",
+    "version": 1,
+    "title": "LS AX 리포트 - 항암 중 예방접종, 위암 2차 항암 급여와 환우 지원",
+    "path": "/reports/daily/ls-ax-2026-12-04.html",
+    "sha256": "ed7c051f748cabf461c891d87dfb706a2892b322860f403c14bf723fd8472959"
+  },
+  {
     "date": "2026-12-02",
     "version": 1,
     "title": "LS AX 리포트 - 위 수술 뒤 식사, 케모포트 관리와 폐암 호흡재활",

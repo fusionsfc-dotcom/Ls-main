@@ -23,6 +23,23 @@ export const insightsData: InsightItem[] = [
   "domain": "healthcare",
   "medicalBoard": "cancer-report",
   "category": "LS AX 리포트",
+  "title": "LS AX 리포트 - 항암 중 예방접종, 위암 2차 항암 급여와 환우 지원",
+  "date": "2026.12.04",
+  "publishedAt": "2026-12-04",
+  "excerpt": "항암 중 예방접종 전 확인할 질문과 발열 대응, 위암 2차 항암 급여 확대 심의 결과, 실손·돌봄치료비와 환우 지원을 정리했습니다.",
+  "readTime": "종합 리포트",
+  "highlights": [
+    "항암 중 예방접종 전 확인할 세 가지",
+    "위암 2차 항암 급여 심의 결과",
+    "재가암환자 지원과 환우 모임"
+  ],
+  "isFeatured": true,
+  "link": "/reports/daily/ls-ax-2026-12-04.html"
+},
+  {
+  "domain": "healthcare",
+  "medicalBoard": "cancer-report",
+  "category": "LS AX 리포트",
   "title": "LS AX 리포트 - 위 수술 뒤 식사, 케모포트 관리와 폐암 호흡재활",
   "date": "2026.12.02",
   "publishedAt": "2026-12-02",
