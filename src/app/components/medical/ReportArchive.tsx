@@ -13,10 +13,11 @@ const labels: Record<string, string> = {
 };
 
 const specificCancerName = /(간암|폐암|유방암|대장암|직장암|위암|췌장암|담도암|담낭암|전립선암|갑상선암|신장암|신우암|방광암|난소암|자궁경부암|자궁내막암|혈액암|백혈병|림프종|다발골수종|뇌종양|구강암|후두암|식도암|피부암|흑색종|골육종|연부조직육종|소아암)/;
-const medicalCategory = (title: string, board?: 'patient-research' | 'cancer-report') => board || (specificCancerName.test(title.replace(/\s/g, '')) ? 'patient-research' : 'cancer-report');
+const medicalCategory = (title: string, board?: 'patient-research' | 'cancer-report' | 'hospital-ax') => board || (specificCancerName.test(title.replace(/\s/g, '')) ? 'patient-research' : 'cancer-report');
 const medicalCategoryLabels: Record<string, string> = {
   'patient-research': '환자 리포트',
-  'cancer-report': '암 리포트'
+  'cancer-report': '암 리포트',
+  'hospital-ax': '병원·헬스케어 AI·AX'
 };
 export function ReportArchive({
   industry = false
@@ -34,7 +35,7 @@ export function ReportArchive({
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const safePage = Math.min(page, pages);
   const visible = filtered.slice((safePage - 1) * pageSize, safePage * pageSize);
-  const filters = industry ? [['all', '전체'], ['business', '기업 AX'], ['architecture', '건축']] : [['all', '전체'], ['patient-research', '환자 리포트'], ['cancer-report', '암 리포트']];
+  const filters = industry ? [['all', '전체'], ['business', '기업 AX'], ['architecture', '건축']] : [['all', '전체'], ['patient-research', '환자 리포트'], ['cancer-report', '암 리포트'], ['hospital-ax', '병원·헬스케어 AI·AX']];
   const go = (n: number) => {
     setPage(n);
     top.current?.scrollIntoView({

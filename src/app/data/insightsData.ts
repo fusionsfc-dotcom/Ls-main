@@ -4,7 +4,7 @@ export interface InsightItem {
   /** 상위 분류: 건강의료 / 기업. 미지정 시 'healthcare'로 간주 */
   domain?: InsightDomain;
   /** Explicit archive mapping for imported patient reports; older reports retain their existing classification. */
-  medicalBoard?: 'patient-research' | 'cancer-report';
+  medicalBoard?: 'patient-research' | 'cancer-report' | 'hospital-ax';
   category: 'Monthly Cancer Voice Report' | 'Weekly LS Cancer Report' | 'Healthcare Strategy Research' | 'Disease Insight Report' | 'Healthcare Strategy Notes' | string;
   title: string;
   date: string;
@@ -19,6 +19,23 @@ export interface InsightItem {
 }
 
 export const insightsData: InsightItem[] = [
+{
+  "domain": "healthcare",
+  "medicalBoard": "hospital-ax",
+  "category": "병원·헬스케어 AI·AX",
+  "title": "병원 AI, 무엇부터 도입할까: 환자 인계와 기록 초안의 2주 검증법",
+  "date": "2026.12.04",
+  "publishedAt": "2026-12-04",
+  "excerpt": "AI가 초안을 빨리 만들었다고 환자 인계까지 빨라진 것은 아닙니다. 공공병원 시연과 해외 연구를 구분해 읽고, 병원과 헬스케어 업체가 도입 전에 무엇을 검증해야 하는지 정리했습니다.",
+  "readTime": "실무 리포트 · 6분",
+  "highlights": [
+    "공공병원 시연과 해외 연구에서 확인한 근거",
+    "국내외 암센터의 진료 연계와 환자 지원",
+    "병원·헬스케어 업체용 2주 검증 기준"
+  ],
+  "isFeatured": true,
+  "link": "/reports/hospital-ax/ls-ax-hospital-2026-12-04.html"
+},
   {
   "domain": "healthcare",
   "medicalBoard": "cancer-report",
