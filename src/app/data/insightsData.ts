@@ -23,6 +23,23 @@ export const insightsData: InsightItem[] = [
   "domain": "healthcare",
   "medicalBoard": "hospital-ax",
   "category": "병원·헬스케어 AI·AX",
+  "title": "휴진·접수 안내가 서로 다를 때, 병원 AI는 어디까지 답해야 할까",
+  "date": "2026.12.06",
+  "publishedAt": "2026-12-06",
+  "excerpt": "홈페이지와 지도 검색의 진료시간이 다를 때 환자에게 무엇을 답할지, 예약 요청과 예약 확정을 구분하는 방법과 함께 정리했습니다.",
+  "readTime": "실무 리포트 · 4분",
+  "highlights": [
+    "한양대학교병원의 환자 안내 관리 사례",
+    "UT MD Anderson의 첫 방문 요청 절차",
+    "휴진·접수 오류를 막는 12가지 가상 질문"
+  ],
+  "isFeatured": true,
+  "link": "/reports/hospital-ax/ls-ax-hospital-2026-12-06.html"
+},
+{
+  "domain": "healthcare",
+  "medicalBoard": "hospital-ax",
+  "category": "병원·헬스케어 AI·AX",
   "title": "병원 AI, 무엇부터 도입할까: 환자 인계와 기록 초안의 2주 검증법",
   "date": "2026.12.04",
   "publishedAt": "2026-12-04",
