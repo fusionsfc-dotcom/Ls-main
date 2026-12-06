@@ -21,6 +21,23 @@ export interface InsightItem {
 export const insightsData: InsightItem[] = [
 {
   "domain": "healthcare",
+  "medicalBoard": "cancer-report",
+  "category": "LS AX 리포트",
+  "title": "LS AX 리포트 - 항암 후 낙상 예방과 의료급여 외래 의뢰, 가임력 보존",
+  "date": "2026.12.07",
+  "publishedAt": "2026-12-07",
+  "excerpt": "항암 뒤 어지러울 때 도움을 받는 방법, 의료급여 수급자의 입원 중 외래 의뢰, 치료 전 가임력 보존과 지원 조건을 정리했습니다.",
+  "readTime": "종합 리포트",
+  "highlights": [
+    "항암 뒤 어지러우면 혼자 걷지 않기",
+    "외래 출발 전 의료급여의뢰서 확인",
+    "가임력 상담은 암 치료 전에"
+  ],
+  "isFeatured": true,
+  "link": "/reports/daily/ls-ax-2026-12-07.html"
+},
+{
+  "domain": "healthcare",
   "medicalBoard": "hospital-ax",
   "category": "병원·헬스케어 AI·AX",
   "title": "휴진·접수 안내가 서로 다를 때, 병원 AI는 어디까지 답해야 할까",
