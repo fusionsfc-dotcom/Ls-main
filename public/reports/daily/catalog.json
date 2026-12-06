@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-07",
+    "version": 1,
+    "title": "LS AX 리포트 - 항암 후 낙상 예방과 의료급여 외래 의뢰, 가임력 보존",
+    "path": "/reports/daily/ls-ax-2026-12-07.html",
+    "sha256": "e388e232e92350e0826fa56975fd5765572bf894fc0e71fd0b8a8e3590bab370"
+  },
+  {
     "date": "2026-12-04",
     "version": 1,
     "title": "LS AX 리포트 - 항암 중 예방접종, 위암 2차 항암 급여와 환우 지원",
