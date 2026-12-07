@@ -21,6 +21,23 @@ export interface InsightItem {
 export const insightsData: InsightItem[] = [
 {
   "domain": "healthcare",
+  "medicalBoard": "hospital-ax",
+  "category": "병원·헬스케어 AI·AX",
+  "title": "첫 진료 전, 환자가 다시 설명하지 않게 하려면",
+  "date": "2026.12.07",
+  "publishedAt": "2026-12-07",
+  "excerpt": "메이요클리닉의 진료 전 문진 초기 평가와 국내 의료데이터 지침을 바탕으로, 환자 말을 확인 가능한 메모로 넘기는 병원 업무를 제안합니다.",
+  "readTime": "실무 리포트 · 4분",
+  "highlights": [
+    "메이요클리닉 진료 전 문진 초기 평가",
+    "국내 의료데이터 가이드라인 확인",
+    "가상 12건으로 검증하는 직원 검토 흐름"
+  ],
+  "isFeatured": true,
+  "link": "/reports/hospital-ax/ls-ax-hospital-2026-12-07.html"
+},
+{
+  "domain": "healthcare",
   "medicalBoard": "cancer-report",
   "category": "LS AX 리포트",
   "title": "LS AX 리포트 - 항암 후 낙상 예방과 의료급여 외래 의뢰, 가임력 보존",
