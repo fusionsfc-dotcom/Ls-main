@@ -21,6 +21,23 @@ export interface InsightItem {
 export const insightsData: InsightItem[] = [
 {
   "domain": "healthcare",
+  "medicalBoard": "cancer-report",
+  "category": "LS AX 리포트",
+  "title": "LS AX 리포트 - 항암 중 빈혈과 수혈비, 암 치료 뒤 재활",
+  "date": "2026.12.09",
+  "publishedAt": "2026-12-09",
+  "excerpt": "항암 중 빈혈 연구와 헌혈증서 사용 범위, 암 치료 뒤 회복기 재활 상담에 필요한 질문을 정리했습니다.",
+  "readTime": "종합 리포트",
+  "highlights": [
+    "항암 중 빈혈",
+    "헌혈증서 사용 범위",
+    "치료 뒤 재활 상담"
+  ],
+  "isFeatured": true,
+  "link": "/reports/daily/ls-ax-2026-12-09.html"
+},
+{
+  "domain": "healthcare",
   "medicalBoard": "hospital-ax",
   "category": "병원·헬스케어 AI·AX",
   "title": "AI 간호기록, 한 번 고친 오류가 다시 나오지 않게 하려면",
