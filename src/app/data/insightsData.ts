@@ -23,6 +23,23 @@ export const insightsData: InsightItem[] = [
   "domain": "healthcare",
   "medicalBoard": "hospital-ax",
   "category": "병원·헬스케어 AI·AX",
+  "title": "AI 간호기록, 한 번 고친 오류가 다시 나오지 않게 하려면",
+  "date": "2026.12.08",
+  "publishedAt": "2026-12-08",
+  "excerpt": "미국 스크립스의 간호기록 시범사업과 국내 의료데이터 검증 동향을 바탕으로, 직원이 수정한 오류를 다음 버전의 재시험에 쓰는 방법을 제안합니다.",
+  "readTime": "실무 리포트 · 4분",
+  "highlights": [
+    "스크립스 간호기록 시범사업의 범위",
+    "국내 의료데이터 검증 지원",
+    "가상 사례로 오류 재발을 점검하는 방법"
+  ],
+  "isFeatured": true,
+  "link": "/reports/hospital-ax/ls-ax-hospital-2026-12-08.html"
+},
+{
+  "domain": "healthcare",
+  "medicalBoard": "hospital-ax",
+  "category": "병원·헬스케어 AI·AX",
   "title": "첫 진료 전, 환자가 다시 설명하지 않게 하려면",
   "date": "2026.12.07",
   "publishedAt": "2026-12-07",
