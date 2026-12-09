@@ -21,6 +21,23 @@ export interface InsightItem {
 export const insightsData: InsightItem[] = [
 {
   "domain": "healthcare",
+  "medicalBoard": "hospital-ax",
+  "category": "병원·헬스케어 AI·AX",
+  "title": "암 치료가 끝난 뒤, 다음 진료가 이어졌는지 확인하는 법",
+  "date": "2026.12.09",
+  "publishedAt": "2026-12-09",
+  "excerpt": "국립암센터의 지역 진료협력과 미국 유방암 심포지엄의 환자 참여 사례를 살펴보고, 병원이 안내에서 실제 연결까지 확인할 기준을 제안합니다.",
+  "readTime": "실무 리포트 · 4분",
+  "highlights": [
+    "국립암센터 진료협력 간담회",
+    "SABCS 환자 참여 프로그램",
+    "의뢰 접수와 예약 확정을 분리하는 검증"
+  ],
+  "isFeatured": true,
+  "link": "/reports/hospital-ax/ls-ax-hospital-2026-12-09.html"
+},
+{
+  "domain": "healthcare",
   "medicalBoard": "cancer-report",
   "category": "LS AX 리포트",
   "title": "LS AX 리포트 - 항암 중 빈혈과 수혈비, 암 치료 뒤 재활",
