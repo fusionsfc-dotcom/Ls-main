@@ -23,6 +23,23 @@ export const insightsData: InsightItem[] = [
   "domain": "healthcare",
   "medicalBoard": "hospital-ax",
   "category": "병원·헬스케어 AI·AX",
+  "title": "병원 AI가 내놓은 답, 근거까지 확인할 수 있나요?",
+  "date": "2026.12.11",
+  "publishedAt": "2026-12-11",
+  "excerpt": "세브란스 암 진료 AI 연구와 미국 외래 기록 개선 사례로 살펴본 환자 안내용 AI 검증 기준입니다.",
+  "readTime": "실무 리포트 · 4분",
+  "highlights": [
+    "세브란스 CoMMa 연구의 비교 기준",
+    "ABFM 외래 기록의 실무 사례",
+    "환자 안내에 근거와 확인일 표시"
+  ],
+  "isFeatured": true,
+  "link": "/reports/hospital-ax/ls-ax-hospital-2026-12-11.html"
+},
+{
+  "domain": "healthcare",
+  "medicalBoard": "hospital-ax",
+  "category": "병원·헬스케어 AI·AX",
   "title": "암 치료가 끝난 뒤, 다음 진료가 이어졌는지 확인하는 법",
   "date": "2026.12.09",
   "publishedAt": "2026-12-09",
