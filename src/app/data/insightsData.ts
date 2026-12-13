@@ -23,6 +23,40 @@ export const insightsData: InsightItem[] = [
   "domain": "healthcare",
   "medicalBoard": "hospital-ax",
   "category": "병원·헬스케어 AI·AX",
+  "title": "병원 AI, 어디까지 안내하고 언제 직원에게 넘길까",
+  "date": "2026.12.13",
+  "publishedAt": "2026-12-13",
+  "excerpt": "서울아산병원, Dana-Farber와 SABCS 사례를 바탕으로 병원 AI의 안내 범위와 직원 확인 기준을 정리했습니다.",
+  "readTime": "실무 리포트 · 4분",
+  "highlights": [
+    "서울아산병원 AI Docs와 시제품 구분",
+    "Dana-Farber 암 환자 유사군",
+    "원무와 진료팀 안내 분리"
+  ],
+  "isFeatured": true,
+  "link": "/reports/hospital-ax/ls-ax-hospital-2026-12-13.html"
+},
+{
+  "domain": "healthcare",
+  "medicalBoard": "hospital-ax",
+  "category": "병원·헬스케어 AI·AX",
+  "title": "환자가 남긴 말, 요약보다 먼저 보존할 것",
+  "date": "2026.12.12",
+  "publishedAt": "2026-12-13",
+  "excerpt": "환자의 말, 미응답 항목, 직원이 확인한 사실을 서로 다른 항목으로 기록하는 방법입니다. 12월 12일자 리포트입니다.",
+  "readTime": "실무 리포트 · 4분",
+  "highlights": [
+    "환자·보호자 구분",
+    "원문과 요약 및 직원 확인 분리",
+    "미응답과 정정 사례 검증"
+  ],
+  "isFeatured": true,
+  "link": "/reports/hospital-ax/ls-ax-hospital-2026-12-12.html"
+},
+{
+  "domain": "healthcare",
+  "medicalBoard": "hospital-ax",
+  "category": "병원·헬스케어 AI·AX",
   "title": "병원 AI가 내놓은 답, 근거까지 확인할 수 있나요?",
   "date": "2026.12.11",
   "publishedAt": "2026-12-11",
