@@ -85,6 +85,9 @@ export function Home() {
             <ActionLink to="/contact?topic=diagnosis">병원 운영 진단 문의</ActionLink>
             <ActionLink to="/projects" secondary>수행 사례 보기</ActionLink>
           </div>
+          <Link to="/ax/medical/jeju" className="home-jeju">
+            <span>제주 병의원 홍보대행 · <strong>첫 달 0원</strong> →</span>
+          </Link>
           <nav className="home-offers" aria-label="병의원 홍보·홈페이지·업무 AX 바로가기">
             <Link to="/marketing">
               <Megaphone aria-hidden="true" size={21}/><ArrowUpRight aria-hidden="true" size={17}/>

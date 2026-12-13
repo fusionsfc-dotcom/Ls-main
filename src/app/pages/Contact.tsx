@@ -18,8 +18,12 @@ const requests:Record<string,[string,string][]> = {
   happycare:[['입원 문의 시연','보호자의 문의를 직원이 확인하고 답변하는 과정을 보고 싶습니다.'],['환자 앱 시연','환자 앱과 병원 프로그램에서 각각 어떤 일을 할 수 있는지 보고 싶습니다.']],
   marketing:[['취재 상담','우리 병원에서 늘 하는 일 중 환자에게 도움이 될 이야기를 함께 찾고 싶습니다. 취재는 어떻게 진행하시나요?'],['대행 견적','블로그와 영상의 월 발행 편수, 취재·촬영 범위별 대행 견적을 받고 싶습니다.'],['통합 상담','홍보대행과 홈페이지 제작을 함께 맡길 때 업무 범위와 비용이 궁금합니다.']],
   website:[['콘텐츠 상담','직원들이 환자를 위해 하는 일을 홈페이지에 담고 싶습니다. 어떤 이야기부터 소개하면 좋을까요?'],['신규 제작','새 홈페이지의 제작비와 소요 기간, 유지관리비를 알고 싶습니다.'],['홈페이지 개편','우리 병원의 진료 과정과 성과를 홈페이지에 담고 예약까지 연결하고 싶습니다. 개편 견적과 유지관리비를 알려주세요.'],['통합 상담','홈페이지 제작과 홍보대행을 함께 맡길 때 업무 범위와 비용이 궁금합니다.']],
-  jeju:[['노출·리뷰 진단','우리 의원의 지역 검색 노출과 리뷰를 점검하고 싶습니다.'],['운영 비용','제주 의원 홍보 패키지별 업무 범위와 비용이 궁금합니다.']]
 };
+const jejuInquiry = `[제주 병의원 1개월 무료 테스트 · 방문 진단 문의]
+- 병원명:
+- 지역(제주시/서귀포시):
+- 희망 사항(블로그 1페이지 노출 / 홈페이지 제작·리뉴얼 / 10분 방문 진단):`;
+
 const otherTopics = ['개원·서비스 기획', '상담·직원교육', '홍보·콘텐츠', '의료 AX', '기업 AX', '기타'];
 
 export function Contact() {
@@ -34,7 +38,8 @@ export function Contact() {
   const [contact, setContact] = useState(cache?.current.contact || '');
   const key = topic?.key || selected;
   const storytelling = key === 'marketing' || key === 'website';
-  const taskLabel = storytelling ? '문의 내용' : '현재 과제';
+  const jeju = key === 'jeju';
+  const taskLabel = storytelling || jeju ? '문의 내용' : '현재 과제';
   const [tasks, setTasks] = useState<Record<string,string>>(() => {
     const saved = cache?.current.tasks || {};
     const intent = params.get('intent');
@@ -44,7 +49,9 @@ export function Contact() {
       : key === 'website' && intent === 'renewal' ? 2 : null;
     return preset === null ? saved : {...saved,[key]:requests[key][preset][1]};
   });
-  const task = tasks[key] || '';
+  const task = tasks[key] ?? (jeju
+    ? jejuInquiry.replace('- 병원명:', () => organization.trim() ? '- 병원명: ' + organization.trim() : '- 병원명:')
+    : '');
   useEffect(() => {
     if (cache) cache.current = {organization,contact,tasks};
   }, [cache,organization,contact,tasks]);
@@ -60,16 +67,19 @@ export function Contact() {
     else setTask(!task.trim() || presetOnly ? text : task.trim() + '\n' + text);
   }
   function clearDraft() {
-    setOrganization(''); setContact(''); setTasks({}); setCopied('');
+    setOrganization(''); setContact(''); setTasks(jeju ? {jeju:''} : {}); setCopied('');
   }
 
   const subject = `[LS AX 컨설팅] ${selected}`;
-  const body = [
+  const body = jeju ? [
+    task.trim() || '제주 병의원 1개월 무료 테스트와 방문 진단을 신청합니다.',
+    contact.trim() && `담당자/연락처: ${contact.trim()}`
+  ].filter(Boolean).join('\r\n') : [
     organization.trim() && `기관명: ${organization.trim()}`,
     contact.trim() && `담당자/연락처: ${contact.trim()}`,
     task.trim() ? `${taskLabel}: ${task.trim()}` : `${selected}에 관해 상담하고 싶습니다.`
   ].filter(Boolean).join('\r\n');
-  const draft = subject + '\n\n' + body;
+  const draft = jeju ? body : subject + '\n\n' + body;
   const mailto = `mailto:${brand.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
   function choose(key: string) {
@@ -89,7 +99,7 @@ export function Contact() {
   return <div className="med-site">
     <MedicalSEO title="병원 컨설팅·홍보대행·홈페이지 제작 문의" description="병원 운영 진단, 홍보대행, AI 최적화 홈페이지 제작, 해피케어 시연과 제주 의원 상담을 전화, 문자 또는 메일로 문의하세요." path="/contact" />
     {embedded ? <section className="sheet-contact-intro med-wrap">
-      <h1>{key === 'marketing' ? '홍보대행 상담' : key === 'website' ? '홈페이지 제작·개편 상담' : '어떤 도움이 필요하신가요?'}</h1>
+      <h1>{jeju ? '제주 병의원 무료 테스트 신청' : key === 'marketing' ? '홍보대행 상담' : key === 'website' ? '홈페이지 제작·개편 상담' : '어떤 도움이 필요하신가요?'}</h1>
       <label>상담 주제
         <select value={chosenTopic?.key || selected} onChange={event => choose(event.target.value)}>
           {topics.map(item => <option key={item.key} value={item.key}>{item.label}</option>)}
@@ -98,7 +108,7 @@ export function Contact() {
       </label>
     </section> : <section className="contact-intro med-wrap">
       <Eyebrow>LS AX 컨설팅</Eyebrow>
-      <h1>어떤 상담이 필요하신가요?</h1>
+      <h1>{jeju ? '제주 병의원 무료 테스트 신청' : '어떤 상담이 필요하신가요?'}</h1>
       <DirectContact />
       <div className="topic-picker" role="group" aria-label="상담 주제">
         {topics.map(item => <button type="button" key={item.key} aria-pressed={selected === item.label}
@@ -117,18 +127,19 @@ export function Contact() {
       <fieldset aria-describedby="draft-privacy">
         <legend className={embedded ? "sr-only" : undefined} aria-live="polite">{selected}</legend>
         <p id="draft-privacy">환자명·증상·의무기록은 받지 않습니다.</p>
-        {suggestions.length > 0 && <div className="sheet-suggestions" role="group" aria-label="문의 문장 예시">
+        {jeju && <p className="jeju-draft-hint">병원명과 지역, 희망 사항을 적어 주세요. 문자로 보내실 때는 내용을 복사해 붙여 넣으세요.</p>}
+        {!jeju && suggestions.length > 0 && <div className="sheet-suggestions" role="group" aria-label="문의 문장 예시">
           <p>{storytelling ? '원고를 준비하지 않으셔도 됩니다. 아래에서 궁금한 항목을 고르거나 편하게 적어 주세요.' : '항목을 선택하면 아래에 문의 문장이 채워집니다.'}</p>
           {suggestions.map(([label,text]) => <button key={label} type="button" aria-pressed={task.includes(text)}
             onClick={() => toggleRequest(text)}
             disabled={!presetOnly && !task.includes(text) && task.length+text.length+1>600}>{label}</button>)}
         </div>}
-        <label>{taskLabel}<textarea aria-label={taskLabel} value={task} rows={embedded ? 3 : 4} maxLength={600}
+        <label>{taskLabel}<textarea aria-label={taskLabel} value={task} rows={jeju ? 7 : embedded ? 3 : 4} maxLength={600}
           placeholder={chosenTopic?.example || '함께 검토할 과제를 알려주세요.'}
           onChange={event => setTask(event.target.value)} /></label>
         <div className="draft-person">
-          <label>기관명<input autoComplete="organization" maxLength={80} value={organization}
-            placeholder="병원 또는 의원 이름" onChange={event => setOrganization(event.target.value)} /></label>
+          {!jeju && <label>기관명<input autoComplete="organization" maxLength={80} value={organization}
+            placeholder="병원 또는 의원 이름" onChange={event => setOrganization(event.target.value)} /></label>}
           <label>담당자/연락처<input maxLength={120} value={contact} placeholder="성함과 전화번호 또는 이메일"
             onChange={event => setContact(event.target.value)} /></label>
         </div>

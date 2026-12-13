@@ -8,6 +8,11 @@ const origin = new URL(process.env.PREVIEW_URL || 'http://127.0.0.1:5188').origi
 assert(['localhost', '127.0.0.1'].includes(new URL(origin).hostname));
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH });
 const errors = [];
+const jejuMessage = `[제주 병의원 1개월 무료 테스트 · 방문 진단 문의]
+- 병원명:
+- 지역(제주시/서귀포시):
+- 희망 사항(블로그 1페이지 노출 / 홈페이지 제작·리뉴얼 / 10분 방문 진단):`;
+const jejuApply = '방문 진단 · 1개월 무료 테스트 신청';
 const pages = ['/', '/projects', '/healthcare', '/marketing', '/website', '/about', '/ax', '/ax/medical', '/ax/cases',
   '/ax/medical/jeju', '/contact', '/patients', '/insights'];
 
@@ -199,6 +204,34 @@ try {
       }
     }
     await go('/');
+    const jejuEntry = link('제주 병의원 홍보대행 · 첫 달 0원 →');
+    const entryRect = await jejuEntry.boundingBox();
+    assert(entryRect.y >= 0 && entryRect.y+entryRect.height <= height,'Jeju above fold '+width);
+    assert(await jejuEntry.evaluate(el=>{
+      const r=el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(r.x+r.width/2,r.bottom-4));
+    }), 'Jeju link clear of fixed controls '+width);
+    await jejuEntry.click();
+    await active.locator('.jeju-service').waitFor();
+    assert.equal(page.url(),origin+'/');
+    assert.equal(await active.locator('.local-examples dt').count(),4);
+    assert.deepEqual(await active.locator('.med-price strong').evaluateAll(items=>items.map(el=>el.firstChild.textContent)),['50','80','150']);
+    const packageLinks=active.locator('.med-price a');
+    assert.equal(await packageLinks.count(),3);
+    for (const a of await packageLinks.all()) {
+      assert.equal(await a.getAttribute('href'),'/contact?topic=jeju');
+      assert.equal((await a.innerText()).trim(),jejuApply);
+    }
+    assert(await active.locator('.ls-sheet-body').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Jeju overflow '+width);
+    await packageLinks.first().click();
+    const jejuDraft=active.getByLabel('문의 내용',{exact:true});
+    assert.equal(await jejuDraft.inputValue(),jejuMessage);
+    await jejuDraft.fill(jejuMessage+' 홈페이지 제작');
+    await sheet.getByRole('button',{name:'이전 내용 보기'}).click();
+    await active.getByRole('link',{name:jejuApply,exact:true}).last().click();
+    assert.equal(await jejuDraft.inputValue(),jejuMessage+' 홈페이지 제작');
+    await closeSheet();
+    await go('/');
     await page.locator('.home-offers a[href="/ax/medical#inquiry-demo"]').click();
     await active.locator('#inquiry-demo').waitFor();
     const demoTitle = await active.locator('#demo-heading').boundingBox();
@@ -278,7 +311,7 @@ try {
       ['/website','홈페이지 제작 문의','website','AI 최적화 홈페이지 제작'],
       ['/','병원 운영 진단 문의','diagnosis','병원 운영 진단'],
       ['/ax/medical','해피케어 시연 문의','happycare','해피케어 시연'],
-      ['/ax/medical/jeju','우리 의원 온라인 노출·리뷰 진단 문의','jeju','제주 의원 문의']
+      ['/ax/medical/jeju','10분 '+jejuApply,'jeju','제주 의원 문의']
     ]) {
       await go(path);
       if (path === '/') {
@@ -291,10 +324,14 @@ try {
       assert.equal(page.url(),origin+path);
       assert.equal(await active.locator('select').inputValue(),key);
       assert.equal(await active.locator('legend').innerText(),label);
-      await active.locator('.sheet-suggestions button').first().click();
+      if (key==='jeju') {
+        assert.equal(await active.locator('textarea').first().inputValue(),jejuMessage);
+        const message = new URL(await active.getByRole('link',{name:'메일 앱으로 보내기'}).getAttribute('href'));
+        assert.equal(message.searchParams.get('body'),jejuMessage);
+      } else await active.locator('.sheet-suggestions button').first().click();
       assert((await active.locator('textarea').first().inputValue()).length>8);
-      const messageLabel = ['website','marketing'].includes(key) ? '문의 내용' : '현재 과제';
-      for (const field of ['기관명','담당자/연락처',messageLabel]) {
+      const messageLabel = ['website','marketing','jeju'].includes(key) ? '문의 내용' : '현재 과제';
+      for (const field of key==='jeju' ? ['담당자/연락처',messageLabel] : ['기관명','담당자/연락처',messageLabel]) {
         await active.getByLabel(field,{exact:true}).fill('예시 & '+field);
       }
       const draft = new URL(await active.getByRole('link',{name:'메일 앱으로 보내기'}).getAttribute('href'));
@@ -310,6 +347,7 @@ try {
       await closeSheet();
       await go('/contact?topic='+key);
       assert.equal(await page.locator('.topic-picker [aria-pressed=true]').innerText(),label);
+      if(key==='jeju') assert.equal(await page.getByLabel('문의 내용',{exact:true}).inputValue(),jejuMessage);
     }
     await page.close();
     console.log('Checked '+width+'px: 13 routes and five inquiry paths');
