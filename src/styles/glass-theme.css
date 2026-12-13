@@ -170,38 +170,25 @@
   }
   .med-header .med-happylife-link:active { transform:translateY(1px); }
   .med-mobile-tabbar {
-    position:fixed;left:50%;right:auto;width:min(calc(100% - 72px),430px);transform:translateX(-50%);
-    bottom:max(10px,env(safe-area-inset-bottom));z-index:92;
-    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;
-    padding:6px 5px;border:1px solid #ffffffcf;border-radius:23px;
-    background:linear-gradient(120deg,#fafdffe0,#edf8f7cf 45%,#f4edffcf);
-    box-shadow:inset 0 1px #fff,0 12px 35px #27476d30,0 2px 8px #2b46651a;
-    backdrop-filter:blur(22px) saturate(175%);-webkit-backdrop-filter:blur(22px) saturate(175%);
+    position:fixed; inset:auto auto max(9px,env(safe-area-inset-bottom)) 50%; z-index:92;
+    width:min(calc(100% - 20px),500px); transform:translateX(-50%);
+    display:grid; grid-template-columns:1fr 1fr 1.22fr 1fr .82fr;
+    padding:5px; border:1px solid; border-radius:21px;
+    font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
   }
-  .med-mobile-tabbar::before {
-    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-    background:linear-gradient(105deg,#5ccff012,#62dbb316 33%,#f3b56413 60%,#ad8ce51a);
+  .med-mobile-tabbar :is(a,button) {
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-width:0; min-height:56px; padding:5px 0; gap:4px; border-radius:15px;
+    font-size:clamp(12px,3.35vw,14px); font-weight:650; letter-spacing:-.025em;
+    line-height:1.25; white-space:nowrap; cursor:pointer;
   }
-  .med-mobile-tabbar a {
-    position:relative;z-index:1;min-width:0;min-height:50px;padding:4px 1px 3px;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-    color:#40566c;border-radius:15px;font-size:10.5px;font-weight:750;line-height:1.2;white-space:nowrap;
-    transition:color .2s ease,background .2s ease,transform .2s ease;
-  }
-  .med-mobile-tabbar a svg { flex:none;filter:drop-shadow(0 2px 5px #47658218); }
-  .med-mobile-tabbar a[aria-current=page] {
-    color:#203e88;font-weight:800;background:linear-gradient(145deg,#ffffffdf,#e7efffd9);
-    box-shadow:inset 0 1px #fff,0 4px 13px #495fa51d;transform:translateY(-1px);
-  }
+  .med-mobile-tabbar :is(a,button):focus-visible { outline:3px solid #ffcb62; outline-offset:-2px; }
+  .med-mobile-tabbar svg { flex:none; }
   .med-footer { padding-bottom:calc(112px + env(safe-area-inset-bottom)); }
 }
 @media(max-width:360px) {
   .med-header .med-happylife-link { padding-inline:9px;font-size:10px; }
-  .med-mobile-tabbar { width:calc(100% - 48px);padding-inline:4px; }
-  .med-mobile-tabbar a { font-size:10px; }
 }
-@media(prefers-reduced-motion:reduce) { .med-mobile-tabbar a { transition:none; } }
-@supports not (backdrop-filter:blur(8px)) { .med-mobile-tabbar { background:#f4f8fbee; } }
 
 /* Optimistic spectrum: light travels between topics, with the real graph visible through glass. */
 .pvm-map-blue { --topic-color:#a2ddff; }

@@ -2,7 +2,8 @@ import { MedicalMotion } from './components/medical/MedicalMotion';
 import { SiteExperience } from './components/experience/SiteExperience';
 import { ExperienceProvider } from './components/experience/ExperienceProvider';
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router';
+import { DetailNavigation } from './components/DetailSheet';
+import { Routes, Route, useLocation } from 'react-router';
 import { HelmetProvider } from 'react-helmet-async';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
@@ -13,6 +14,7 @@ const InsightsReportRoute = lazy(() => import('./components/auth/InsightsReportR
 
 // 핵심 마케팅 페이지 — 즉시 로드
 import { Home } from './pages/Home';
+import { Marketing, Website } from './pages/HospitalServices';
 import { Healthcare } from './pages/Healthcare';
 import { About } from './pages/About';
 import { Projects } from './pages/Projects';
@@ -109,21 +111,15 @@ const PvmReport = lazy(() => import('../pages/PvmReport').then(m => ({
 const ReportGenerator = lazy(() => import('../pages/ReportGenerator').then(m => ({
   default: m.ReportGenerator
 })));
-function AppContent() {
-  const {
-    pathname
-  } = useLocation();
-  const legacyExperience = !medicalMarketingPaths.includes(pathname) && !["/services", "/business", "/consultation"].includes(pathname);
-  return <div className="min-h-screen bg-white flex flex-col">
-      <Header />
-      <MedicalMotion />
-      {legacyExperience && <SiteExperience />}
-      {(pathname.startsWith("/admin") || isReportPathRequiringPassword(pathname)) && <SEO title="제한된 페이지 | LS AX 컨설팅" robots="noindex, nofollow" />}
-      <main id="main-content" className="flex-1" tabIndex={-1}>
+function PageRoutes() {
+  const { pathname } = useLocation();
+  return <>
         <Suspense fallback={<div className="med-site med-section"><div className="med-wrap" role="status">페이지를 불러오고 있습니다.</div></div>}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/services" element={<LegacyRedirect kind="services" />} />
+            <Route path="/marketing" element={<Marketing />} />
+            <Route path="/website" element={<Website />} />
             <Route path="/healthcare" element={<Healthcare />} />
             <Route path="/about" element={<About />} />
             <Route path="/business" element={<LegacyRedirect kind="business" />} />
@@ -166,16 +162,33 @@ function AppContent() {
             <Route path="*" element={<div className="med-site med-section"><SEO title="페이지를 찾을 수 없습니다 | LS AX 컨설팅" robots="noindex, follow" /><div className="med-wrap"><h1>페이지를 찾을 수 없습니다.</h1><p className="med-lead">주소를 확인하거나 상단 메뉴에서 필요한 정보를 찾아보세요.</p><a className="med-text-link" href="/">홈으로 이동 →</a></div></div>} />
           </Routes>
         </Suspense>
+        {pathname === '/patients' && <Suspense fallback={null}><AiConsult /></Suspense>}
+  </>;
+}
+
+function AppContent() {
+  const {
+    pathname
+  } = useLocation();
+  const legacyExperience = !medicalMarketingPaths.includes(pathname) && !["/services", "/business", "/consultation"].includes(pathname);
+  return <div className="min-h-screen bg-white flex flex-col">
+      <Header />
+      <MedicalMotion />
+      {legacyExperience && <SiteExperience />}
+      {(pathname.startsWith("/admin") || isReportPathRequiringPassword(pathname)) && <SEO title="제한된 페이지 | LS AX 컨설팅" robots="noindex, nofollow" />}
+      <main id="main-content" className="flex-1" tabIndex={-1}>
+        <PageRoutes />
       </main>
       <Footer hidePricing />
-      {pathname === '/patients' && <Suspense fallback={null}><AiConsult /></Suspense>}
     </div>;
 }
 export default function App() {
   return <HelmetProvider>
-      <BrowserRouter>
+    <ExperienceProvider>
+      <DetailNavigation page={<PageRoutes />}>
         <ScrollToTop />
-        <ExperienceProvider><AppContent /></ExperienceProvider>
-      </BrowserRouter>
-    </HelmetProvider>;
+        <AppContent />
+      </DetailNavigation>
+    </ExperienceProvider>
+  </HelmetProvider>;
 }

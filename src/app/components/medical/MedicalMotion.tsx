@@ -6,16 +6,16 @@ import { useExperience } from '../experience/ExperienceProvider';
 import './medical-motion.css';
 
 const entrances = [
-  '.hospital-career-photos figure', '.hospital-career-records>ol>li', '.med-section-heading', '.med-service-card', '.med-featured-card', '.med-project',
+  '.hospital-career-photos figure', '.hospital-career-records>ol>li', '.med-section-heading:not(.pvm-practice-heading)', '.med-service-card', '.med-featured-card', '.med-project',
   '.med-report-card', '.med-service-detail', '.med-ax-panel', '.ax-hub-case',
   '.ax-hub-group-heading', '.med-timeline article', '.med-values article',
   '.ax-method-steps li', '.med-price', '.med-credentials .med-stats>div',
-  '.pvm-practice-tabs', '.pvm-practice-story', '.pvm-practice-detail', '.med-lab-toolbar', '.ed-lab-overview', '.med-lab-flow article',
+  '.med-lab-toolbar', '.ed-lab-overview', '.med-lab-flow article',
   '.med-contact-card', '.med-newsletter', '.med-inline-banner', '.med-question-list a',
   '.med-founder>div', '.med-split>div:not(.med-question-list):not(.med-faq)',
   '.med-ax-case-top>div', '.med-contact-band>.med-wrap>div', '.med-contact-band .med-button',
   '.med-faq details', '.med-contact-grid>div:first-child',
-  '.med-hero-grid>div:first-child', '.med-mapped-hero>.med-wrap',
+  '.med-hero-grid>div:first-child',
   '.med-portrait', '.med-patients section>div>h2', '.patient-guide-entry', '.patient-reading-panel'
 ].join(',');
 const photos = '.hospital-career-photo img,.med-featured-image img,.med-service-photo img,.med-project-image img,.med-portrait img,.ed-hospital-photo img';
@@ -26,7 +26,7 @@ export function MedicalMotion() {
   const { paused, toggle } = useExperience();
   const reading = useRef<HTMLDivElement>(null);
   const history = useRef({ pathname, seen: new WeakSet<Element>() });
-  const marketing = medicalMarketingPaths.includes(pathname) || pathname === '/patients';
+  const marketing = medicalMarketingPaths.includes(pathname);
   useEffect(() => {
     if (pathname.startsWith('/admin')) return;
     const main = document.querySelector('main');

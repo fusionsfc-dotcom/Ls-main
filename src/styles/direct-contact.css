@@ -1,0 +1,64 @@
+.direct-contact {
+  display:inline-flex; position:relative; align-items:center; gap:5px; flex:none;
+  font-family:'Noto Sans KR',sans-serif; white-space:nowrap; line-height:1.15;
+}
+.direct-contact :is(a,button) {
+  display:inline-flex; flex-direction:column; align-items:center; justify-content:center;
+  min-width:44px; min-height:46px; gap:3px; padding:4px 6px; border-radius:13px;
+  color:#1b428f; background:#f1f6ff; border:1px solid #ccdaf5;
+  cursor:pointer; font-size:12px; letter-spacing:-.015em; font-weight:650;
+}
+.direct-contact .direct-call {
+  padding-inline:10px; background:#224daa; color:white; border-color:transparent;
+}
+.direct-call span { display:flex; align-items:center; gap:5px; }
+.direct-call strong { font-size:14px; font-weight:700; letter-spacing:-.025em; user-select:text; }
+.direct-contact :is(a,button):hover { color:white; background:#173873; }
+.direct-contact :is(a,button):focus-visible { outline:3px solid #ee9c34; outline-offset:2px; }
+.direct-contact .direct-sms { display:none; }
+.direct-notice:not(:empty) {
+  position:absolute; top:calc(100% + 6px); right:0; z-index:5; padding:10px 14px;
+  border-radius:10px; background:#112949; color:white; font-size:13px;
+}
+.ls-sheet .direct-notice:not(:empty) { top:auto; bottom:calc(100% + 6px); left:0; right:auto; }
+.med-header .patient-home-link,.med-header .patient-menu-link {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px;
+}
+.med-header .patient-home-link { padding:8px 12px; white-space:nowrap; }
+.med-header .patient-menu-link { font-size:14px; color:#1a448f; }
+.med-header.med-mobile-menu .direct-contact { margin-top:12px; }
+.contact-intro .direct-contact { margin:14px 0; }
+.med-site .med-contact-card .mail-instructions { font-size:14px; margin:8px 0 0; }
+.ls-sheet .direct-contact :is(a,button) { min-height:50px; }
+@media (max-width:1023px), (pointer:coarse) {
+  .direct-contact .direct-copy { display:none; }
+  .direct-contact .direct-sms { display:inline-flex; }
+}
+@media (min-width:768px) and (max-width:1023px) {
+  .med-header-inner .direct-contact { margin-left:auto; }
+}
+@media (min-width:1024px) and (max-width:1160px) {
+  .med-header .med-header-inner { gap:10px; }
+  .med-header .med-desktop-nav { gap:11px; }
+}
+@media (max-width:767px) {
+  .med-header .med-header-inner { gap:5px; }
+  .med-header:has(~ .ls-motion-toggle) .med-header-inner .direct-contact { margin-right:48px; }
+  .med-header-inner .med-logo { gap:6px; }
+  .med-header-inner .med-logo-text strong { font-size:15px; }
+  .ls-sheet-cta,.ls-sheet .inquiry-actions {
+    grid-template-columns:auto minmax(0,1fr); column-gap:7px; padding-inline:10px;
+  }
+  .ls-sheet-cta > a,.ls-sheet .inquiry-actions .med-button { font-size:clamp(12px,3.6vw,15px); }
+  .ls-sheet .inquiry-actions .draft-reminder { font-size:clamp(12px,3.5vw,14px); }
+  .direct-contact .direct-call { padding-inline:6px; }
+  .direct-call strong { font-size:13px; }
+}
+@media (max-width:374px) {
+  .med-header-inner .direct-contact .direct-sms { display:none; }
+  .ls-sheet-cta > a svg,.ls-sheet .inquiry-actions .med-button svg { display:none; }
+  .direct-call strong { font-size:12px; }
+}
+@media (prefers-contrast:more) {
+  .direct-contact .direct-call { background:#08255b; }
+}

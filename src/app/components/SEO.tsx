@@ -1,3 +1,5 @@
+import { useContext } from 'react';
+import { InDetailSheet } from './SheetContext';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router';
 import { insightsData } from '../data/insightsData';
@@ -26,6 +28,7 @@ export function SEO({
   const {
     pathname
   } = useLocation();
+  if (useContext(InDetailSheet)) return null;
   const canonical = url || `${brand.origin}${pathname}`;
   const indexing = robots || (pathname.startsWith('/admin') || isReportPathRequiringPassword(pathname) ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1');
   const absoluteImageUrl = new URL(image, brand.origin).href;

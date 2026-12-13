@@ -1,0 +1,139 @@
+/* Keep the underlying page stationary. The detail pane owns the only active scroll area. */
+.ls-sheet {
+  position:fixed; inset:auto 0 0; margin:0 auto; padding:0;
+  width:min(100%,1280px); max-width:100vw;
+  height:92vh; height:min(93dvh,100dvh - env(safe-area-inset-top) - 12px); max-height:none;
+  border:0; border-radius:25px 25px 0 0; background:white; color:#152f51;
+  font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+  box-shadow:0 -14px 66px #0f25403d; overflow:hidden; overscroll-behavior:contain;
+}
+.ls-sheet[open], .ls-sheet-page:not([hidden]) { display:flex; flex-direction:column; }
+.ls-sheet::backdrop { background:rgba(10,27,52,.54); }
+.ls-sheet-page { position:relative; flex:1; min-height:0; }
+.ls-sheet-page[hidden] { display:none; }
+.ls-sheet-handle { flex:none; height:17px; display:grid; place-items:center; touch-action:none; cursor:grab; }
+.ls-sheet-handle::before { content:""; background:#b2c0d2; width:44px; height:5px; border-radius:9px; }
+.ls-sheet-bar {
+  flex:none; display:flex; align-items:center; gap:8px; border-bottom:1px solid #d9e2ef;
+  padding:0 clamp(14px,3.4vw,44px) 9px;
+}
+.ls-sheet-bar h2 { flex:1; font-size:18px; font-weight:720; letter-spacing:-.035em; line-height:1.35; }
+.ls-sheet-bar button {
+  width:44px; height:44px; border:0; border-radius:50%; background:#edf2fa; color:#17375b;
+  display:grid; place-items:center; cursor:pointer;
+}
+.ls-sheet-bar button:hover { background:#dbe8fb; }
+.ls-sheet-body { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; scroll-padding:16px 0; }
+.ls-sheet-body:focus-visible { outline:2px solid #3869bc; outline-offset:-2px; }
+.ls-sheet-body .med-wrap { max-width:calc(100% - clamp(40px,8vw,100px)); }
+.ls-sheet-body .med-site :is(section,article,div)[id] { scroll-margin-top:4px; }
+.ls-sheet-body .med-site :is(.med-page-hero,.med-section,.offer-hero .med-wrap) { padding-block:clamp(28px,4.4vw,62px); }
+.ls-sheet-body .med-site .med-page-hero h1 { font-size:clamp(26px,3.6vw,48px); }
+.ls-sheet-document iframe { display:block; width:100%; height:100%; border:0; }
+.ls-sheet-cta,.ls-sheet .inquiry-actions {
+  display:flex; align-items:center; gap:12px; background:white;
+  padding:12px clamp(18px,4vw,48px) calc(12px + env(safe-area-inset-bottom));
+  border-top:1px solid #d4e0f0; box-shadow:0 -4px 18px #102c4f09; z-index:2;
+}
+.ls-sheet-cta { flex:none; justify-content:flex-end; }
+.ls-sheet-cta p { flex:1; margin:0; font-size:16px; font-weight:550; word-break:keep-all; }
+.ls-sheet-cta > a,.ls-sheet .inquiry-actions .med-button {
+  display:flex; align-items:center; justify-content:center; gap:8px; padding:10px 22px;
+  border:1px solid #1f4ead; border-radius:13px; font-size:16px; font-weight:700;
+  min-height:50px; letter-spacing:-.02em; text-align:center; word-break:keep-all;
+  color:#214787; background:white; margin:0;
+}
+.ls-sheet-cta > a:last-child,.ls-sheet .inquiry-actions .med-button:last-child { color:white; background:#254fb0; }
+.ls-sheet-cta > a:hover,.ls-sheet .inquiry-actions .med-button:hover { background:#17386d; color:white; }
+.ls-sheet a:focus-visible,.ls-sheet button:focus-visible { outline:3px solid #ec9424; outline-offset:2px; }
+.ls-sheet .inquiry-actions { position:absolute; bottom:0; left:0; right:0; justify-content:center; }
+.ls-sheet .inquiry-actions .med-button { width:auto; min-width:160px; }
+.ls-sheet-page:has(.sheet-contact-intro) { padding-bottom:calc(76px + env(safe-area-inset-bottom)); }
+.ls-sheet .sheet-contact-intro { padding-block:24px 12px; }
+.ls-sheet .sheet-contact-intro h1 { margin-bottom:18px; font-size:clamp(23px,3vw,34px); }
+.sheet-contact-intro label { display:flex; align-items:center; gap:14px; font-size:16px; font-weight:650; }
+.sheet-contact-intro select {
+  padding:8px; width:min(310px,calc(100% - 90px)); min-height:46px; background:#f2f6ff;
+  border:1px solid #9eb2da; border-radius:8px; color:#1c4791; font-size:16px;
+}
+.ls-sheet .inquiry-draft { padding-bottom:28px; gap:24px; }
+.ls-sheet .inquiry-draft fieldset label { margin-top:12px; }
+.ls-sheet .inquiry-draft #draft-privacy { font-size:14px; line-height:1.6; }
+.ls-sheet .inquiry-draft :is(input,textarea) { padding:9px 12px; }
+.ls-sheet .inquiry-draft textarea { min-height:85px; }
+.ls-sheet .inquiry-draft .med-contact-card { position:static; transform:none; backdrop-filter:none; filter:none; }
+.sheet-suggestions { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.sheet-suggestions button {
+  border:1px solid #b5c5e5; padding:8px 14px; min-height:44px; font-size:14px;
+  color:#254c94; background:#f3f7ff; border-radius:24px; font-weight:650; cursor:pointer;
+}
+.sheet-suggestions button[aria-pressed=true] { color:white; background:#2852a9; border-color:#2852a9; }
+.sheet-suggestions button:disabled { opacity:.6; }
+@media (max-width:767px) {
+  .ls-sheet { border-radius:20px 20px 0 0; }
+  .ls-sheet-bar { padding:0 14px 6px 18px; }
+  .ls-sheet-bar h2 { font-size:17px; }
+  .ls-sheet-body .med-site .med-wrap { max-width:calc(100% - 36px); }
+  .ls-sheet-body .med-site .med-page-hero h1 { font-size:clamp(22px,6.6vw,32px); }
+  .ls-sheet-body .med-section-heading { gap:12px; }
+  .ls-sheet-cta p { display:none; }
+  .ls-sheet-cta,.ls-sheet .inquiry-actions {
+    display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.48fr); gap:8px;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  }
+  .ls-sheet-cta > a,.ls-sheet .inquiry-actions .med-button {
+    min-width:0; min-height:50px; padding:9px 3px; gap:5px; font-size:clamp(13px,3.8vw,16px);
+  }
+  .ls-sheet-page:has(.sheet-contact-intro) { padding-bottom:calc(98px + env(safe-area-inset-bottom)); }
+  .ls-sheet .sheet-contact-intro { padding-block:18px 10px; }
+  .ls-sheet .sheet-contact-intro h1 { margin-bottom:12px; }
+  .ls-sheet .inquiry-draft .med-contact-card { padding:18px; }
+  .ls-sheet .inquiry-draft .med-contact-card h2 { font-size:19px; }
+  .ls-sheet .inquiry-draft .med-contact-card .ed-contact-person { display:none; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .ls-sheet[open][data-motion=on] { animation:ls-slide-up .34s cubic-bezier(.22,.78,.25,1); }
+  .ls-sheet[open][data-motion=on]::backdrop { animation:ls-shade .25s ease; }
+  .ls-sheet[data-motion=on] .ls-sheet-page:not([hidden]) { animation:ls-sheet-step .22s ease-out; }
+}
+@keyframes ls-slide-up { from { transform:translateY(100%); } to { transform:none; } }
+@keyframes ls-shade { from { opacity:0; } to { opacity:1; } }
+@keyframes ls-sheet-step { from { transform:translateY(24px); opacity:.65; } to { transform:none; opacity:1; } }
+
+.sheet-suggestions p { width:100%; color:#38516f; font-size:14px; }
+.ls-sheet .offer-hero .med-eyebrow,
+.ls-sheet .offer-hero .med-actions .med-button { display:none; }
+.ls-sheet .offer-hero .med-actions { margin-top:10px; }
+.ls-sheet .offer-jump { color:#214890; border-bottom:1px solid #9eb6d9; }
+.ls-sheet .med-contact-band { display:none; }
+@media(max-width:767px) {
+  .ls-sheet .offer-hero .med-wrap { gap:16px; }
+  .ls-sheet .offer-proof { padding-block:26px; }
+  .ls-sheet .inquiry-draft .sheet-suggestions { margin-top:12px; }
+}
+
+.draft-tools { display:flex; gap:8px; flex-wrap:wrap; justify-content:space-between; margin-top:6px; }
+.draft-tools button {
+  display:inline-flex; align-items:center; min-height:44px; gap:6px;
+  font-size:14px; color:#244c97; font-weight:650; cursor:pointer;
+}
+.draft-tools button:last-child { color:#455972; font-weight:500; }
+.draft-tools button:hover { text-decoration:underline; }
+.ls-sheet .inquiry-actions .draft-reminder {
+  grid-column:1/-1; margin:0; text-align:center; font-size:14px; line-height:20px;
+  color:#314766; font-weight:550;
+}
+@media(max-width:767px) {
+  .ls-sheet-body .med-site .offer-hero .med-wrap { padding-block:22px; }
+  .ls-sheet .inquiry-actions { row-gap:6px; }
+  .ls-sheet .sheet-suggestions { gap:6px; }
+  .ls-sheet .sheet-suggestions button { padding-inline:clamp(7px,2.5vw,14px); }
+  .ls-sheet .inquiry-draft .sheet-suggestions p { font-size:14px; margin:0; }
+}
+
+@media(max-width:420px) {
+  .ls-sheet .sheet-suggestions:has(button:nth-of-type(4)) {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .sheet-suggestions p { grid-column:1/-1; }
+}

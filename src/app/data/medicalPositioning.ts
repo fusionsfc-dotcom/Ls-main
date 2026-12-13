@@ -55,8 +55,8 @@ export const medicalServices = [{
   id: 'communication',
   number: '05',
   title: '병원 홍보와 콘텐츠',
-  description: '병원의 실제 강점을 환자가 이해할 수 있는 언어로 정리하고, 서비스와 연결되는 온라인 접점을 설계합니다.',
-  output: '메시지 구조 · 콘텐츠 계획 · 웹사이트 개선안',
+  description: '의료진과 직원의 이야기에서 환자에게 도움이 될 장면을 찾습니다. 병원과 함께 확인한 내용을 블로그와 홈페이지에 담고 진료 안내와 상담으로 연결합니다.',
+  output: '취재 질문지 · 블로그 원고 · 홈페이지 구성안',
   question: '병원의 강점을 제대로 알리고 싶습니다'
 }, {
   id: 'digital',

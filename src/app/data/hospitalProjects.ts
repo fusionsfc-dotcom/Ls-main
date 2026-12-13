@@ -103,3 +103,10 @@ export const hospitalProjects: HospitalProject[] = [{
   tags: ['홍보·경영지원'],
   records: [{ year: 2025, scope: '암특화의원 브랜딩 홈페이지 구축' }]
 }];
+
+const featuredIds = ['seoul-healing', 'rusk-seoul', 'beautiful'];
+export const featuredProjects = featuredIds.map(id => hospitalProjects.find(project => project.id === id)!);
+export const orderedProjects = [
+  ...featuredProjects,
+  ...hospitalProjects.filter(project => !featuredIds.includes(project.id))
+];

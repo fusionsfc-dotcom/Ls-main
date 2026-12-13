@@ -1,13 +1,21 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 const origin = 'https://www.lsconsulting.co.kr';
-const pages = ['/', '/healthcare', '/projects', '/about', '/insights', '/ax', '/ax/medical', '/ax/cases', '/ax/medical/jeju', '/contact'];
+const pages = ['/', '/healthcare', '/marketing', '/website', '/projects', '/about', '/insights', '/ax', '/ax/medical', '/ax/cases', '/ax/medical/jeju', '/patients', '/contact'];
 for (const route of pages) {
   const file = route === '/' ? 'dist/index.html' : `dist${route}/index.html`;
   const html = readFileSync(file, 'utf8');
   const head = html.slice(0, html.indexOf('</head>'));
   assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, `${route} has one prerendered H1`);
   assert.equal((head.match(/<title(?:\s|>)/g) || []).length, 1, `${route} title is unique`);
+  assert.equal((head.match(/<meta[^>]*name="description"[^>]*content="[^"]+"/g) || []).length, 1, route + ' description');
+  if (['/', '/marketing', '/website'].includes(route)) {
+    assert(html.includes('기업·기관 홍보컨설팅') && html.includes('300<span>건</span>'), route + ' consulting work');
+  }
+  if (route === '/patients') {
+    const main = html.split('<main')[1].split('</main>')[0];
+    assert(main.includes('환자·보호자 안내') && main.includes('href="https://happylifecare.kr/"'), 'patient information and link without JS');
+  }
   assert.equal((html.match(/rel="canonical"/g) || []).length, 1, `${route} canonical is unique`);
   assert(html.includes(`href="${origin}${route}"`), `${route} canonical path`);
   assert(!/165개|15,000건|국내 유일|업계 최초|신규 환자 \+30%|\/Users\//.test(html), `${route} old claims or internal paths`);
@@ -33,11 +41,11 @@ assert(!/비밀번호 필요|소개 사진|기존 AI 상담 열기/.test(pages.m
 assert(readFileSync('dist/index.html','utf8').includes('naver-site-verification'));
 assert(readFileSync('dist/index.html','utf8').includes('google-site-verification'));
 assert(existsSync('dist/images/repositioning/og-medical.png'));
-console.log('PASS 10 prerendered pages: unique metadata, canonical, H1, valid JSON-LD, no old claims or internal paths.');
+console.log(`PASS ${pages.length} prerendered pages: unique metadata, canonical, H1, valid JSON-LD, no old claims or internal paths.`);
 console.log('PASS Public report HTML, noindexed utility fallback, verified search ownership tags, sitemap and OG asset.');
 if (process.env.PREVIEW_URL) {
   const base = process.env.PREVIEW_URL;
-  for (const [from, to] of [['/services', '/ax'], ['/business', '/ax/cases']]) {
+  for (const [from, to] of [['/consultation', '/contact'], ['/services', '/ax'], ['/business', '/ax/cases']]) {
     const response = await fetch(base + from + '?source=check', {
       redirect: 'manual'
     });

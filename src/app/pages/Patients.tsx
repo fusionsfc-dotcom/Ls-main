@@ -7,6 +7,8 @@ import React from 'react';
 import { SEO } from '../components/SEO';
 
 export function Patients() {
+  const [interactive, setInteractive] = useState(false);
+  React.useEffect(() => setInteractive(true), []);
   const [surveyStep, setSurveyStep] = useState(0);
   const [surveyAnswers, setSurveyAnswers] = useState<Record<string, string>>({});
   const [patientType, setPatientType] = useState<string | null>(null);
@@ -386,52 +388,23 @@ export function Patients() {
   };
 
   return (
-    <div className="med-patients min-h-screen bg-white pt-20">
-      <SEO title="환자·보호자 안내 | LS AX 컨설팅" description="환자의 질문과 경험을 바탕으로 정리한 안내, 질문과 상담 기능을 제공합니다." url="https://www.lsconsulting.co.kr/patients" />
-      {/* Hero Section */}
-      <section className="pt-32 pb-20 px-8 lg:px-16">
-        <div className="max-w-[1000px] mx-auto text-center">
-          <h1
-            className="text-4xl lg:text-6xl leading-tight tracking-tight mb-6"
-            style={{ color: 'var(--navy-900)' }}
-          >
-            암 치료, 무엇을 먼저<br />결정해야 할까요?
-          </h1>
-          <p className="text-lg opacity-60 mb-12 leading-relaxed" style={{ color: 'var(--navy-900)' }}>
-            암 환자의 질문과 경험을 정리한 PVM을 바탕으로 살펴보는<br />
-            환자 의사결정 플랫폼입니다.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <a
-              href="#survey"
-              className="px-8 py-4 text-white transition-all hover:opacity-90"
-              style={{ backgroundColor: 'var(--navy-900)' }}
-            >
-              내 상황 진단하기
-            </a>
-            <a
-              href="#question"
-              className="px-8 py-4 transition-all hover:opacity-90"
-              style={{
-                backgroundColor: 'white',
-                color: 'var(--navy-900)',
-                border: '1px solid var(--navy-900)'
-              }}
-            >
-              질문하기
-            </a>
-          </div>
-
-          <button type="button" className="mb-6 px-6 py-3 border border-slate-300 text-sm" onClick={() => window.dispatchEvent(new Event('toggle-ai-consult'))}>
-            AI 상담 열기
-          </button>
-          <p className="text-sm opacity-40" style={{ color: 'var(--navy-900)' }}>
-            상업적 치료 유도 없이, 데이터 기반 정보만 제공합니다.
-          </p>
+    <div className="med-patients bg-white">
+      <SEO title="환자·보호자 안내 | LS AX 컨설팅" description="해피라이프케어에서 환자와 보호자를 위한 건강정보와 병원 이용 안내를 확인하세요." url="https://www.lsconsulting.co.kr/patients" />
+      <section className="med-site patient-guide-entry">
+        <div className="med-wrap">
+          <h1>환자·보호자 안내</h1>
+          <p className="med-lead">건강정보와 병원 이용 안내는 해피라이프케어에서 확인하세요. 진료 예약과 입원 가능 여부는 이용하실 병원에 직접 문의해 주세요.</p>
+          <a className="med-button" href="https://happylifecare.kr/">해피라이프케어로 이동 ↗</a>
+          <p className="med-note">happylifecare.kr · 환자와 보호자를 위한 공개 정보 웹사이트</p>
+          {interactive && <nav aria-label="이 페이지의 환자 안내" className="secondary-paths">
+            <a href="#survey">상황별 안내 보기</a>
+            <a href="#question">질문하기</a>
+            <button type="button" onClick={() => window.dispatchEvent(new Event('toggle-ai-consult'))}>AI 상담 열기</button>
+          </nav>}
         </div>
       </section>
 
+      {interactive && <>
       {/* Survey Section */}
       <section id="survey" className="py-20 px-8 lg:px-16" style={{ backgroundColor: 'var(--navy-50)' }}>
         <div className="max-w-[800px] mx-auto">
@@ -988,6 +961,7 @@ export function Patients() {
         </div>
       </section>
 
+      </>}
       {/* Bottom CTA */}
       <section className="py-20 px-8 lg:px-16" style={{ backgroundColor: 'var(--navy-50)' }}>
         <div className="max-w-[800px] mx-auto text-center">
@@ -1001,7 +975,7 @@ export function Patients() {
             환자 데이터를 기반으로 의료 전략을 설계합니다.
           </p>
           <Link
-            to="/consultation"
+            to="/contact?topic=diagnosis"
             className="inline-block px-8 py-4 text-white transition-all hover:opacity-90"
             style={{ backgroundColor: 'var(--navy-900)' }}
           >

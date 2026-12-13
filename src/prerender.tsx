@@ -4,6 +4,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import { Header } from './app/components/Header';
 import { Footer } from './app/components/Footer';
 import { Home } from './app/pages/Home';
+import { Marketing, Website } from './app/pages/HospitalServices';
 import { Healthcare } from './app/pages/Healthcare';
 import { Projects } from './app/pages/Projects';
 import { About } from './app/pages/About';
@@ -11,6 +12,7 @@ import { Insights } from './app/pages/Insights';
 import { Ax } from './app/pages/Ax';
 import { AxMedical } from './app/pages/AxMedical';
 import { AxCases } from './app/pages/AxCases';
+import { Patients } from './app/pages/Patients';
 import { Contact } from './app/pages/Contact';
 import { JejuHealthcare } from './app/pages/JejuHealthcare';
 
@@ -18,6 +20,8 @@ import { JejuHealthcare } from './app/pages/JejuHealthcare';
 const pages = {
   '/': Home,
   '/healthcare': Healthcare,
+  '/marketing': Marketing,
+  '/website': Website,
   '/projects': Projects,
   '/about': About,
   '/insights': Insights,
@@ -25,6 +29,7 @@ const pages = {
   '/ax/medical': AxMedical,
   '/ax/cases': AxCases,
   '/ax/medical/jeju': JejuHealthcare,
+  '/patients': Patients,
   '/contact': Contact
 };
 export function renderPublicMarketingPages() {

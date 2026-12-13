@@ -11,7 +11,9 @@ export function Ax() {
     search
   } = useLocation();
   if (hash === '#cases') return <Navigate replace to={'/ax/cases' + search} />;
-  return <div className="med-site med-ax-hub"><MedicalSEO title="의료와 산업의 AX 개발 사례" description="환자 앱과 병원 프로그램, 웹사이트, 공간 관리·건설·보험설계·제조업 플랫폼의 개발 경험을 소개합니다." path="/ax" /><PageHero eyebrow="AX CASES" title="의료와 기업의 AX 사례" text="환자와 병원을 연결하는 서비스부터 산업별 업무 플랫폼까지, 실제 개발 사례를 살펴보세요." /><AxNavigation />
+  return <div className="med-site med-ax-hub"><MedicalSEO title="의료와 산업의 AX 개발 사례" description="환자 앱과 병원 프로그램, 웹사이트, 공간 관리·건설·보험설계·제조업 플랫폼의 개발 경험을 소개합니다." path="/ax" /><PageHero eyebrow="AX CASES" title="입원 상담부터 살펴보는 의료 AX" text="환자·보호자 앱과 병원 임직원 앱에서 하나의 문의를 어떻게 주고받는지 확인해 보세요.">
+      <div className="med-actions"><TextLink to="/ax/medical">의료 AX 시연 보기</TextLink><TextLink to="/ax/cases">산업별 AX 사례</TextLink></div>
+    </PageHero><AxNavigation />
     <div className="med-wrap ax-hub-jumps"><a href="#medical-ax-cases">의료 AX · {medicalAxCases.length}개 사례</a><a href="#industry-ax-cases">기업 AX · {industryAxCases.length}개 사례</a></div>
     <section className="ax-hub-cases med-wrap" aria-label="의료와 기업 AX 사례">
       {[{id:'medical-ax-cases',title:'의료 AX',label:'MEDICAL',items:medicalAxCases,path:'/ax/medical'}, {id:'industry-ax-cases',title:'기업 AX',label:'BUSINESS',items:industryAxCases,path:'/ax/cases'}].map(group => <div key={group.id} id={group.id} className="ax-hub-group"><div className="ax-hub-group-heading"><Eyebrow>{group.label}</Eyebrow><h2>{group.title}</h2></div><div className="ax-hub-list">{group.items.map(item => <article key={item.id} className={`ax-hub-case ${caseScreens[item.id] ? 'ax-hub-case-with-screen' : ''}`}>
