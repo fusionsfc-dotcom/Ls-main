@@ -120,20 +120,33 @@ try {
           assert(box.y>=0 && box.y+box.height<=height, width+' '+name);
         }
       }
-      if (path !== '/patients') {
-        const header = page.locator('.med-header-inner');
-        const phone = header.locator('.direct-call');
+      {
+        const phone = page.locator('.med-header-inner .direct-call:visible, .fixed-inquiry .direct-call:visible');
+        assert.equal(await phone.count(),1,'one persistent phone '+path);
         assert.equal(await phone.getAttribute('href'),'tel:+821092970940');
-        assert((await phone.innerText()).includes('010-9297-0940'));
-        const mark = await header.locator('.med-logo').boundingBox();
-        const callBox = await phone.boundingBox();
-        assert(mark.x+mark.width<=callBox.x && callBox.x+callBox.width<=width,'phone clear '+width);
-        if (width===390) assert(await header.locator('a[href="sms:+821092970940"]').isVisible());
-        if (width>=1024) assert(await header.locator('.direct-copy').isVisible());
+        assert.match(await phone.innerText(),/문의[\s\S]*010-9297-0940/);
+        const box = await phone.boundingBox();
+        assert(box.y>=0 && box.y+box.height<=height && box.x+box.width<=width,'phone clear '+width);
+        if (width===390) assert(await page.locator('.fixed-inquiry a[href="sms:+821092970940"]').isVisible());
+        if (width>=1024) assert(await page.locator('.fixed-inquiry .direct-copy').isVisible());
+        if (width<768) {
+          const menu = await page.locator('.med-mobile-tabbar').boundingBox();
+          assert(box.y+box.height<=menu.y,'phone clear of navigation');
+        }
+        if (path==='/') {
+          await page.evaluate(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'instant'}));
+          const end = await phone.boundingBox();
+          assert(Math.abs(end.y-box.y)<1, 'phone remains fixed while scrolling');
+          assert(await phone.evaluate(el=>{
+            const r=el.getBoundingClientRect();
+            return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+          }), 'phone clickable at end of page');
+          await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+        }
       }
       if (width < 768 && path === '/contact') {
         const toggle = await page.locator('.ls-motion-toggle').boundingBox();
-        const guide = await page.locator('.med-header-inner .direct-contact').boundingBox();
+        const guide = await page.locator('.med-header-inner .direct-contact:visible, .med-header-inner .patient-home-link:visible').boundingBox();
         assert(toggle.y+toggle.height <= 72 && guide.x+guide.width <= toggle.x, 'separate mobile controls');
       }
       if (path === '/projects') {

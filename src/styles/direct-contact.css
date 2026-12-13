@@ -62,3 +62,60 @@
 @media (prefers-contrast:more) {
   .direct-contact .direct-call { background:#08255b; }
 }
+
+/* The phone stays outside the blurred header so its fixed position uses the viewport. */
+.fixed-inquiry {
+  position:fixed; z-index:91; right:20px;
+  bottom:calc(70px + env(safe-area-inset-bottom));
+  font-family:'Noto Sans KR',sans-serif;
+}
+.fixed-inquiry .direct-contact {
+  display:flex; padding:3px; gap:0;
+  background:linear-gradient(115deg,#103267,#2455b9);
+  border:1px solid #ffffffbf; border-radius:28px;
+  box-shadow:0 6px 18px #0b214137, inset 0 1px 2px #ffffff35;
+}
+.fixed-inquiry .direct-contact :is(a,button) {
+  color:white; background:transparent; border:none;
+  min-height:44px; border-radius:24px;
+}
+.fixed-inquiry .direct-call {
+  flex-direction:row; gap:9px; padding:0 13px 0 5px;
+}
+.fixed-inquiry .direct-call span { font-size:14px; gap:8px; }
+.fixed-inquiry .direct-call svg {
+  box-sizing:content-box; width:16px; height:16px; padding:8px;
+  background:#fff; color:#143f91; border-radius:50%;
+}
+.fixed-inquiry .direct-call strong { font-size:16px; letter-spacing:0; }
+.fixed-inquiry .direct-contact :is(.direct-sms,.direct-copy) {
+  position:relative; margin-right:3px; font-size:12px;
+}
+.fixed-inquiry :is(.direct-sms,.direct-copy)::before {
+  content:""; position:absolute; left:0; top:10px; height:24px; width:1px; background:#ffffff57;
+}
+.fixed-inquiry .direct-contact :is(a,button):hover { background:#ffffff20; }
+.fixed-inquiry .direct-notice:not(:empty) { top:auto; bottom:calc(100% + 8px); }
+.med-header-inner .direct-contact { display:none; }
+.med-header .patient-home-link { font-size:13px; font-weight:700; }
+.ls-sheet .patient-consulting { display:flex; justify-content:center; }
+.med-header.med-mobile-menu .direct-contact { position:sticky; top:0; z-index:1; align-self:flex-start; }
+html:has(.fixed-inquiry) { scroll-padding-bottom:calc(134px + env(safe-area-inset-bottom)); }
+html:has(.fixed-inquiry) .med-footer { padding-bottom:calc(145px + env(safe-area-inset-bottom)); }
+@media(max-width:767px) {
+  .fixed-inquiry {
+    right:max(12px, calc(50% - 250px));
+    bottom:calc(77px + max(9px,env(safe-area-inset-bottom)));
+  }
+  .med-header .patient-home-link { font-size:11px; }
+  html:has(.fixed-inquiry) { scroll-padding-bottom:calc(152px + env(safe-area-inset-bottom)); }
+  html:has(.fixed-inquiry) .med-footer { padding-bottom:calc(165px + env(safe-area-inset-bottom)); }
+}
+/* Keep the action in the sticky masthead on short or keyboard-constrained screens. */
+@media(max-width:767px) and (max-height:829px), (max-height:540px) {
+  .fixed-inquiry { display:none; }
+  .med-header-inner .direct-contact { display:inline-flex; }
+  .med-header .patient-home-link { display:none; }
+  html:has(.fixed-inquiry) { scroll-padding-bottom:calc(90px + env(safe-area-inset-bottom)); }
+}
+@media print { .fixed-inquiry { display:none; } }

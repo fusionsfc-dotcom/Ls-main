@@ -143,6 +143,9 @@ function SheetPage({children,active,entry,open}:{
         });
       }}/> : children}
     </div>
+    {patient && <div className="ls-sheet-cta patient-consulting">
+      <DirectContact label="컨설팅 문의" />
+    </div>}
     {!contact && !patient && <div className="ls-sheet-cta">
       <p>{hint}</p>
       <DirectContact />

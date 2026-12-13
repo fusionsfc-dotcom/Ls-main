@@ -8,6 +8,7 @@ export function BrandLogo({ onClick }: { onClick?: () => void } = {}) {
 }
 export function Header() {
   const location = useLocation();
+  const patientGuide = location.pathname === '/patients';
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const mobileTrigger = useRef<HTMLButtonElement>(null);
@@ -67,12 +68,14 @@ export function Header() {
       <div className="med-wrap med-header-inner">
         <BrandLogo />
         <nav className="med-desktop-nav" aria-label="주 메뉴">{menuLinks}</nav>
-        {location.pathname === '/patients'
-          ? <a className="med-happylife-link patient-home-link" href="https://happylifecare.kr/" target="_blank" rel="noopener noreferrer" aria-label="해피라이프케어 새 창에서 열기"><span>해피라이프케어</span><ArrowUpRight size={14} aria-hidden="true"/></a>
-          : <DirectContact />}
+        <a className="med-happylife-link patient-home-link" href="https://happylifecare.kr/" target="_blank" rel="noopener noreferrer" aria-label="해피라이프케어 새 창에서 열기"><span>해피라이프케어</span><ArrowUpRight size={14} aria-hidden="true"/></a>
+        <DirectContact label={patientGuide ? '컨설팅 문의' : '전화 문의'} />
         <button ref={trigger} className="med-menu-button" aria-label="메뉴 열기" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(true)}><Menu size={25} /></button>
       </div>
     </header>
+    {!open && !location.pathname.startsWith('/admin') && <div className="fixed-inquiry">
+      <DirectContact label={patientGuide ? '컨설팅 문의' : '전화 문의'} />
+    </div>}
     <nav className="med-mobile-tabbar" aria-label="모바일 주 메뉴">
       {shortcuts.map(({path,icon:Icon}) => (
         <Link key={path} to={path} aria-current={active(path) ? 'page' : undefined}>

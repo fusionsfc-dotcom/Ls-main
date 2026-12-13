@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Copy, MessageSquare, Phone } from 'lucide-react';
 import { brand } from '../data/medicalPositioning';
 
-export function DirectContact() {
+export function DirectContact({ label = '전화 문의' }: {label?:string} = {}) {
   const [notice, setNotice] = useState('');
   useEffect(() => {
     if (!notice) return;
@@ -20,8 +20,8 @@ export function DirectContact() {
   }
 
   return <div className="direct-contact" role="group" aria-label="석현이 대표에게 컨설팅 문의">
-    <a className="direct-call" href={brand.dial} aria-label={'석현이 대표에게 전화하기 ' + brand.phone}>
-      <span><Phone size={13} aria-hidden="true"/>대표 상담</span>
+    <a className="direct-call" href={brand.dial} aria-label={label + ' ' + brand.phone + ' 석현이 대표에게 전화하기'}>
+      <span><Phone size={13} aria-hidden="true"/>{label}</span>
       <strong>{brand.phone}</strong>
     </a>
     <a className="direct-sms" href={brand.dial.replace('tel:', 'sms:')} aria-label={'석현이 대표에게 문자 보내기 ' + brand.phone}>
