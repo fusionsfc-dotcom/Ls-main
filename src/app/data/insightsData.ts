@@ -21,6 +21,23 @@ export interface InsightItem {
 export const insightsData: InsightItem[] = [
 {
   "domain": "healthcare",
+  "medicalBoard": "cancer-report",
+  "category": "LS AX 리포트",
+  "title": "LS AX 리포트 - 항암 뒤 딸꾹질과 장루 장애 진단, 검체검사 신고",
+  "date": "2026.12.14",
+  "publishedAt": "2026-12-14",
+  "excerpt": "항암 뒤 딸꾹질을 의료진에게 알릴 때, 장루·요루 장애 진단 시기와 검체검사 계약 신고 조건을 정리했습니다.",
+  "readTime": "종합 리포트",
+  "highlights": [
+    "항암 뒤 딸꾹질",
+    "장루·요루 장애 진단",
+    "검체검사 계약 신고"
+  ],
+  "isFeatured": true,
+  "link": "/reports/daily/ls-ax-2026-12-14.html"
+},
+{
+  "domain": "healthcare",
   "medicalBoard": "hospital-ax",
   "category": "병원·헬스케어 AI·AX",
   "title": "병원 AI, 어디까지 안내하고 언제 직원에게 넘길까",
