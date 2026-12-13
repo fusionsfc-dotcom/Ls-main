@@ -20,14 +20,6 @@
 .consultant-experience dt { font-size:clamp(13px,1.2vw,16px); color:#304867; font-weight:600; letter-spacing:-.03em; }
 .consultant-experience dd { color:#2851b0; font-size:clamp(32px,3.35vw,50px); font-weight:720; letter-spacing:-.06em; line-height:1.18; margin:4px 0 0; font-variant-numeric:tabular-nums; }
 .consultant-experience dd span { margin-left:5px; font-size:.48em; font-weight:600; letter-spacing:-.04em; }
-.consulting-copy .consultant-experience { margin-top:20px; position:relative; }
-.consulting-copy .consultant-experience > div {
-  border:0;
-  padding-inline:calc(var(--hero-inset) + 1px) 0;
-}
-.consulting-copy .consultant-experience::before {
-  content:""; position:absolute; inset:3px auto 3px 50%; width:1px; background:#c9d5eb;
-}
 @media(max-width:360px) {
   .consultant-experience { gap:10px; }
   .consultant-experience div + div { padding-left:10px; }
@@ -157,28 +149,6 @@
   .offer .offer-intro h1 { font-size:7.2vw; }
 }
 
-.home-offers { margin-top:var(--hero-gap); }
-.home-offers a {
-  display:grid; grid-template-columns:1fr auto; align-items:center;
-  color:#234997; padding:14px var(--hero-inset); background:#fff;
-  border:1px solid #cfdbef; border-radius:14px; box-shadow:0 5px 16px #18356b08;
-}
-.home-offers a:nth-child(2) { color:#00665f; border-color:#c1dedc; }
-.home-offers a:last-child { color:#5a429e; border-color:#d9cff2; }
-.home-offers a:hover { border-color:currentColor; }
-.home-offers strong,.home-offers span { grid-column:1/-1; letter-spacing:-.035em; }
-.home-offers strong { margin-top:8px; font-size:16px; line-height:1.35; }
-.home-offers span { margin-top:4px; font-size:13px; line-height:1.4; color:#374e67; }
-.home-offers i { font-style:normal; }
-.home-offers strong br { display:none; }
-.home-offers a { padding-inline:clamp(12px,2.7cqi,18px); }
-@container (max-width: 500px) {
-  .home-offers a { padding:12px clamp(8px,3cqi,14px); }
-  .home-offers strong br { display:block; }
-  .home-offers strong { font-size:clamp(14px,4.55cqi,17px); }
-  .home-offers span { font-size:clamp(12px,3.7cqi,14px); }
-  .home-offers i { display:none; }
-}
 @media(max-width:800px) {
   .offer .offer-intro h1 { font-size:clamp(21px,6.7vw,38px); }
   .offer .offer-intro h1 + p { font-size:16px; line-height:1.65; }

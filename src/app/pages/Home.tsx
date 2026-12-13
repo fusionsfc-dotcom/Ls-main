@@ -1,11 +1,12 @@
-import { ConsultantExperience } from '../components/medical/ConsultantExperience';
+import { ConsultingCover } from '../components/medical/ConsultingCover';
+import { useState } from 'react';
 import { caseScreens } from '../components/medical/CaseScreenshot';
 import { CampaignHighlights } from '../components/medical/CampaignHighlights';
 import { CaseVisual } from '../components/medical/EditorialVisuals';
 import { ServicePhoto } from '../components/medical/ServicePhoto';
-import { ArrowUpRight, Megaphone, PanelsTopLeft, Workflow } from 'lucide-react';
+import { ArrowUpRight, Plus } from 'lucide-react';
 import { Link } from 'react-router';
-import { ActionLink, ContactBand, Credentials, Eyebrow, MedicalSEO, SectionHeading, TextLink } from '../components/medical/MedicalUI';
+import { ContactBand, Credentials, Eyebrow, MedicalSEO, SectionHeading, TextLink } from '../components/medical/MedicalUI';
 import { brand, medicalServices } from '../data/medicalPositioning';
 import { featuredProjects } from '../data/hospitalProjects';
 import { PvmPractice } from '../components/medical/PvmPractice';
@@ -72,45 +73,43 @@ function ConsultantStrengths() {
   );
 }
 
-export function Home() {
-  return <div className="med-site">
-    <MedicalSEO title="암요양·암재활 병원 개원과 운영 컨설팅" description={brand.description} path="/" />
-    <section className="consulting-hero">
-      <div className="med-wrap">
-        <div className="consulting-copy">
-          <Eyebrow>병원 운영과 광고 기획을 함께 해 온 LS컨설팅</Eyebrow>
-          <h1>암요양·암재활 병원의 <br/>개원과 운영을 설계합니다</h1>
-          <p className="med-lead">병원에서는 매일 하는 일이지만 환자에게는 큰 도움이 되는 일이 있습니다. 직원들과 편하게 이야기를 나누며 그런 순간을 찾아, 병원의 노력과 성과를 과장 없이 전합니다.</p>
-          <div className="med-actions">
-            <ActionLink to="/contact?topic=diagnosis">병원 운영 진단 문의</ActionLink>
-            <ActionLink to="/projects" secondary>수행 사례 보기</ActionLink>
-          </div>
-          <Link to="/ax/medical/jeju" className="home-jeju">
-            <span>제주 병의원 홍보대행 · <strong>첫 달 0원</strong> →</span>
-          </Link>
-          <nav className="home-offers" aria-label="병의원 홍보·홈페이지·업무 AX 바로가기">
-            <Link to="/marketing">
-              <Megaphone aria-hidden="true" size={21}/><ArrowUpRight aria-hidden="true" size={17}/>
-              <strong>병의원 <br/>홍보대행</strong><span>취재<i> 예시</i>·견적<i> 기준</i></span>
-            </Link>
-            <Link to="/website">
-              <PanelsTopLeft aria-hidden="true" size={21}/><ArrowUpRight aria-hidden="true" size={17}/>
-              <strong>AI 최적화 <br/>홈페이지</strong><span><i>콘텐츠·</i>구축 사례</span>
-            </Link>
-            <Link to="/ax/medical#inquiry-demo">
-              <Workflow aria-hidden="true" size={21}/><ArrowUpRight aria-hidden="true" size={17}/>
-              <strong>병원 업무 <br/>AX 설계</strong><span><i>입원 </i>상담 시연</span>
-            </Link>
-          </nav>
-          <ConsultantExperience />
-          <TextLink to="/#hospital-marketing">광고 기획 · 병원 운영 · AI 개발 이력 보기</TextLink>
+function ServiceGuide() {
+  const [selected, setSelected] = useState(medicalServices[0].id);
+  return <section className="med-section consultation-guide">
+    <div className="med-wrap">
+      <SectionHeading eyebrow="Consulting services" title="병원 과제별 컨설팅">
+        <TextLink to="/healthcare">컨설팅 자세히 보기</TextLink>
+      </SectionHeading>
+      <div className="guide-grid">
+        <div className="guide-visual" aria-hidden="true">
+          <img key={selected} src={'/images/service-photos-v1/'+selected+'-1200.webp'}
+            alt="" loading="lazy" width="1200" height="675"/>
+        </div>
+        <div>
+          {medicalServices.map(service => (
+            <details key={service.id} name="ls-consulting-services" open={selected === service.id} onToggle={event => {
+              if (event.currentTarget.open) setSelected(service.id);
+            }}>
+              <summary><span>{service.number}</span>
+                {service.id === 'communication' ? '홍보대행·AI 최적화 홈페이지' : service.title}
+                <Plus aria-hidden="true" size={20}/>
+              </summary>
+              <div className="guide-mobile-photo"><ServicePhoto kind={service.id}/></div>
+              <p>{service.description}</p>
+              <p><b>산출물 예시</b> {service.output}</p>
+              <TextLink to={'/healthcare#'+service.id}>{service.title} 자세히 보기</TextLink>
+            </details>
+          ))}
         </div>
       </div>
-      <img src="/images/service-photos-v1/opening-1200.webp"
-        srcSet="/images/service-photos-v1/opening-480.webp 480w, /images/service-photos-v1/opening-768.webp 768w, /images/service-photos-v1/opening-1200.webp 1200w"
-        sizes="(max-width: 800px) 100vw, 54vw" width="1200" height="675" fetchPriority="high"
-        alt="병원 개원 계획과 도면을 함께 검토하는 상담 장면 예시" />
-    </section>
+    </div>
+  </section>;
+}
+
+export function Home() {
+  return <div className="med-site ls-home">
+    <MedicalSEO title="암요양·암재활 병원 개원과 운영 컨설팅" description={brand.description} path="/" />
+    <ConsultingCover />
     <section className="med-section med-project-showcase">
       <div className="med-wrap">
         <SectionHeading eyebrow="SELECTED WORK" title="대표 수행 사례">
@@ -137,25 +136,7 @@ export function Home() {
       </div>
     </section>
     <ConsultantStrengths />
-    <section className="med-section">
-      <div className="med-wrap">
-        <SectionHeading eyebrow="CONSULTING" title="병원 과제별 컨설팅">
-          <TextLink to="/healthcare">컨설팅 자세히 보기</TextLink>
-        </SectionHeading>
-        <div className="med-service-grid">
-          {medicalServices.map(service => (
-            <Link to={`/healthcare#${service.id}`} className="med-service-card" key={service.id}>
-              <ServicePhoto kind={service.id}/>
-              <span className="med-number">{service.number}</span>
-              <h3>{service.id === 'communication' ? '홍보대행·AI 최적화 홈페이지' : service.title}</h3>
-              <p>{service.description}</p>
-              <div className="med-service-output"><span>산출물 예시</span>{service.output}</div>
-              <ArrowUpRight size={21} aria-hidden="true" />
-            </Link>
-          ))}
-        </div>
-      </div>
-    </section>
+    <ServiceGuide />
     <PvmPractice />
     <section className="med-section">
       <div className="med-wrap med-split ax-teaser">

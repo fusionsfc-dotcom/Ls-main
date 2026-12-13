@@ -96,30 +96,30 @@ try {
         }
       }
       if (path === '/') {
-        const hero = page.locator('.consulting-copy');
-        const rows = await hero.evaluate(root => {
-          const measure = el => {
-            const {left,right} = el.getBoundingClientRect();
-            return [left,right];
-          };
-          return ['.med-actions > a','.home-offers > a','.consultant-experience > div',
-            '.home-offers strong','.consultant-experience dt','.med-text-link']
-            .map(selector => Array.from(root.querySelectorAll(selector),measure).flat());
-        });
-        const [buttons,offers,stats,titles,labels,career] = rows;
-        for (const row of [buttons,stats]) {
-          assert.equal(row.length,4);
-          assert(row.every((v,i)=>Math.abs(v-buttons[i])<1),width+'px aligned hero columns');
-          assert(Math.abs((row[1]-row[0])-(row[3]-row[2]))<1,width+'px equal column widths');
-        }
-        assert.equal(offers.length,6);
-        assert(Math.abs(offers[0]-buttons[0])<1 && Math.abs(offers[5]-buttons[3])<1,width+'px aligned services');
-        assert([0,2,4].every(i=>Math.abs(offers[i+1]-offers[i]-(offers[1]-offers[0]))<1),width+'px three equal cards');
-        assert(Math.abs(titles[0]-labels[0])<8,width+'px consistent inset');
+        const hero = page.locator('.ls-cover');
+        assert.equal(await hero.locator('.consultant-experience > div').count(),2);
+        assert.equal(await hero.locator('.home-offers a').count(),3);
+        assert(await hero.evaluate(root => {
+          const row = sel => Array.from(root.querySelectorAll(sel), el=>el.getBoundingClientRect());
+          const offers = row('.home-offers a');
+          const buttons = row('.med-actions > a');
+          const [layout] = row('.cover-layout');
+          const [career] = row('.med-text-link');
+          return offers.every(r=>Math.abs(r.width-offers[0].width)<1) &&
+            Math.abs(offers[0].left-layout.left)<1 && Math.abs(offers[2].right-layout.right)<1 &&
+            buttons.length===2 && buttons[0].top===buttons[1].top &&
+            (innerWidth>=768 || Math.abs(buttons[0].width-buttons[1].width)<1) &&
+            career.left>=layout.left-1 && career.right<=layout.right+1;
+        }),width+'px cover, services and experience alignment');
         assert(await hero.locator('.home-offers a').evaluateAll(cards=>cards.every(card=>
           card.scrollWidth<=card.clientWidth+1 && Math.abs(card.offsetHeight-cards[0].offsetHeight)<1 &&
           card.offsetTop===cards[0].offsetTop)),width+'px service row');
-        assert(Math.abs(career[0]-buttons[0])<1 && Math.abs(career[1]-buttons[3])<1,width+'px aligned career link');
+        for (const [direction,destination] of [['다음','/contact?topic=marketing'],['다음','/ax/medical#inquiry-demo'],['이전','/contact?topic=marketing'],['이전','/contact?topic=diagnosis']]) {
+          await hero.getByRole('button',{name:direction+' 서비스 소개'}).click();
+          assert.equal(await hero.locator('.med-actions a').first().getAttribute('href'),destination);
+          assert(await hero.locator('.med-actions a').evaluateAll(links=>links.every(a=>a.scrollWidth<=a.clientWidth+1)));
+          assert(await hero.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+        }
         for (const name of ['병원 운영 진단 문의','수행 사례 보기']) {
           const box = await link(name).boundingBox();
           assert(box.y>=0 && box.y+box.height<=height, width+' '+name);
@@ -193,7 +193,7 @@ try {
       assert(Math.abs((await page.evaluate(()=>scrollY))-at)<3,'archive scroll retained');
       for (const [i,target] of ['/about#campaign-career','/report/cancer-journey-execution-manual','/ax/medical#happy-care'].entries()) {
         await go('/');
-        await page.locator('.consulting-copy .med-text-link').click();
+        await page.locator('.ls-cover .med-text-link').click();
         const block = page.locator('.home-strengths .strength').nth(i);
         await block.scrollIntoViewIfNeeded();
         await block.locator('img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
@@ -202,6 +202,14 @@ try {
         assert.equal(page.url(),origin+'/#hospital-marketing');
         await closeSheet();
       }
+    }
+    await go('/');
+    const summaries = page.locator('.guide-grid summary');
+    assert.equal(await summaries.count(),6);
+    for (const i of [1,2,3,4,5,0]) {
+      await summaries.nth(i).click();
+      await page.locator('.guide-grid details').nth(i).locator('a:visible').waitFor();
+      assert.equal(await page.locator('.guide-grid details[open]').count(),1);
     }
     await go('/');
     const jejuEntry = link('제주 병의원 홍보대행 · 첫 달 0원 →');
