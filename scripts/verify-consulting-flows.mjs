@@ -208,8 +208,8 @@ try {
     const launch = page.locator('.header-ai:visible');
     await launch.click();
     await page.locator('dialog.aic-panel[open]').waitFor();
-    assert(await page.locator('.aic-start button').first().isDisabled());
-    await page.locator('.aic-guide input').check();
+    assert.equal(await page.locator('.aic-guide, .aic-panel input[type=checkbox]').count(),0);
+    assert(await page.locator('#aic-notice').isVisible());
     assert(await page.locator('.aic-start button').first().isEnabled());
     await page.keyboard.press('Escape');
     await page.locator('.med-footer a[href="/clinic"]').click();

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import chat from '../api/ai-consult.ts';
 import lead from '../api/lead.ts';
 const question={role:'user',content:'병원 홍보 문의'};
-const body={reportConsent:true,messages:[question],page:'/marketing'};
+const body={reportNotice:'email-v1',messages:[question],page:'/marketing'};
 async function run(fn,data,status=200,headers={},method='POST'){
   let result;
   const res={status(n){assert.equal(n,status);return res},json(v){result=v}};
@@ -17,6 +17,8 @@ delete process.env.OPENAI_MODEL;
 delete process.env.RESEND_API_KEY;
 delete process.env.LS_CONSULT_MAIL_SECRET;
 await run(chat,{...body,reportConsent:false},400);
+await run(chat,{...body,reportNotice:undefined},400);
+await run(chat,{...body,reportNotice:undefined,reportConsent:true},503);
 await run(chat,body,503);
 await run(chat,body,405,{},'GET');
 await run(chat,body,403,{origin:'https://example.invalid'});

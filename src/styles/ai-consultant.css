@@ -26,8 +26,6 @@
 .aic-panel header span { font-size:12px; margin-left:auto; }
 .aic-panel header span::before { content:''; width:8px; height:8px; background:#b8c7ff; border-radius:50%; }
 .aic-panel header span::before { display:inline-block; margin-right:5px; }
-.aic-guide { padding:10px 16px; background:var(--navy-50); font-size:13px; line-height:1.5; }
-.aic-guide strong { color:#184981; margin-right:6px; }
 .aic-panel .aic-feed {
   position:relative; flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain;
   background:var(--ls-wash); padding:14px; scroll-padding:12px;
@@ -110,9 +108,9 @@
   .med-header-inner .header-ai svg { display:none; }
 }
 .med-header-inner:has(.header-ai) .med-logo { min-width:44px; min-height:44px; }
-.aic-guide .aic-consent { display:flex; gap:10px; align-items:center; cursor:pointer; margin-top:6px; min-height:44px; }
 .aic-panel button:disabled { cursor:not-allowed; opacity:.72; }
 @media(max-height:550px) {
   .aic-panel[open] { overflow:auto; }
   .aic-panel .aic-feed { min-height:155px; }
 }
+.aic-panel .aic-notice { margin:0; padding:4px 16px; color:var(--ls-muted); font-size:12px; line-height:1.5; }

@@ -102,7 +102,9 @@ export default async function handler(req,res) {
   const last=messages.at(-1);
   if (last.role!=='user' || !last.content || last.content.length>1500 ||
       messages.reduce((n,m)=>n+m.content.length,0)>4000) return invalid(res,'messages');
-  if (data.reportConsent !== true) return invalid(res,'reportConsent');
+  // Older clients explicitly opt in. Current clients show the notice beside the send control.
+  if (data.reportConsent !== true && !(data.reportConsent === undefined && data.reportNotice === 'email-v1'))
+    return invalid(res,'reportNotice');
   const page=typeof data.page==='string' && data.page.length<=120 ? pages.get(data.page) : undefined;
   const prompt=SYSTEM_PROMPT+'\n[현재 페이지] '+(page || '알 수 없음');
   const key=process.env.OPENAI_API_KEY;
