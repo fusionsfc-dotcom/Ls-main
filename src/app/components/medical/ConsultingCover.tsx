@@ -11,8 +11,6 @@ const chapters = [
     label: 'Healthcare Consulting',
     title: ['제주 병의원 홍보부터', '전국 암병원 운영까지'],
     copy: '제주 병의원의 검색 노출부터 전국 암병원의 개원과 운영, 병원 업무 AI 전환까지. 환자의 질문을 바탕으로 병원이 쌓아 온 노력과 성과를 과장 없이 전합니다.',
-    action: '병원 운영 진단 문의', to: '/contact?topic=diagnosis',
-    more: '수행 사례 보기', detail: '/projects'
   },
   {
     image: 'communication', alt: '병원 사진과 홈페이지 자료를 검토하는 장면 예시',

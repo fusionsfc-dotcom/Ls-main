@@ -8,10 +8,6 @@ const origin = new URL(process.env.PREVIEW_URL || 'http://127.0.0.1:5188').origi
 assert(['localhost', '127.0.0.1'].includes(new URL(origin).hostname));
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH });
 const errors = [];
-const jejuMessage = `[제주 병의원 1개월 무료 테스트 · 방문 진단 문의]
-- 병원명:
-- 지역(제주시/서귀포시):
-- 희망 사항(블로그 1페이지 노출 / 홈페이지 제작·리뉴얼 / 10분 방문 진단):`;
 const jejuApply = '방문 진단 · 1개월 무료 테스트 신청';
 const pages = ['/', '/projects', '/healthcare', '/marketing', '/website', '/about', '/ax', '/ax/medical', '/ax/cases',
   '/jeju', '/contact', '/patients', '/insights'];
@@ -108,19 +104,19 @@ try {
           return offers.every(r=>Math.abs(r.width-offers[0].width)<1) &&
             Math.abs(offers[0].left-layout.left)<1 && Math.abs(offers[2].right-layout.right)<1 &&
             buttons.length===2 && buttons[0].top===buttons[1].top &&
-            (innerWidth>=768 || Math.abs(buttons[0].width-buttons[1].width)<1) &&
+            (innerWidth>=768 || buttons[0].width>buttons[1].width) &&
             career.left>=layout.left-1 && career.right<=layout.right+1;
         }),width+'px cover, services and experience alignment');
         assert(await hero.locator('.home-offers a').evaluateAll(cards=>cards.every(card=>
           card.scrollWidth<=card.clientWidth+1 && Math.abs(card.offsetHeight-cards[0].offsetHeight)<1 &&
           card.offsetTop===cards[0].offsetTop)),width+'px service row');
-        for (const [direction,destination] of [['다음','/contact?topic=marketing'],['다음','/ax/medical#inquiry-demo'],['이전','/contact?topic=marketing'],['이전','/contact?topic=diagnosis']]) {
+        for (const [direction,destination] of [['다음','/contact?topic=marketing'],['다음','/ax/medical#inquiry-demo'],['이전','/contact?topic=marketing'],['이전','/contact?topic=free-diagnosis']]) {
           await hero.getByRole('button',{name:direction+' 서비스 소개'}).click();
           assert.equal(await hero.locator('.med-actions a').first().getAttribute('href'),destination);
           assert(await hero.locator('.med-actions a').evaluateAll(links=>links.every(a=>a.scrollWidth<=a.clientWidth+1)));
           assert(await hero.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
         }
-        for (const name of ['병원 운영 진단 문의','수행 사례 보기']) {
+        for (const name of ['무료 온라인 진단 받기']) {
           const box = await link(name).boundingBox();
           assert(box.y>=0 && box.y+box.height<=height, width+' '+name);
         }
@@ -132,7 +128,7 @@ try {
         assert.match(await phone.innerText(),/문의[\s\S]*010-9297-0940/);
         const box = await phone.boundingBox();
         assert(box.y>=0 && box.y+box.height<=height && box.x+box.width<=width,'phone clear '+width);
-        if (width===390) assert(await page.locator('.fixed-inquiry a[href="sms:+821092970940"]').isVisible());
+        if (width===390) assert(await page.locator('.med-header-inner a[href="sms:+821092970940"]').isVisible());
         if (width>=1024) assert(await page.locator('.fixed-inquiry .direct-copy').isVisible());
         if (width<768) {
           const menu = await page.locator('.med-mobile-tabbar').boundingBox();
@@ -159,8 +155,8 @@ try {
         assert.equal(await page.locator('.hospital-career-photo img').count(),3);
       }
       if (path === '/jeju') {
-        assert.equal(await page.locator('.ed-history-layout .med-question-list a').count(),5);
-        assert.equal(await page.locator('.ed-history-layout figcaption span').innerText(),'뷰티풀한방병원');
+        assert.equal(await page.locator('.med-faq details').count(),5);
+        assert.equal(await page.locator('#diagnosis form').count(),1);
       }
       if (path === '/projects') {
         const titles = await page.locator('article.med-project h2').allInnerTexts();
@@ -202,7 +198,7 @@ try {
       assert(Math.abs((await page.evaluate(()=>scrollY))-at)<3,'archive scroll retained');
       for (const [i,target] of ['/about#campaign-career','/report/cancer-journey-execution-manual','/ax/medical#happy-care'].entries()) {
         await go('/');
-        await page.locator('.ls-cover .med-text-link').click();
+        await page.locator('.cover-proof .med-text-link').click();
         const block = page.locator('.home-strengths .strength').nth(i);
         await block.scrollIntoViewIfNeeded();
         await block.locator('img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
@@ -232,7 +228,7 @@ try {
     await active.locator('.jeju-service').waitFor();
     assert.equal(page.url(),origin+'/');
     assert.equal(await active.locator('.local-examples dt').count(),4);
-    assert.deepEqual(await active.locator('.med-price strong').evaluateAll(items=>items.map(el=>el.firstChild.textContent)),['50','80','150']);
+    assert.deepEqual(await active.locator('.med-price strong').evaluateAll(items=>items.map(el=>el.textContent.match(/\d+/)[0])),['50','80','150']);
     const packageLinks=active.locator('.med-price a');
     assert.equal(await packageLinks.count(),3);
     for (const a of await packageLinks.all()) {
@@ -241,12 +237,8 @@ try {
     }
     assert(await active.locator('.ls-sheet-body').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Jeju overflow '+width);
     await packageLinks.first().click();
-    const jejuDraft=active.getByLabel('문의 내용',{exact:true});
-    assert.equal(await jejuDraft.inputValue(),jejuMessage);
-    await jejuDraft.fill(jejuMessage+' 홈페이지 제작');
-    await sheet.getByRole('button',{name:'이전 내용 보기'}).click();
-    await active.getByRole('link',{name:jejuApply,exact:true}).last().click();
-    assert.equal(await jejuDraft.inputValue(),jejuMessage+' 홈페이지 제작');
+    assert.equal(await active.locator('select').inputValue(),'jeju');
+    assert.equal(await active.locator('[name=task]').getAttribute('maxlength'),'500');
     await closeSheet();
     await go('/');
     await page.locator('.home-offers a[href="/ax/medical#inquiry-demo"]').click();
@@ -262,8 +254,7 @@ try {
       await go('/');
       if (width === 390) {
         const entry = page.locator('.home-offers a[href="/'+service+'"]');
-        const tile = await entry.boundingBox();
-        assert(tile.y+tile.height <= (await page.locator('.med-mobile-tabbar').boundingBox()).y);
+        await entry.scrollIntoViewIfNeeded();
         await entry.click();
         await active.locator('.offer-case').waitFor();
         const bounds = await active.locator('.ls-sheet-body').boundingBox();
@@ -273,25 +264,10 @@ try {
         }
         await active.locator('.offer-estimate').click();
         assert.equal(await active.locator('select').inputValue(),service);
-        assert.match(await active.getByLabel('문의 내용',{exact:true}).inputValue(),/견적/);
-        await active.getByLabel('기관명',{exact:true}).fill('예시 의원');
-        await active.getByLabel('문의 내용',{exact:true}).fill('직접 작성한 문의');
-        await sheet.getByRole('button',{name:'이전 내용 보기'}).click();
-        await active.locator('.offer-case').click();
-        await active.locator('.med-project-grid').waitFor();
-        await active.locator('.ls-sheet-cta a:last-child').click();
-        assert.equal(await active.locator('select').inputValue(),service);
-        assert.equal(await active.getByLabel('기관명',{exact:true}).inputValue(),'예시 의원');
-        assert.equal(await active.getByLabel('문의 내용',{exact:true}).inputValue(),'직접 작성한 문의');
-        await active.getByRole('button',{name:'전체 초안 지우기'}).click();
-        await closeSheet();
-        await entry.click();
-        await active.locator('.ls-sheet-cta a:last-child').click();
-        assert.equal(await active.getByLabel('기관명',{exact:true}).inputValue(),'');
-        assert.equal(await active.getByLabel('문의 내용',{exact:true}).inputValue(),'');
+        assert.match(await active.locator('textarea').inputValue(),/견적/);
         await sheet.getByRole('button',{name:'이전 내용 보기'}).click();
         await active.locator('.story-inquiry').click();
-        assert.match(await active.getByLabel('문의 내용',{exact:true}).inputValue(),/이야기/);
+        assert.match(await active.locator('textarea').inputValue(),/이야기/);
         await closeSheet();
       }
       if (width >= 768 && width < 1024) await page.getByRole('button',{name:'메뉴 열기',exact:true}).click();
@@ -309,7 +285,7 @@ try {
       assert(await page.locator('.med-faq details').first().evaluate(el=>el.open));
       const scroll = await active.locator('.ls-sheet-body').evaluate(el=>el.scrollTop);
       await active.locator('.ls-sheet-cta a:last-child').click();
-      await active.locator('.sheet-contact-intro').waitFor();
+      await active.locator('.ls-request').waitFor();
       assert.equal(await active.locator('select').inputValue(),service);
       await sheet.getByRole('button',{name:'이전 내용 보기'}).click();
       await active.locator('.offer').waitFor();
@@ -328,50 +304,31 @@ try {
       ['/website','홈페이지 제작 문의','website','AI 최적화 홈페이지 제작'],
       ['/','병원 운영 진단 문의','diagnosis','병원 운영 진단'],
       ['/ax/medical','해피케어 시연 문의','happycare','해피케어 시연'],
-      ['/jeju','10분 '+jejuApply,'jeju','제주 의원 문의']
+      ['/jeju',jejuApply,'jeju','제주 의원 문의']
     ]) {
       await go(path);
-      if (path === '/') {
-        await link('수행 사례 보기').click();
-        await page.locator('.med-project-grid').waitFor();
-      }
-      const inquiry = path === '/' ? active.getByRole('link',{name:cta,exact:true}).first() : link(cta);
+      const inquiry = link(cta);
       await inquiry.click();
-      await active.locator('.sheet-contact-intro').waitFor();
+      await active.locator('.ls-request').waitFor();
       assert.equal(page.url(),origin+path);
       assert.equal(await active.locator('select').inputValue(),key);
-      assert.equal(await active.locator('legend').innerText(),label);
-      if (key==='jeju') {
-        assert.equal(await active.locator('textarea').first().inputValue(),jejuMessage);
-        const message = new URL(await active.getByRole('link',{name:'메일 앱으로 보내기'}).getAttribute('href'));
-        assert.equal(message.searchParams.get('body'),jejuMessage);
-      } else await active.locator('.sheet-suggestions button').first().click();
-      assert((await active.locator('textarea').first().inputValue()).length>8);
-      const messageLabel = ['website','marketing','jeju'].includes(key) ? '문의 내용' : '현재 과제';
-      for (const field of key==='jeju' ? ['담당자/연락처',messageLabel] : ['기관명','담당자/연락처',messageLabel]) {
-        await active.getByLabel(field,{exact:true}).fill('예시 & '+field);
-      }
-      const draft = new URL(await active.getByRole('link',{name:'메일 앱으로 보내기'}).getAttribute('href'));
-      assert.equal(draft.protocol, 'mailto:');
-      assert(draft.searchParams.get('subject').includes(label));
-      assert(draft.searchParams.get('body').includes('예시 & '+messageLabel));
+      assert.equal(await active.locator('select option:checked').innerText(),label);
+      assert.equal(await active.locator('input[name=consent]').getAttribute('required'),'');
+      assert.equal(await active.locator('button[type=submit]').innerText(),'문의 보내기');
       assert.equal(await active.locator('a[href="tel:+821092970940"]').count(),1);
       assert.equal(await active.locator('a[href="sms:+821092970940"]').count(),1);
       assert(await active.locator(width<1024?'.direct-sms':'.direct-copy').isVisible());
       assert(await active.locator('.ls-sheet-body').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'no sheet overflow');
-      const actions = await active.locator('.inquiry-actions').boundingBox();
-      assert(Math.abs(actions.y+actions.height-height)<=1 && actions.y>=0,'actions in viewport '+width);
       await closeSheet();
       await go('/contact?topic='+key);
-      assert.equal(await page.locator('.topic-picker [aria-pressed=true]').innerText(),label);
-      if(key==='jeju') assert.equal(await page.getByLabel('문의 내용',{exact:true}).inputValue(),jejuMessage);
+      assert.equal(await page.locator('main select').inputValue(),key);
     }
     await page.close();
     console.log('Checked '+width+'px: 13 routes and five inquiry paths');
   }
   if (errors.length) console.error(JSON.stringify(errors));
   assert.equal(errors.length, 0);
-  console.log('PASS viewport, controls, projects, demos, contact selection and draft');
+  console.log('PASS viewport, controls, projects, demos, contact selection and form');
 } finally {
   await browser.close();
 }

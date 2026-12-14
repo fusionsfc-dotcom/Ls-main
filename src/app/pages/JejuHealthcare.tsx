@@ -61,7 +61,7 @@ export function JejuHealthcare() {
     <section className="med-section">
       <div className="med-wrap">
         <SectionHeading eyebrow="제주 의원별 점검 예시" title="제주 병의원 1,049곳을 보고 있습니다"
-          text="지역과 진료과별로 플레이스·지도 → 진료·이용 안내 → 문의·예약 순서로 환자가 어디에서 멈추는지 살펴봅니다." />
+          text="환자가 플레이스·지도에서 의원을 찾고 진료 안내를 읽은 뒤 문의하거나 예약하기까지, 어느 단계에서 멈추는지 지역과 진료과별로 살펴봅니다." />
         <dl className="local-examples">
           <dt>정형외과</dt><dd>지도에는 진료 중인데 접수가 끝났다면, 진료 종료와 접수 마감 시각을 나눠 적고 당일 접수 문의 전화를 연결합니다.</dd>
           <dt>재활의학과</dt><dd>치료실 사진을 봐도 처음에 어디로 가야 할지 모른다면, 주차장부터 접수처까지의 길과 초진 예약 방법을 함께 안내합니다.</dd>
@@ -73,10 +73,10 @@ export function JejuHealthcare() {
     </section>
     <section id="package" className="med-section med-paper"><div className="med-wrap"><JejuPilot /><SectionHeading eyebrow="JEJU SERVICE PACKAGES" title="외래 의원 맞춤 패키지" text="제주 병의원을 위한 서비스 패키지입니다. 콘텐츠 수량, 기능 연결, 맞춤 개발과 계약 조건은 상담에서 확인합니다." /><div className="med-pricing-grid">{tiers.map(t => <article className="med-price" data-package={t.name} key={t.name}><span className="med-caption">{t.who}</span><h3 style={{
               marginTop: 18
-            }}>{t.name}</h3><strong><span>월 </span>{t.price}<span>만 원부터</span></strong><ul>{t.items.map(i => <li key={i}>{i}</li>)}</ul><PilotLink /></article>)}</div><p className="med-note">암요양·암재활 전문 컨설팅의 공통 가격이 아닙니다. 콘텐츠 검토와 개발 범위, 부가세 및 별도 비용은 계약 전에 확인합니다. 진료·처방·청구를 수행하는 EMR의 대체 제품으로 안내하지 않습니다.</p></div></section>
+            }}>{t.name}</h3><strong><span>월 </span>{t.price}<span>만 원부터</span></strong><ul>{t.items.map(i => <li key={i}>{i}</li>)}</ul><PilotLink /></article>)}</div><p className="med-note">제주 병의원 홍보대행에 적용되는 요금입니다. 콘텐츠 검토와 개발 범위, 부가세 및 별도 비용은 계약 전에 확인합니다. 병원 오피스는 진료·처방·청구에 쓰는 전자의무기록(EMR) 시스템을 대체하지 않습니다.</p></div></section>
     <section id="diagnosis" className="med-section"><div className="med-wrap med-split">
       <SectionHeading eyebrow="제주 병의원" title="무료 온라인 진단표 신청"
-        text="검색 노출 상태, 플레이스·지도 정보, 블로그·콘텐츠, 홈페이지 안내와 예약 동선을 살펴보고 개선 우선순위를 정리해 드립니다." />
+        text="검색 노출 상태, 플레이스·지도 정보, 블로그·콘텐츠, 홈페이지 안내와 예약 동선을 살펴보고 개선 우선순위를 정리해 드립니다. 확인 후 연락드리겠습니다." />
       <Inquiry fixed/>
     </div></section>
     <section className="med-section med-paper"><div className="med-wrap">

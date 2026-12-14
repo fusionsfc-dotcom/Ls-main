@@ -186,6 +186,7 @@ try {
   await page.getByLabel('이메일 주소', {
     exact: true
   }).fill('preview@example.com');
+  await page.locator('.subscription-consent input').check();
   await page.getByRole('button', {
     name: '구독하기',
     exact: true
@@ -199,41 +200,19 @@ try {
   await page.getByLabel('이메일 주소', {
     exact: true
   }).fill('preview@example.com');
+  await page.locator('.subscription-consent input').check();
   await page.getByRole('button', {
     name: '구독하기',
     exact: true
   }).click();
-  await page.getByText('네트워크 오류가 발생했습니다. 다시 시도해주세요.').waitFor();
+  await page.getByText('네트워크 오류가 발생했습니다. 다시 시도해 주세요.').waitFor();
   ok('Newsletter success and network error UI with mocked requests only');
   await visit('/contact?type=ax');
-  assert.equal(await page.getByRole('button', {
-    name: '기업 AX',
-    exact: true
-  }).getAttribute('aria-pressed'), 'true');
-  await page.getByRole('button', {
-    name: '상담·직원교육',
-    exact: true
-  }).click();
-  await page.waitForURL(url => url.searchParams.get('topic') === '상담·직원교육');
-  await page.waitForFunction(() => decodeURIComponent(document.querySelector('a[href^="mailto:"]')?.getAttribute('href') || '').includes('상담·직원교육'));
-  const email = await page.getByRole('link', {
-    name: '메일 앱 열기'
-  }).getAttribute('href');
-  assert(decodeURIComponent(email).includes('상담·직원교육'));
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.getByRole('button', {
-    name: '이메일 주소 복사',
-    exact: true
-  }).click();
-  await page.getByText('이메일 주소를 복사했습니다.', {
-    exact: true
-  }).waitFor();
-  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'fusionsfc@gmail.com');
-  assert.equal(await page.getByRole('link', {
-    name: '010-9297-0940',
-    exact: true
-  }).first().getAttribute('href'), 'tel:+821092970940');
-  ok('Contact topic, mailto, telephone and clipboard');
+  assert.equal(await page.locator('main select').inputValue(),'기업 AX');
+  await page.locator('main select').selectOption('상담·직원교육');
+  assert.equal(await page.locator('main select').inputValue(),'상담·직원교육');
+  assert.equal(await page.locator('main .direct-call').getAttribute('href'),'tel:+821092970940');
+  ok('Contact topic, online form and telephone');
   for (const [from, to] of [['/services', '/ax'], ['/business', '/ax/cases'], ['/services#cases', '/ax/cases'], ['/business#how', '/ax#process'], ['/healthcare#package', '/jeju#package'], ['/healthcare#happylifecare', '/ax/medical#happy-life'], ['/insights?domain=business', '/ax/cases?domain=business#business-insights'], ['/insights?domain=architecture', '/ax/cases?domain=architecture#business-insights']]) {
     await page.goto(base + from);
     await page.waitForURL(base + to);
