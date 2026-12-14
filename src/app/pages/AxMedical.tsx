@@ -3,6 +3,14 @@ import { ActionLink, AxNavigation, MedicalSEO, PageHero, TextLink } from '../com
 import { AxCaseSection } from '../components/medical/AxCaseSection';
 import { medicalAxCases } from '../data/axCases';
 
+import { TODO_CONFIRM } from '../data/confirmation';
+
+const products = TODO_CONFIRM.products;
+const productRows = [
+  ['해피라이프케어', products.platform], ['해피라이프 앱', products.app],
+  ['해피케어', products.care], ['AI 최적화 웹사이트', products.website], ['병원 오피스', products.office]
+];
+const questions = ['개인정보는 어디에 저장하나요?', 'EMR과 연동할 수 있나요?', '도입 비용은 어떻게 산정하나요?', '직원 교육도 포함되나요?'];
 const scenes = [
   {
     icon: MessageCircle, app: '해피라이프 · 보호자', title: '입원 문의',
@@ -24,8 +32,8 @@ const scenes = [
 export function AxMedical() {
   return <div className="med-site">
     <MedicalSEO title="병원 업무 AI 전환(AX)과 의료 플랫폼" description="해피라이프케어, 해피라이프 앱, 해피케어와 병원 오피스 개발 사례를 통해 병원 업무를 AI로 전환하는 과정을 소개합니다." path="/ax/medical" />
-    <PageHero eyebrow="의료 AX" title="입원 문의에 병원 직원이 답하는 과정"
-      text="해피라이프케어는 환자와 보호자가 병원 정보를 찾는 공개 웹입니다. 해피라이프는 환자·보호자가 문의하고 답을 읽는 앱이고, 해피케어는 병원 임직원이 문의를 확인하고 답하는 앱입니다.">
+    <PageHero eyebrow="의료 AX" title="병원 업무 AI 전환(AX)과 의료 플랫폼"
+      text="LS AX 컨설팅이 기획·개발하고, 해피라이프케어는 공개 정보 플랫폼, 해피라이프는 환자·보호자 앱, 해피케어는 병원용 프로그램입니다.">
       <div className="med-actions">
         <ActionLink to="/contact?topic=happycare">해피케어 시연 문의</ActionLink>
         <TextLink to="/jeju">제주 병의원 홍보·오피스</TextLink>
@@ -54,6 +62,18 @@ export function AxMedical() {
       </div>
     </section>
     <AxNavigation />
+    <section className="med-wrap med-section med-split">
+      <div><h2>제품별 도입 현황</h2>
+        <table className="clinic-products"><thead><tr><th scope="col">제품</th><th scope="col">도입 상태</th></tr></thead>
+          <tbody>{productRows.map(([name,status])=><tr key={name}><th scope="row">{name}</th>
+            <td>{status || <TextLink to="/contact?topic=의료 AX">도입 문의</TextLink>}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <div><h2>도입 전 자주 묻는 질문</h2>
+        <ul>{questions.map(q=><li key={q}><TextLink to="/contact?topic=의료 AX">{q}</TextLink></li>)}</ul>
+        <ActionLink to="/contact?topic=의료 AX">의료 AX 문의</ActionLink>
+      </div>
+    </section>
     <div className="med-wrap">
       <nav className="med-anchor-nav" aria-label="의료 AX 사례">
         {medicalAxCases.map(item => <a key={item.id} href={`#${item.id}`}>{item.name}</a>)}

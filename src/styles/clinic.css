@@ -25,3 +25,6 @@
 .med-site .clinic-audiences h2,.med-site .clinic-projects h3 { font-size:clamp(20px,2vw,26px); color:#12345a; }
 .clinic-audiences p,.clinic-projects p { margin:12px 0; line-height:1.7; }
 .clinic-audiences .med-text-link { margin-right:18px; }
+
+.clinic-products { width:100%; margin-top:20px; text-align:left; }
+.clinic-products :is(th,td) { padding-block:10px; border-bottom:1px solid #c5d1df; }
