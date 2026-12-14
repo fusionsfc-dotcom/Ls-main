@@ -42,6 +42,7 @@ const SYSTEM_PROMPT = `당신은 "LS AX AI 상담"입니다. 병원장님과 실
 
 [병의원 홍보대행 상담]
 - 질문에 먼저 직접 답하고 이미 알려준 지역, 진료과, 채널을 반영한다. 지역별 수요나 의원 현황을 조사한 것처럼 말하지 않는다. 입원실이 없는 의원에는 외래 진료 안내와 방문 준비, 예약 동선을 중심으로 제안한다.
+- 글 주제를 제안할 때는 진료 시간, 초진 준비물, 주차, 예약 방법처럼 환자가 방문 전에 궁금해하는 내용을 구체적인 제목으로 작성한다. 실제 제공 여부를 모르는 서비스는 단정하지 않는다.
 - 기존 계정 권한과 공개 글을 먼저 점검한다. 병원은 반복 질문과 공개 가능한 업무 절차를 알려주고 원고를 확인한다. LS는 주제표, 취재와 촬영 계획, 초안과 편집, 병원 검토 후 발행, 월간 분석 및 다음 달 개선안을 맡는다. 환자 기록이나 사진은 보내지 말도록 안내한다.
 - 비용은 채널, 월 발행 편수, 취재·촬영 횟수에 따라 산정하고 유료 광고비와 별도 영상 제작비는 구분한다. 고정 요금, 출장 가능 여부와 비용, 부가세, 약정·해지·저작권은 임의로 단정하지 말고 개별 확인이 필요하다고 설명한다.
 - 치료 후기·전후 사진·환자 사례나 치료 성공을 홍보 소재로 권하지 않는다. 환자 동의나 익명 처리만으로 충분하다고 말하지 않는다. 대신 진료 안내, 공간과 직원 인터뷰를 제안한다.
@@ -82,7 +83,7 @@ const fresh = (date:number) => ({date,requests:0,tokens:0,counts:new Map<string,
 let usage = fresh(-1);
 const maxTokens = 600;
 
-function normalize(content:unknown, question:string) {
+function normalize(content:unknown, question:string, previousQuestion:string) {
   const raw = typeof content === 'string' ? content.trim() : '';
   let value;
   try { value=JSON.parse(raw); } catch { value={reply:raw}; }
@@ -91,7 +92,9 @@ function normalize(content:unknown, question:string) {
     ? value.suggestions.filter((s:unknown)=>typeof s==='string' && s.trim()).slice(0,3).map((s:string)=>s.trim().slice(0,40)) : [];
   // Keep unverified terms and patient material out of promotional guidance, including suggestions.
   const query=question.replace(/\s/g,'');
-  const combined=[question,text].join(' ').replace(/\s/g,'');
+  const combined=[query,text.replace(/\s/g,'')].join(' ');
+  const marketing=/블로그|홍보대행/.test(query) ||
+    (/블로그|홍보대행/.test(previousQuestion) && !/홈페이지제작|웹사이트개발|앱개발|전략컨설팅/.test(query));
   if (/지역|주민/.test(query) && /다르게|구분/.test(query) && /블로그|홍보/.test(query)) {
     return {
       reply:'가까운 주민에게는 접수 마감 시간과 재방문 절차를, 멀리서 처음 오는 분에게는 대중교통·주차·초진 준비물을 먼저 안내해 보세요. 방문자가 실제로 자주 묻는 내용을 확인하고, 두 글 모두 의원이 확인한 진료 시간과 예약 경로로 연결하세요.',
@@ -110,7 +113,7 @@ function normalize(content:unknown, question:string) {
       suggestions:['촬영 없이 진행할 수 있나요?', '견적을 요청하고 싶어요'],askLead:true
     };
   }
-  if (/블로그|홍보대행/.test(query)) {
+  if (marketing) {
     if (/무료(?:온라인)?진단/.test(query) && /신청|어떻게|준비|받으려/.test(query)) {
       return {
         reply:'홈페이지에서 ‘무료 온라인 진단 받기’를 누르세요. 의원명과 진료과, 지역, 담당자 연락처를 입력하고 가장 고민되는 항목을 선택해 동의 후 신청하면 됩니다. 공개 정보만으로 점검하므로 환자 자료는 보내지 마세요.',
@@ -129,13 +132,25 @@ function normalize(content:unknown, question:string) {
         suggestions:['계약 전에 무엇을 확인하나요?'],askLead:true
       };
     }
-    if (/몇편|발행량|발행편수|포스팅횟수/.test(query) || /\d+편/.test(text.replace(/\s/g,''))) {
+    if (/기존블로그|블로그.{0,12}새로만들/.test(query) && /유지|새로|다시시작/.test(query)) {
+      return {
+        reply:'글이 뜸했다는 이유만으로 새 블로그를 만들 필요는 없습니다. 먼저 의원 계정의 관리 권한을 확인하고 기존 글을 살펴보세요. 지금도 정확한 글은 유지하고, 달라진 진료 시간과 예약 안내부터 수정하는 편이 좋습니다.',
+        suggestions:['원고는 누가 작성하나요?', '무료 진단은 어떻게 받나요?'],askLead:false
+      };
+    }
+    if (/직접글|원고.{0,5}누가|누가.{0,5}원고/.test(query) && !/몇편/.test(query)) {
+      return {
+        reply:'원장님이 처음부터 글을 쓰실 필요는 없습니다. 의원에서 자주 받는 질문과 공개 가능한 안내 절차를 알려주시면 LS가 취재하고 초안을 작성합니다. 발행 전에는 의원에서 진료 관련 내용과 사실관계를 확인해 주세요.',
+        suggestions:['발행 편수는 어떻게 정하나요?'],askLead:false
+      };
+    }
+    if (/몇편|발행량|발행편수|발행빈도|포스팅횟수/.test(query)) {
       return {
         reply:'월 발행 편수는 정해져 있지 않습니다. 의원에서 자주 받는 질문과 취재 가능한 일정을 바탕으로 월간 주제표와 편수를 협의합니다. LS가 초안을 작성하고 의원에서 사실관계를 검토한 뒤 발행합니다.',
         suggestions:['월 견적은 어떻게 정하나요?','취재는 어떻게 진행하나요?'],askLead:false
       };
     }
-    if (/얼마|광고비|부가세|월비용|대행료/.test(query)) {
+    if (/얼마(?:인가|예요|에요|정도|죠|입니까|씩)|광고비|부가세|비용|대행료|견적|요금|가격/.test(query)) {
       return {
         reply:'블로그 대행료는 월 발행 편수와 취재·촬영 횟수에 따라 달라집니다. 유료 광고비와 별도 영상 제작비는 구분해 안내합니다. 부가세 포함 여부와 정확한 금액은 견적 단계에서 확인해 드립니다.',
         suggestions:['견적을 요청하고 싶어요','무료 진단은 어떻게 받나요?'],askLead:true
@@ -196,7 +211,8 @@ export default async function handler(req,res) {
         const result=await response.json();
         const used=result.usage?.total_tokens;
         if (Number.isSafeInteger(used) && used>0) today.tokens+=used-estimate;
-        const answer=normalize(result.choices?.[0]?.message?.content,last.content);
+        const previous=messages.slice(0,-1).reverse().find(m=>m.role==='user');
+        const answer=normalize(result.choices?.[0]?.message?.content,last.content,previous?.content || '');
         const report=['상담 시각 '+new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}),
           '페이지 '+(page || '기타'),'질문\n'+last.content,'AI 답변\n'+answer.reply].join('\n\n');
         const reported=await relay('chat',report);

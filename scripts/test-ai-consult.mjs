@@ -83,7 +83,12 @@ console.log('PASS AI validation, origin, retry, payload, limits, lead delivery a
 
 // Recheck unsupported recommendations from the live marketing consultation.
 process.env.LS_CONSULT_MAIL_SECRET='test-only';
-for (const [questionText, unsafe, expected] of [
+for (const [questionText, unsafe, expected, previous] of [
+  ['기존 블로그를 새로 만들어야 하나요?', '새로 개설하세요.', /관리 권한/],
+  ['블로그에 원장이 직접 글을 써야 하나요?', '직접 쓰세요.', /의원에서.*확인/],
+  ['비용은요?', '월 100만원입니다.', /발행 편수/, '블로그 홍보대행 문의입니다.'],
+  ['블로그로 예약이 얼마나 늘었는지 확인하려면?', '클릭을 예약으로 보세요.', /실제 예약 건수/],
+  ['블로그 무료 진단 신청은 어떻게 하나요?', '자료를 보내세요.', /무료 온라인 진단 받기/],
   ['블로그 사진 소유권은요?', '병원에 귀속됩니다.', /별도로 확인/],
   ['지역별로 어떻게 쓰나요?', '성공적인 결과를 중심으로 작성하세요.', /권하지 않습니다/],
   ['병원 사진이 필요할까요?', '환자 사례를 익명으로 공유하세요.', /보내지 마세요/],
@@ -99,7 +104,7 @@ for (const [questionText, unsafe, expected] of [
     }
     return Response.json({choices:[{message:{content:JSON.stringify({reply:unsafe})}}]});
   };
-  const answer=await run(chat,{...body,messages:[{role:'user',content:questionText}]},200,{'x-real-ip':'marketing-test'});
+  const answer=await run(chat,{...body,messages:[...(previous?[{role:'user',content:previous},{role:'assistant',content:'궁금한 점을 알려주세요.'}]:[]),{role:'user',content:questionText}]},200,{'x-real-ip':'marketing-test-'+questionText});
   assert.match(answer.reply,expected);
   assert(!answer.reply.includes(unsafe));
   assert(mailed.includes(answer.reply));
