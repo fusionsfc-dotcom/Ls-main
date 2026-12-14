@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { track } from '../conversions';
 import { ActionLink, FaqList, faqSchema, MedicalSEO, PageHero, SectionHeading } from '../components/medical/MedicalUI';
 import { Inquiry, DiagnosisActions } from '../components/Inquiry';
 
@@ -46,6 +48,7 @@ const tiers = [{
   items: ['스탠다드 제공 범위', 'AI 최적화 홈페이지 제작·운영', '병원 맞춤 오피스 개발 범위 협의', '진료과별 페이지·담당자 방문 협의']
 }];
 export function JejuHealthcare() {
+  useEffect(()=>{ track('jeju_landing_view'); },[]);
   return <div className="med-site jeju-service">
     <MedicalSEO jsonLd={faqSchema(questions)} title="제주 병의원 홍보대행·무료 온라인 진단" description="제주 병의원 1,049곳 DB를 바탕으로 검색 노출, 플레이스, 블로그, 홈페이지 상태를 무료로 진단합니다." path="/jeju" />
     <PageHero eyebrow="제주 병의원 홍보대행"
@@ -68,7 +71,7 @@ export function JejuHealthcare() {
         <div className="med-actions"><PilotLink /></div>
       </div>
     </section>
-    <section id="package" className="med-section med-paper"><div className="med-wrap"><JejuPilot /><SectionHeading eyebrow="JEJU SERVICE PACKAGES" title="외래 의원 맞춤 패키지" text="제주 병의원을 위한 서비스 패키지입니다. 콘텐츠 수량, 기능 연결, 맞춤 개발과 계약 조건은 상담에서 확인합니다." /><div className="med-pricing-grid">{tiers.map(t => <article className="med-price" key={t.name}><span className="med-caption">{t.who}</span><h3 style={{
+    <section id="package" className="med-section med-paper"><div className="med-wrap"><JejuPilot /><SectionHeading eyebrow="JEJU SERVICE PACKAGES" title="외래 의원 맞춤 패키지" text="제주 병의원을 위한 서비스 패키지입니다. 콘텐츠 수량, 기능 연결, 맞춤 개발과 계약 조건은 상담에서 확인합니다." /><div className="med-pricing-grid">{tiers.map(t => <article className="med-price" data-package={t.name} key={t.name}><span className="med-caption">{t.who}</span><h3 style={{
               marginTop: 18
             }}>{t.name}</h3><strong><span>월 </span>{t.price}<span>만 원부터</span></strong><ul>{t.items.map(i => <li key={i}>{i}</li>)}</ul><PilotLink /></article>)}</div><p className="med-note">암요양·암재활 전문 컨설팅의 공통 가격이 아닙니다. 콘텐츠 검토와 개발 범위, 부가세 및 별도 비용은 계약 전에 확인합니다. 진료·처방·청구를 수행하는 EMR의 대체 제품으로 안내하지 않습니다.</p></div></section>
     <section id="diagnosis" className="med-section"><div className="med-wrap med-split">

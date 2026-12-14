@@ -1,5 +1,6 @@
 import { DraftCache } from './SheetContext';
 import { useContext, useState, type FormEvent } from 'react';
+import { track } from '../conversions';
 import { Link } from 'react-router';
 import { concerns, topics, validate } from '../../inquiry';
 import { brand } from '../data/medicalPositioning';
@@ -38,6 +39,7 @@ export function Inquiry({initial = 'free-diagnosis', fixed = false, preset = ''}
         method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)
       });
       if (response.ok && (await response.json()).success) {
+        track(free ? 'free_diagnosis_submit_success' : 'contact_submit_success');
         if (cache) cache.current = {organization:'', contact:'', tasks:{}};
         setState('done');
         return;

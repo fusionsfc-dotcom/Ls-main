@@ -1,3 +1,4 @@
+import { track } from '../../conversions';
 import { MailOpen } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { projectId, publicAnonKey } from '../../../../utils/supabase/info';
@@ -30,6 +31,7 @@ export function Newsletter() {
       const result = await response.json();
       if (response.ok && result.success) {
         setSubmitMessage(result.message);
+        track('newsletter_submit');
         setSubmitSuccess(true);
         setEmail('');
         form.reset();
