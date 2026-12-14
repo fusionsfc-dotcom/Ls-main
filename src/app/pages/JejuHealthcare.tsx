@@ -59,7 +59,7 @@ const tiers = [{
   who: '웹사이트와 프로그램이 필요한 병원',
   items: ['스탠다드 제공 범위', 'AI 최적화 홈페이지 제작·운영', '병원 맞춤 오피스 개발 범위 협의', '진료과별 페이지·담당자 방문 협의']
 }];
-const websites = [['서울힐링요양병원', 'https://www.seoulhealinghospital.co.kr/'], ['흥덕우리요양병원', 'http://hdwoori.com/'], ['러스크서울병원', 'https://ruskseoul.co.kr/'], ['춘천태동요양병원', 'https://www.taedonghp.co.kr/'], ['뷰티풀한방병원', 'https://www.btful.co.kr/'], ['네이처요양병원', 'https://www.naturehospital.co.kr/']];
+const websites = [['서울힐링요양병원', 'https://www.seoulhealinghospital.co.kr/'], ['흥덕우리요양병원', 'http://hdwoori.com/'], ['러스크서울병원', 'https://ruskseoul.co.kr/'], ['뷰티풀한방병원', 'https://www.btful.co.kr/'], ['네이처요양병원', 'https://www.naturehospital.co.kr/']];
 export function JejuHealthcare() {
   return <div className="med-site jeju-service">
     <MedicalSEO title="제주 병의원 홍보대행 · 첫 1개월 0원" description="제주 병의원 대상 10분 방문 진단과 1개월 무료 테스트를 신청하세요. 검색 노출과 콘텐츠 결과를 확인하고 정식 계약 여부를 결정합니다." path="/ax/medical/jeju" />
@@ -88,7 +88,7 @@ export function JejuHealthcare() {
               marginTop: 18
             }}>{t.name}</h3><strong>{t.price}<span>만 원 / 월부터</span></strong><ul>{t.items.map(i => <li key={i}>{i}</li>)}</ul><PilotLink /></article>)}</div><p className="med-note">암요양·암재활 전문 컨설팅의 공통 가격이 아닙니다. 콘텐츠 검토와 개발 범위, 부가세 및 별도 비용은 계약 전에 확인합니다. 진료·처방·청구를 수행하는 EMR의 대체 제품으로 안내하지 않습니다.</p></div></section>
     <section id="happylifecare" className="med-section"><div className="med-wrap med-inline-banner"><div><h3>환자 앱과 병원 프로그램</h3><p>해피라이프 앱과 해피케어 병원 프로그램의 서비스 구조와 개발 사례를 확인해 보세요.</p></div><TextLink to="/ax/medical#happy-life">의료 AX 보기</TextLink></div></section>
-    <section className="med-section med-paper"><div className="med-wrap"><SectionHeading eyebrow="WEBSITE EXPERIENCE" title="병원 웹사이트 관련 사례" text="병원 웹사이트를 직접 살펴보세요. 개원·운영 컨설팅의 수행 연도와 범위는 병원 프로젝트에서 확인할 수 있습니다." /><div className="ed-history-layout"><HospitalPhoto id="taedong" /><div className="med-question-list">{websites.map(([name, url]) => <a key={name} href={url} target="_blank" rel="noopener noreferrer">{name}<ArrowUpRight size={20} /></a>)}</div></div>
+    <section className="med-section med-paper"><div className="med-wrap"><SectionHeading eyebrow="WEBSITE EXPERIENCE" title="병원 웹사이트 관련 사례" text="병원 웹사이트를 직접 살펴보세요. 개원·운영 컨설팅의 수행 연도와 범위는 병원 프로젝트에서 확인할 수 있습니다." /><div className="ed-history-layout"><HospitalPhoto id="beautiful" /><div className="med-question-list">{websites.map(([name, url]) => <a key={name} href={url} target="_blank" rel="noopener noreferrer">{name}<ArrowUpRight size={20} /></a>)}</div></div>
       <div className="med-actions"><PilotLink /></div>
     </div></section>
   </div>;

@@ -8,7 +8,7 @@ const chapters = [
   {
     image: 'opening', alt: '병원 개원 계획과 도면을 검토하는 상담 장면 예시',
     label: 'Healthcare Consulting',
-    title: ['암요양·암재활 병원의', '개원과 운영을 설계합니다'],
+    title: ['병의원 개원과 운영컨설팅', '홍보대행 전문회사'],
     copy: '환자의 질문을 바탕으로 입원 상담과 직원 교육을 설계하고, 병원이 쌓아 온 노력과 성과를 과장 없이 전합니다.',
     action: '병원 운영 진단 문의', to: '/contact?topic=diagnosis',
     more: '수행 사례 보기', detail: '/projects'

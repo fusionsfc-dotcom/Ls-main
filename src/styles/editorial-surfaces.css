@@ -214,7 +214,7 @@
 
 /* Representative career: real hospital photos and a shared, complete project register. */
 .hospital-career { scroll-margin-top:100px; }
-.hospital-career-photos { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px; }
+.hospital-career-photos { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px; }
 .hospital-career-photos figure { min-width:0;margin:0; }
 .hospital-career-photos a { display:block;color:inherit; }
 .hospital-career-photo { aspect-ratio:16/9;overflow:hidden;background:#e2edf1; }

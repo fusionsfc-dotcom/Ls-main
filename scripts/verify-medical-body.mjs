@@ -34,11 +34,11 @@ try {
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   }
   await p.goto(base+'/projects');
-  assert.equal(await p.locator('.med-project').count(),10);
+  assert.equal(await p.locator('.med-project').count(),9);
   for(const img of await p.locator('.med-project-image img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());}
   await p.locator('#beautiful').screenshot({path:`${out}/project-${width}.png`});
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-  checks.push(`${width}px: featured hospitals/photos, service deliverables, PVM tabs with keyboard, report link, 10 project cards`);console.log('PASS',checks.at(-1));
+  checks.push(`${width}px: featured hospitals/photos, service deliverables, PVM tabs with keyboard, report link, 9 project cards`);console.log('PASS',checks.at(-1));
  }
  const staticContext=await b.newContext({javaScriptEnabled:false});const staticPage=await staticContext.newPage();
  await staticPage.goto(base+'/');assert(await staticPage.locator('.med-featured-card').first().isVisible());assert(await staticPage.getByRole('tabpanel').isVisible());assert.equal(await staticPage.locator('.med-service-output').count(),6);await staticContext.close();

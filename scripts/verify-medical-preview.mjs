@@ -123,7 +123,7 @@ try {
     height: 1000
   });
   await visit('/projects');
-  assert.equal(await page.locator('.med-project').count(), 10);
+  assert.equal(await page.locator('.med-project').count(), 9);
   assert.equal(await page.locator('#beautiful h2').innerText(), '뷰티풀한방병원');
   await page.getByRole('button', {
     name: '재활 연계',
@@ -135,7 +135,7 @@ try {
     name: '전체',
     exact: true
   }).click();
-  assert.equal(await page.locator('.med-project').count(), 10);
+  assert.equal(await page.locator('.med-project').count(), 9);
   assert.equal(await page.locator('#beautiful h2').innerText(), '뷰티풀한방병원');
   ok('Hospital project filters');
   await visit('/healthcare');

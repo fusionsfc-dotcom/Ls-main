@@ -10,7 +10,6 @@ const tasks: Record<string, string> = {
   'gapyeong-sansok': '병원 개원 및 운영 기획',
   mokto: '암특화 한방병원 개원 준비',
   baekse: '암특화 요양병원 홍보 및 경영지원',
-  taedong: '암특화 의료법인 개설',
   amina: '암특화 병원 개원 준비',
   webiang: '암특화 병원 개원 준비',
   'onco-plus': '암특화의원 온라인 브랜딩'
@@ -25,8 +24,8 @@ export function Projects() {
     if (hash) setFilter('전체');
   }, [hash]);
   const projects = orderedProjects.filter(p => filter === '전체' || p.tags.includes(filter));
-  return <div className="med-site"><MedicalSEO title="병원 개원과 운영 프로젝트" description="암요양병원·한방병원·재활병원과 의료법인의 개원기획, 홍보·경영지원 등 주요 수행 이력을 소개합니다." path="/projects" />
-    <PageHero eyebrow="HOSPITAL PROJECTS" title={<>개원과 운영 현장에서 쌓아온<br />병원 프로젝트</>} text="암요양병원·한방병원·재활병원과 의료법인의 기획, 개원, 홍보·경영지원 경험을 소개합니다."><div className="med-actions"><ActionLink to="/contact?topic=diagnosis">병원 운영 진단 문의</ActionLink></div></PageHero>
+  return <div className="med-site"><MedicalSEO title="병원 개원과 운영 프로젝트" description="암요양병원·한방병원·재활병원의 개원 기획과 홍보·경영지원 등 주요 수행 이력을 소개합니다." path="/projects" />
+    <PageHero eyebrow="HOSPITAL PROJECTS" title={<>개원과 운영 현장에서 쌓아온<br />병원 프로젝트</>} text="암요양병원·한방병원·재활병원의 개원을 준비하고 홍보와 경영을 지원한 경험을 소개합니다."><div className="med-actions"><ActionLink to="/contact?topic=diagnosis">병원 운영 진단 문의</ActionLink></div></PageHero>
     <section className="med-section med-portfolio-section"><div className="med-wrap"><SectionHeading eyebrow="HOSPITAL PORTFOLIO" title="병원이 맡긴 과제와 수행 이력" text="수행 당시의 과제와 맡은 일을 정리했습니다. 공개할 수 있는 산출물은 해당 사례에 함께 표시했습니다." /><div className="med-filters" aria-label="프로젝트 분야">{['전체', '개원·기획', '홍보·경영지원', '재활 연계'].map(f => <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>)}</div><p className="med-caption" role="status" style={{
           marginBottom: 22
         }}>{projects.length}개의 주요 수행 사례</p><div className="med-project-grid">{projects.map((p, index) => <article id={p.id} className="med-project" key={p.id}>{p.image && <figure className="med-project-image"><img src={p.image.src} srcSet={p.image.srcSet} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1180px) 46vw, 560px" decoding="async" fetchPriority="low" alt={p.image.alt} loading="lazy" width="720" height="405" /></figure>}<div className="med-project-content"><div className="med-project-kicker"><span className="med-caption">{p.category}</span><span className="med-project-index">{String(index+1).padStart(2, '0')}</span></div><h2>{p.name}</h2>

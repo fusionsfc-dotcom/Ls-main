@@ -154,9 +154,18 @@ try {
         const guide = await page.locator('.med-header-inner .direct-contact:visible, .med-header-inner .patient-home-link:visible').boundingBox();
         assert(toggle.y+toggle.height <= 72 && guide.x+guide.width <= toggle.x, 'separate mobile controls');
       }
+      if (path === '/about') {
+        assert.equal(await page.locator('.hospital-career-records > ol > li').count(),9);
+        assert.equal(await page.locator('.hospital-career-photo img').count(),3);
+      }
+      if (path === '/ax/medical/jeju') {
+        assert.equal(await page.locator('.ed-history-layout .med-question-list a').count(),5);
+        assert.equal(await page.locator('.ed-history-layout figcaption span').innerText(),'뷰티풀한방병원');
+      }
       if (path === '/projects') {
         const titles = await page.locator('article.med-project h2').allInnerTexts();
-        assert.equal(titles.length,10);
+        assert.equal(titles.length,9);
+        assert.equal(await page.locator('.med-project-image img').count(),3);
         assert.deepEqual(titles.slice(0,3),['서울힐링요양병원','러스크서울병원','뷰티풀한방병원']);
       }
       if (path === '/insights') {

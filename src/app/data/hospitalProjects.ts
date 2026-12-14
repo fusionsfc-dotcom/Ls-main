@@ -49,17 +49,6 @@ export const hospitalProjects: HospitalProject[] = [{
     scope: '암특화 요양병원 개원기획 및 홍보·경영지원'
   }]
 }, {
-  id: 'taedong',
-  image: { src: '/images/optimized-v1/tae-614.webp', srcSet: '/images/optimized-v1/tae-480.webp 480w, /images/optimized-v1/tae-614.webp 614w', alt: '태동의료법인 관련 기관 춘천태동요양병원 사진' },
-  website: 'https://www.taedonghp.co.kr/',
-  name: '태동의료법인',
-  category: '의료법인',
-  tags: ['개원·기획'],
-  records: [{
-    year: 2019,
-    scope: '암특화 의료법인 개설컨설팅'
-  }]
-}, {
   id: 'rusk-seoul',
   image: { src: '/images/optimized-v1/rh-960.webp', srcSet: '/images/optimized-v1/rh-480.webp 480w, /images/optimized-v1/rh-768.webp 768w, /images/optimized-v1/rh-960.webp 960w, /images/optimized-v1/rh-1280.webp 1280w', alt: '러스크서울병원 사진' },
   website: 'https://ruskseoul.co.kr/',

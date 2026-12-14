@@ -19,7 +19,8 @@
   --night:#051d3c;
   color:white; background:var(--night); position:relative; isolation:isolate; overflow:hidden;
 }
-.cover-photo { position:absolute; z-index:-2; inset:0 0 0 33%; }
+/* Keep the entrance zoom within the gradient bounds, including the mobile bottom edge. */
+.cover-photo { position:absolute; z-index:-2; inset:0 0 0 33%; overflow:hidden; }
 .cover-photo img { width:100%; height:100%; object-fit:cover; object-position:45% 45%; }
 .cover-photo::after {
   content:""; position:absolute; inset:0;

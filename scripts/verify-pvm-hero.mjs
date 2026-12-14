@@ -32,16 +32,16 @@ try{
   assert.equal(await p.locator('main h1').count(),1);
   await p.locator('.med-hero').screenshot({path:`${out}/hero-${width}.png`});
   await p.goto(base+'/projects');
-  assert.equal(await p.locator('.med-project').count(),10);
+  assert.equal(await p.locator('.med-project').count(),9);
   const beautiful=p.locator('#beautiful');
   assert.match(await beautiful.innerText(),/뷰티풀한방병원/);
   assert.match(await beautiful.innerText(),/직원교육/);
   assert.equal(await beautiful.getByRole('link').getAttribute('href'),'https://www.btful.co.kr/');
-  assert.equal(await p.locator('.med-project-image img').count(),4);
+  assert.equal(await p.locator('.med-project-image img').count(),3);
   for(const img of await p.locator('.med-project-image img').all()) {await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());}
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await beautiful.screenshot({path:`${out}/beautiful-${width}.png`});
-  checks.push(`${width}px: hero, 10 projects, 4 loaded photos, Beautiful Hospital content and link, no overflow`);
+  checks.push(`${width}px: hero, 9 projects, 3 loaded photos, Beautiful Hospital content and link, no overflow`);
  }
  const nojs=await b.newContext({javaScriptEnabled:false});const s=await nojs.newPage();
  await s.goto(base+'/');assert(await s.locator('.pvm-network-fallback').evaluate(el=>el.complete && el.naturalWidth>0));
