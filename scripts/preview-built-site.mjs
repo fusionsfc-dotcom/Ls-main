@@ -1,4 +1,5 @@
 // Local-only production preview. Replays the project's explicit Vercel routes without deploying.
+import contact from '../api/contact.js';
 import http from 'node:http';
 import path from 'node:path';
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -28,6 +29,16 @@ http.createServer((req, res) => {
   } catch {
     res.writeHead(400);
     res.end('Bad path');
+    return;
+  }
+  if (pathname === '/api/contact') {
+    let body = '';
+    req.setEncoding('utf8');
+    req.on('data', part => { if (body.length < 16384) body += part; });
+    req.on('end', () => {
+      try { req.body = JSON.parse(body); } catch { req.body = null; }
+      contact(req, res);
+    });
     return;
   }
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
