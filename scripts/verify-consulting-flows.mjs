@@ -32,31 +32,6 @@ try {
   await plain.close();
   console.log('PASS Patient guide without JavaScript');
 
-  // Pausing motion used to freeze the PVM panel halfway through its fade.
-  const pvm = await localPage({viewport:{width:600,height:1061}, reducedMotion:'no-preference'});
-  await pvm.goto(origin + '/#pvm-practice');
-  const motion = pvm.locator('.ls-motion-toggle');
-  const tabs = pvm.locator('#pvm-practice [role=tab]');
-  const panel = pvm.locator('#pvm-practice [role=tabpanel]');
-  for (const paused of [false,true]) {
-    if (paused) await motion.click();
-    assert.equal(await motion.getAttribute('aria-pressed'), String(paused));
-    for (const index of [1,2,0]) {
-      const tab = tabs.nth(index);
-      await tab.click();
-      assert.equal(await tab.getAttribute('aria-selected'),'true');
-      assert((await panel.innerText()).includes(['입원 준비 체크리스트','내일의 병동 일정표','퇴원 후 연락처'][index]));
-      const readable = await panel.evaluate(el => {
-        const elements = [el,...el.querySelectorAll('*')];
-        return elements.every(node => getComputedStyle(node).opacity === '1') &&
-          parseFloat(getComputedStyle(el.querySelector('li')).fontSize) >= 16;
-      });
-      assert(readable, 'PVM tab ' + index + ' with motion paused=' + paused);
-    }
-  }
-  await pvm.close();
-  console.log('PASS All PVM tabs with motion running and paused');
-
   for (const [width, height] of [[320,568],[390,844],[600,844],[768,1024],[1024,768],[1440,900]]) {
     const page = await localPage({viewport:{width,height}, hasTouch:width<1024, reducedMotion:'reduce'});
     const link = name => page.getByRole('link',{name,exact:true}).first();
@@ -93,6 +68,7 @@ try {
       }
       assert.equal(await page.locator('.med-footer a[href^="tel:"]').count(),0);
       if (path === '/') {
+        assert.equal(await page.locator('#pvm-practice, .ax-teaser').count(),0);
         const portfolio = page.locator('.home-portfolio');
         assert.deepEqual(await portfolio.locator('h3').allTextContents(), ['서울힐링 암요양병원','러스크서울(재활/암)병원','네이처요양병원','아미나 암요양병원']);
         assert.equal(await portfolio.locator('img').count(),4);
