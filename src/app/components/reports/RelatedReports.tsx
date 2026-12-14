@@ -22,6 +22,9 @@ export function RelatedReports({ pathname }: { pathname:string }) {
   if(!reports.length)return null;
   return <nav className="ls-related-reports" aria-labelledby="ls-related-heading">
     <div className="ls-related-inner">
+      <a className="ls-related-all" href={domain !== 'healthcare' ? '/ax/cases' : current?.medicalBoard === 'hospital-ax' ? '/ax/medical' : '/healthcare'}>
+        {domain !== 'healthcare' ? '산업별 AX 사례 보기' : current?.medicalBoard === 'hospital-ax' ? '의료 AX 서비스 보기' : '병원 운영 컨설팅 보기'} ↗
+      </a>
       <div className="ls-related-heading"><div><p>CONTINUE READING</p><h2 id="ls-related-heading">다른 리포트도 살펴보세요</h2></div><a className="ls-related-all" href={domain==='healthcare'?'/insights#medical-reports':'/ax/cases#business-insights'}>전체 리포트 보기 <span aria-hidden="true">↗</span></a></div>
       <ul className="ls-related-list">{reports.map(report=><li key={report.link}><a href={report.link}>
         <span className="ls-related-category">{categoryLabels[report.category]||report.category}</span>

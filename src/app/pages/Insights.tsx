@@ -4,6 +4,12 @@ import { Newsletter } from '../components/medical/Newsletter';
 import { ReportArchive } from '../components/medical/ReportArchive';
 import { insightsData } from '../data/insightsData';
 import { brand } from '../data/medicalPositioning';
+const recommended = [
+  '/reports/hospital-ax/ls-ax-hospital-2026-12-14.html',
+  '/reports/weekly/hospital-strategy-2026-06-w4',
+  '/report/cancer-journey-execution-manual'
+].map(link => insightsData.find(report=>report.link === link)!);
+
 export function Insights() {
   const [params] = useSearchParams();
   const domain = params.get('domain');
@@ -20,5 +26,9 @@ export function Insights() {
         url: brand.origin + r.link
       }))
     }} />
-    <section className="med-section med-paper med-research-section med-insights-direct"><div className="med-wrap"><div className="med-section-heading"><div><Eyebrow>PVM · RESEARCH ARCHIVE</Eyebrow><h1>환자와 병원을 위한 인사이트</h1><p className="med-lead">환자의 경험과 의료 현장의 변화를 읽고, 병원 운영에 필요한 인사이트를 만나보세요.</p></div></div><ReportArchive /></div></section><Newsletter /><ContactBand /></div>;
+    <section className="med-section med-paper med-research-section med-insights-direct"><div className="med-wrap"><div className="med-section-heading"><div><Eyebrow>PVM · RESEARCH ARCHIVE</Eyebrow><h1>환자와 병원을 위한 인사이트</h1><p className="med-lead">환자의 경험과 의료 현장의 변화를 읽고, 병원 운영에 필요한 인사이트를 만나보세요.</p></div></div><h2>병원장님께 추천하는 리포트</h2>
+      <div className="clinic-projects">{recommended.map(report=>
+        <a href={report.link} key={report.link}><span className="med-caption">{report.date} ↗</span>
+          <h3>{report.title}</h3></a>)}</div>
+      <h2>전체 리포트</h2><ReportArchive /></div></section><Newsletter /><ContactBand /></div>;
 }

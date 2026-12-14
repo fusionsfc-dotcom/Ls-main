@@ -141,10 +141,11 @@ app.post("/make-server-aba9341d/newsletter", async (c) => {
     const { email } = data;
     
     // 이메일 유효성 검사
-    if (!email || !email.includes('@')) {
+    if (data.consent !== true || typeof email !== 'string' || email.length > 254 ||
+        !/^[^\s@<>]+@[^\s@<>.]+(?:\.[^\s@<>.]+)+$/.test(email)) {
       return c.json({ 
         success: false, 
-        message: '유효한 이메일 주소를 입력해주세요.' 
+        message: '이메일 주소와 수신 동의를 확인해 주세요.'
       }, 400);
     }
     
@@ -169,16 +170,18 @@ app.post("/make-server-aba9341d/newsletter", async (c) => {
     await kv.set(subscriberId, {
       email,
       timestamp,
+      consent: true,
       status: 'active'
     });
     
-    console.log('Newsletter 구독 저장 완료:', subscriberId, email);
+
     
     // Resend를 사용해 구독 확인 이메일 발송
     try {
       const resendApiKey = Deno.env.get('RESEND_API_KEY');
       
-      if (resendApiKey) {
+      const receiver = Deno.env.get('NEWSLETTER_RECEIVER_EMAIL');
+      if (resendApiKey && receiver) {
         // 1. 관리자에게 알림 이메일
         const adminEmailResponse = await fetch('https://api.resend.com/emails', {
           method: 'POST',
@@ -188,7 +191,7 @@ app.post("/make-server-aba9341d/newsletter", async (c) => {
           },
           body: JSON.stringify({
             from: 'LS AX Consulting <onboarding@resend.dev>',
-            to: ['fusionsfc@gmail.com'],
+            to: [receiver],
             subject: `[LS AX Consulting] 새로운 Newsletter 구독 - ${email}`,
             html: `
               <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
@@ -260,7 +263,7 @@ app.post("/make-server-aba9341d/newsletter", async (c) => {
           console.error('구독 확인 이메일 발송 실패:', errorData);
         }
       } else {
-        console.warn('RESEND_API_KEY가 설정되지 않았습니다.');
+        console.warn('뉴스레터 발송 설정을 확인해 주세요.');
       }
     } catch (emailError) {
       console.error('이메일 발송 중 오류:', emailError);
