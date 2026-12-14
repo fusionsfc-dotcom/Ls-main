@@ -21,6 +21,23 @@ export interface InsightItem {
 export const insightsData: InsightItem[] = [
 {
   "domain": "healthcare",
+  "medicalBoard": "hospital-ax",
+  "category": "병원·헬스케어 AI·AX",
+  "title": "병원 AI, 바뀐 규정과 현장 상태를 어떻게 구분할까",
+  "date": "2026.12.14",
+  "publishedAt": "2026-12-14",
+  "excerpt": "의정부성모병원의 AX 착수, 영국 수술실 운영 대시보드, SABCS와 MD 앤더슨의 연구를 바탕으로 병원 AI가 규정·관찰·예측·연구를 구별하는 방법을 정리했습니다.",
+  "readTime": "실무 리포트 · 4분",
+  "highlights": [
+    "병원 규정과 예외 공지 우선순위",
+    "수술실 실시간 관찰과 예상 종료 분리",
+    "암 연구의 단계와 분석군 표시"
+  ],
+  "isFeatured": true,
+  "link": "/reports/hospital-ax/ls-ax-hospital-2026-12-14.html"
+},
+{
+  "domain": "healthcare",
   "medicalBoard": "cancer-report",
   "category": "LS AX 리포트",
   "title": "LS AX 리포트 - 항암 뒤 딸꾹질과 장루 장애 진단, 검체검사 신고",
