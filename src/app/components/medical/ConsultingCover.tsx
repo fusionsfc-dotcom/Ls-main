@@ -75,7 +75,7 @@ export function ConsultingCover() {
               </div>
             </div>
           </div>
-          <Link to="/ax/medical/jeju" className="home-jeju">
+          <Link to="/jeju" className="home-jeju">
             <MapPin size={17} aria-hidden="true" /><span>제주 병의원 홍보대행 · <strong>첫 달 0원</strong> →</span>
           </Link>
           <div className="cover-controls">

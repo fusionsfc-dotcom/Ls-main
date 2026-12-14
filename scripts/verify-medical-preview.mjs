@@ -60,7 +60,7 @@ try {
     encoding: 'utf8'
   }));
   ok('Existing report routes and access implementation unchanged');
-  const routes = ['/', '/healthcare', '/projects', '/insights', '/ax', '/ax/medical', '/ax/cases', '/ax/medical/jeju', '/about', '/contact'];
+  const routes = ['/', '/healthcare', '/projects', '/insights', '/ax', '/ax/medical', '/ax/cases', '/jeju', '/about', '/contact'];
   for (const width of [1440, 768, 390, 360]) {
     await page.setViewportSize({
       width,
@@ -234,7 +234,7 @@ try {
     exact: true
   }).first().getAttribute('href'), 'tel:+821092970940');
   ok('Contact topic, mailto, telephone and clipboard');
-  for (const [from, to] of [['/services', '/ax'], ['/business', '/ax/cases'], ['/services#cases', '/ax/cases'], ['/business#how', '/ax#process'], ['/healthcare#package', '/ax/medical/jeju#package'], ['/healthcare#happylifecare', '/ax/medical#happy-life'], ['/insights?domain=business', '/ax/cases?domain=business#business-insights'], ['/insights?domain=architecture', '/ax/cases?domain=architecture#business-insights']]) {
+  for (const [from, to] of [['/services', '/ax'], ['/business', '/ax/cases'], ['/services#cases', '/ax/cases'], ['/business#how', '/ax#process'], ['/healthcare#package', '/jeju#package'], ['/healthcare#happylifecare', '/ax/medical#happy-life'], ['/insights?domain=business', '/ax/cases?domain=business#business-insights'], ['/insights?domain=architecture', '/ax/cases?domain=architecture#business-insights']]) {
     await page.goto(base + from);
     await page.waitForURL(base + to);
     await page.locator('main h1').first().waitFor();

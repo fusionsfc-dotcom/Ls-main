@@ -34,7 +34,7 @@ http.createServer((req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const redirect = config.redirects?.find(r => r.source === pathname);
   if (redirect) {
-    res.writeHead(308, {
+    res.writeHead(redirect.statusCode ?? 308, {
       Location: redirect.destination + url.search
     });
     res.end();

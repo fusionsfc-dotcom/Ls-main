@@ -30,4 +30,4 @@ export const axNavigation = [{
   label: 'AX 기술사례',
   path: '/ax/cases'
 }];
-export const medicalMarketingPaths = ['/', '/healthcare', '/marketing', '/website', '/projects', '/insights', '/ax', '/ax/medical', '/ax/cases', '/ax/medical/jeju', '/about', '/contact', '/patients'];
+export const medicalMarketingPaths = ['/', '/healthcare', '/marketing', '/website', '/projects', '/insights', '/ax', '/ax/medical', '/ax/cases', '/jeju', '/about', '/contact', '/patients'];

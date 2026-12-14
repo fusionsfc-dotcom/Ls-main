@@ -10,7 +10,7 @@ const sectionNames: Record<string,string> = {
   '/marketing':'병의원 홍보대행', '/website':'AI 최적화 홈페이지 제작', '/healthcare':'병원 컨설팅',
   '/projects':'병원 프로젝트', '/about':'대표 소개', '/contact':'상담 문의', '/patients':'환자·보호자 안내',
   '/insights':'암 리포트', '/ax':'AX 개발 사례', '/ax/medical':'의료 AX', '/ax/cases':'산업별 AX',
-  '/ax/medical/jeju':'제주 병의원 서비스', '/':'LS AX 컨설팅'
+  '/jeju':'제주 병의원 서비스', '/':'LS AX 컨설팅'
 };
 const offers = {
   diagnosis: ['병원 운영 진단 문의','병원의 운영 과제를 함께 살펴봅니다.'],
@@ -23,7 +23,7 @@ const offers = {
 type Topic = keyof typeof offers;
 type Entry = { path:string; topic: Topic };
 function topicFor(url:URL, previous:Topic = 'diagnosis'):Topic {
-  if (url.pathname === '/ax/medical/jeju') return 'jeju';
+  if (url.pathname === '/jeju') return 'jeju';
   if (url.pathname === '/website' || ['#beautiful','#onco-plus','#ai-website'].includes(url.hash)) return 'website';
   if (url.pathname === '/marketing' || ['#campaign-career','#communication','#baekse','#seoul-healing'].includes(url.hash)) return 'marketing';
   if (url.pathname === '/ax/cases' || url.pathname.startsWith('/reports/business/')) return '기업 AX';

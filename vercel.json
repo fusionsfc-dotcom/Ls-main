@@ -6,6 +6,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/ax/medical/jeju",
+      "destination": "/jeju",
+      "statusCode": 301
+    },
+    {
       "source": "/consultation",
       "destination": "/contact",
       "permanent": true
@@ -63,8 +68,8 @@
       "destination": "/ax/cases/index.html"
     },
     {
-      "source": "/ax/medical/jeju",
-      "destination": "/ax/medical/jeju/index.html"
+      "source": "/jeju",
+      "destination": "/jeju/index.html"
     },
     {
       "source": "/patients",

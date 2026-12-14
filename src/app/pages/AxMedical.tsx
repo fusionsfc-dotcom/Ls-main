@@ -28,7 +28,7 @@ export function AxMedical() {
       text="해피라이프케어는 환자와 보호자가 병원 정보를 찾는 공개 웹입니다. 해피라이프는 환자·보호자가 문의하고 답을 읽는 앱이고, 해피케어는 병원 임직원이 문의를 확인하고 답하는 앱입니다.">
       <div className="med-actions">
         <ActionLink to="/contact?topic=happycare">해피케어 시연 문의</ActionLink>
-        <TextLink to="/ax/medical/jeju">제주 병의원 홍보·오피스</TextLink>
+        <TextLink to="/jeju">제주 병의원 홍보·오피스</TextLink>
       </div>
     </PageHero>
     <section className="med-section" id="inquiry-demo" aria-labelledby="demo-heading">
@@ -68,7 +68,7 @@ export function AxMedical() {
     <section className="med-section med-paper">
       <div className="med-wrap med-inline-banner">
         <div><h3>제주 병의원 홍보와 오피스 서비스</h3><p>제주닥터와 병의원 콘텐츠·온라인 운영 패키지를 살펴보세요.</p></div>
-        <TextLink to="/ax/medical/jeju">제주 서비스 보기</TextLink>
+        <TextLink to="/jeju">제주 서비스 보기</TextLink>
       </div>
     </section>
   </div>;

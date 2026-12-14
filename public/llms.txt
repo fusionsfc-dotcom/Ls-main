@@ -32,7 +32,7 @@
 - [AX 개발 사례](https://www.lsconsulting.co.kr/ax)
 - [의료 AX](https://www.lsconsulting.co.kr/ax/medical)
 - [AX 기술사례](https://www.lsconsulting.co.kr/ax/cases)
-- [제주 병의원 서비스](https://www.lsconsulting.co.kr/ax/medical/jeju)
+- [제주 병의원 서비스](https://www.lsconsulting.co.kr/jeju)
 - [대표와 회사 소개](https://www.lsconsulting.co.kr/about)
 - [상담](https://www.lsconsulting.co.kr/contact)
 - [환자·보호자 안내](https://www.lsconsulting.co.kr/patients)

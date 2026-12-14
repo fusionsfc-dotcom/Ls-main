@@ -14,7 +14,7 @@ const jejuMessage = `[제주 병의원 1개월 무료 테스트 · 방문 진단
 - 희망 사항(블로그 1페이지 노출 / 홈페이지 제작·리뉴얼 / 10분 방문 진단):`;
 const jejuApply = '방문 진단 · 1개월 무료 테스트 신청';
 const pages = ['/', '/projects', '/healthcare', '/marketing', '/website', '/about', '/ax', '/ax/medical', '/ax/cases',
-  '/ax/medical/jeju', '/contact', '/patients', '/insights'];
+  '/jeju', '/contact', '/patients', '/insights'];
 
 async function localPage(options) {
   const page = await browser.newPage(options);
@@ -158,7 +158,7 @@ try {
         assert.equal(await page.locator('.hospital-career-records > ol > li').count(),9);
         assert.equal(await page.locator('.hospital-career-photo img').count(),3);
       }
-      if (path === '/ax/medical/jeju') {
+      if (path === '/jeju') {
         assert.equal(await page.locator('.ed-history-layout .med-question-list a').count(),5);
         assert.equal(await page.locator('.ed-history-layout figcaption span').innerText(),'뷰티풀한방병원');
       }
@@ -328,7 +328,7 @@ try {
       ['/website','홈페이지 제작 문의','website','AI 최적화 홈페이지 제작'],
       ['/','병원 운영 진단 문의','diagnosis','병원 운영 진단'],
       ['/ax/medical','해피케어 시연 문의','happycare','해피케어 시연'],
-      ['/ax/medical/jeju','10분 '+jejuApply,'jeju','제주 의원 문의']
+      ['/jeju','10분 '+jejuApply,'jeju','제주 의원 문의']
     ]) {
       await go(path);
       if (path === '/') {

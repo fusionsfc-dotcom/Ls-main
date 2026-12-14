@@ -170,7 +170,7 @@ export function Home() {
     <Credentials />
     <ContactBand />
     <nav className="med-wrap secondary-paths" aria-label="지역 및 산업별 서비스">
-      <TextLink to="/ax/medical/jeju">제주 병의원 홍보·오피스</TextLink>
+      <TextLink to="/jeju">제주 병의원 홍보·오피스</TextLink>
       <TextLink to="/ax/cases">산업별 AX 사례</TextLink>
     </nav>
   </div>;

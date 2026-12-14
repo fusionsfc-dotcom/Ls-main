@@ -7,7 +7,7 @@ export function Healthcare() {
   const {
     hash
   } = useLocation();
-  if (hash === '#package') return <Navigate replace to="/ax/medical/jeju#package" />;
+  if (hash === '#package') return <Navigate replace to="/jeju#package" />;
   if (hash === '#happylifecare') return <Navigate replace to="/ax/medical#happy-life" />;
   return <div className="med-site">
     <MedicalSEO title="병원 개원 기획과 입원 상담 흐름 진단" description="개원 기획, 의료서비스 설계, 상담 체계, 직원교육, 홍보와 디지털 운영을 병원의 단계와 과제에 맞춰 함께 검토합니다." path="/healthcare" jsonLd={{

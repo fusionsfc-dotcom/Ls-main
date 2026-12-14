@@ -126,7 +126,7 @@ function PageRoutes() {
             <Route path="/ax" element={<Ax />} />
             <Route path="/ax/medical" element={<AxMedical />} />
             <Route path="/ax/cases" element={<AxCases />} />
-            <Route path="/ax/medical/jeju" element={<JejuHealthcare />} />
+            <Route path="/jeju" element={<JejuHealthcare />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/consultation" element={<LegacyRedirect kind="consultation" />} />
             <Route path="/projects" element={<Projects />} />

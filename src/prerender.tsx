@@ -28,7 +28,7 @@ const pages = {
   '/ax': Ax,
   '/ax/medical': AxMedical,
   '/ax/cases': AxCases,
-  '/ax/medical/jeju': JejuHealthcare,
+  '/jeju': JejuHealthcare,
   '/patients': Patients,
   '/contact': Contact
 };
