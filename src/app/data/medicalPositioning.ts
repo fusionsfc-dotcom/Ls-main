@@ -9,9 +9,9 @@ export const brand = {
   email: TODO_CONFIRM.business.email || 'fusionsfc@gmail.com'
 };
 export const credentials = [{
-  number: '2010',
+  number: '2012',
   unit: '년부터',
-  title: '병원 안에서 시작한 경험',
+  title: '병원 근무 시작',
   detail: '암요양·암한방병원 총관리와 기획'
 }, {
   number: '1,000',

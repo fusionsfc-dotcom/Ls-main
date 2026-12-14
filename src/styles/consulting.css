@@ -186,47 +186,11 @@
   gap: clamp(32px, 4vw, 64px);
   margin-top: 26px;
 }
-.campaign-periods article { border-top: 3px solid #3659b8; }
-.campaign-role {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 14px;
-  padding-block: 16px;
-  color: #233651;
-  font-size: 16px;
-  font-weight: 650;
-}
-.campaign-role span {
-  color: #304f9a;
-  border-right: 1px solid #b3c3df;
-  padding-right: 14px;
-  font-variant-numeric: tabular-nums;
-}
-.med-site .campaign-client {
-  margin: 6px 0;
-  color: #344c68;
-  font-size: 16px;
-  font-weight: 550;
-}
-.med-site .campaign-periods h3 {
-  font-size: clamp(22px, 2.15vw, 30px);
-  line-height: 1.4;
-  letter-spacing: -.04em;
-  color: #183b82;
-  font-weight: 700;
-  text-wrap: balance;
-}
-.campaign-periods ul {
-  padding-left: 1.2em;
-  margin-top: 20px;
-  list-style: disc;
-  color: #263c57;
-  font-size: 16px;
-  line-height: 1.75;
-}
-.campaign-periods li::marker { color: #3659b8; }
-.campaign-periods li + li { margin-top: 6px; }
+.campaign-periods article { border-top:1px solid var(--ls-line); position:relative; }
+.campaign-periods article::before { content:""; position:absolute; top:-2px; width:46px; height:3px; background:var(--ls-mark); }
+.med-site .campaign-role { color:var(--ls-blue); font-weight:700; font-size:15px; padding:16px 0 6px; }
+.med-site .campaign-periods h3 { font-size:clamp(20px,1.8vw,25px); line-height:1.4; letter-spacing:-.04em; color:var(--ls-ink); font-weight:700; }
+.med-site .campaign-client { margin:8px 0 0; color:var(--ls-muted); font-size:16px; word-break:keep-all; }
 .campaign-career + .med-section { padding-top: clamp(44px, 5vw, 80px); }
 @media (max-width: 860px) {
   .campaign-periods { grid-template-columns: 1fr; }
@@ -237,7 +201,6 @@
 .med-site .founder-career .med-lead { max-width: 790px; font-size: 17px; color: #2c425e; margin-top: 16px !important; }
 .founder-career .campaign-periods { margin-block: 36px 28px; }
 .founder-career .campaign-role { padding-block: 14px 6px; }
-.founder-career .campaign-periods ul { margin-top: 14px; }
 @media (max-width: 767px) {
   .med-site .founder-career h2 { font-size: clamp(24px, 7.4vw, 32px); }
   .med-site .founder-career .med-lead { font-size: 16px; line-height: 1.75; }
