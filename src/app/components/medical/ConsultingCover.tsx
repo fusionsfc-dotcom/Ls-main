@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowLeft, ArrowRight, ArrowUpRight, MapPin, Megaphone, PanelsTopLeft, Workflow } from 'lucide-react';
 import { ActionLink, TextLink } from './MedicalUI';
+import { DiagnosisActions } from '../Inquiry';
 import { ConsultantExperience } from './ConsultantExperience';
 
 const chapters = [
@@ -69,10 +70,10 @@ export function ConsultingCover() {
               <p className="cover-kicker" lang="en">{chapter.label}</p>
               <h1>{chapter.title[0]} <br/>{chapter.title[1]}<b aria-hidden="true" /></h1>
               <p className="cover-intro">{chapter.copy}</p>
-              <div className="med-actions">
+              {index === 0 ? <DiagnosisActions/> : <div className="med-actions">
                 <ActionLink to={chapter.to}>{chapter.action}</ActionLink>
                 <ActionLink to={chapter.detail} secondary>{chapter.more}</ActionLink>
-              </div>
+              </div>}
             </div>
           </div>
           <Link to="/jeju" className="home-jeju">

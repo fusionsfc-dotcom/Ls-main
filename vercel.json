@@ -108,7 +108,7 @@
       "destination": "/insights/report/202602/index.html"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!api/).*)",
       "destination": "/app.html"
     }
   ],

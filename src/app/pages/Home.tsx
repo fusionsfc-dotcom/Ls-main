@@ -1,3 +1,4 @@
+import { DiagnosisActions } from '../components/Inquiry';
 import { ConsultingCover } from '../components/medical/ConsultingCover';
 import { useState } from 'react';
 import { caseScreens } from '../components/medical/CaseScreenshot';
@@ -168,7 +169,10 @@ export function Home() {
       </div>
     </section>
     <Credentials />
-    <ContactBand />
+    <section className="med-contact-band"><div className="med-wrap">
+      <div><Eyebrow>병의원 홍보 상담</Eyebrow><h2>우리 병원은 검색에서 어떻게 보일까요?</h2></div>
+      <DiagnosisActions/>
+    </div></section>
     <nav className="med-wrap secondary-paths" aria-label="지역 및 산업별 서비스">
       <TextLink to="/jeju">제주 병의원 홍보·오피스</TextLink>
       <TextLink to="/ax/cases">산업별 AX 사례</TextLink>

@@ -1,0 +1,20 @@
+.ls-request { width:100%; max-width:720px; margin-inline:auto; text-align:left; color:#16334e; }
+.ls-request fieldset, .request-pair { display:grid; gap:18px; min-width:0; }
+.request-pair { grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr)); }
+.ls-request label { display:grid; gap:6px; font-weight:600; min-width:0; }
+.ls-request :is(input:not([type=checkbox]),select,textarea) {
+  display:block; width:100%; min-width:0; min-height:48px; line-height:1.5;
+  font-size:16px; font-weight:400; padding:10px 12px; color:#142f49; background:white;
+  border:1px solid #74899b; border-radius:10px;
+}
+.ls-request .request-consent { display:flex; align-items:center; min-height:44px; gap:12px; cursor:pointer; }
+.ls-request input[type=checkbox] { width:22px; height:22px; flex:none; }
+.ls-request [role=alert] { color:#952e21; margin:12px 0; }
+.med-site .diagnosis-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.med-site .diagnosis-actions .med-button { padding-inline:16px; width:auto; min-height:48px; }
+.med-site .diagnosis-actions .med-button:first-child { background:#134a9e; color:white; border:1px solid white; }
+.med-site .diagnosis-actions .med-button-secondary { color:#123760; background:white; border:1px solid #36587a; }
+.ls-cover .diagnosis-actions .med-button:first-child { background:#91f1df; color:#092d4a; border-color:transparent; }
+.jeju-service #diagnosis,.jeju-service #package { scroll-margin-top:105px; }
+.jeju-service .med-mapped-hero .med-text-link { margin-top:12px; }
+.jeju-service .med-mapped-hero h1 span { white-space:normal; }

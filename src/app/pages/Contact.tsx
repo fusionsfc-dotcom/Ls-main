@@ -1,3 +1,12 @@
+import { Inquiry } from '../components/Inquiry';
+export function Contact() {
+  const [params] = useSearchParams();
+  if (params.get('topic') !== 'free-diagnosis') return <GeneralContact/>;
+  return <div className="med-site"><MedicalSEO title="무료 온라인 진단표 신청" description="의원 공개 정보만으로 진단합니다." path="/contact" />
+    <section className="med-wrap med-section"><h1>무료 온라인 진단표 신청</h1><Inquiry fixed/></section>
+  </div>;
+}
+
 import { DraftCache, InDetailSheet } from '../components/SheetContext';
 import { useContext, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
@@ -26,7 +35,7 @@ const jejuInquiry = `[제주 병의원 1개월 무료 테스트 · 방문 진단
 
 const otherTopics = ['개원·서비스 기획', '상담·직원교육', '홍보·콘텐츠', '의료 AX', '기업 AX', '기타'];
 
-export function Contact() {
+function GeneralContact() {
   const embedded = useContext(InDetailSheet);
   const [params, setParams] = useSearchParams();
   const requested = params.get('topic') || '';

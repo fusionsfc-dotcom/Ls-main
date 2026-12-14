@@ -1,5 +1,5 @@
 import { ActionLink, FaqList, MedicalSEO, PageHero, SectionHeading } from '../components/medical/MedicalUI';
-import { brand } from '../data/medicalPositioning';
+import { Inquiry, DiagnosisActions } from '../components/Inquiry';
 
 const questions = [
   { question: '첫 달에는 어떤 일을 무료로 해 주시나요?', answer: '콘텐츠를 제작하고 실제 검색 노출 결과를 보여드립니다. 채널과 제작 수량은 상담에서 확인해 주세요.' },
@@ -51,10 +51,7 @@ export function JejuHealthcare() {
     <PageHero eyebrow="제주 병의원 홍보대행"
       title={<>제주 병의원, <br/><span>검색에서 먼저 보이게</span></>}
       text="제주 병의원 1,049곳 DB를 바탕으로 우리 의원의 검색 노출, 플레이스, 블로그, 홈페이지 상태를 무료로 진단해 드립니다.">
-      <div className="med-actions">
-        <a className="med-button" href="#diagnosis">무료 온라인 진단 받기</a>
-        <a className="med-button med-button-secondary" href={brand.dial}>전화 문의</a>
-      </div>
+      <DiagnosisActions local/>
       <a className="med-text-link" href="#package">첫 1개월 0원 패키지 보기 ↓</a>
       <p className="med-note">병원 총관리·개원 컨설팅·기업·기관 홍보 300건 경험으로 제주 의원의 홍보를 기획합니다. 검색 순위는 보장하지 않습니다.</p>
     </PageHero>
@@ -77,17 +74,14 @@ export function JejuHealthcare() {
     <section id="diagnosis" className="med-section"><div className="med-wrap med-split">
       <SectionHeading eyebrow="제주 병의원" title="무료 온라인 진단표 신청"
         text="검색 노출 상태, 플레이스·지도 정보, 블로그·콘텐츠, 홈페이지 안내와 예약 동선을 살펴보고 개선 우선순위를 정리해 드립니다." />
-      <ActionLink to="/contact?topic=free-diagnosis">무료 온라인 진단 받기</ActionLink>
+      <Inquiry fixed/>
     </div></section>
     <section className="med-section med-paper"><div className="med-wrap">
       <SectionHeading eyebrow="FAQ" title="자주 묻는 질문">
         <ActionLink to="/contact?topic=jeju" secondary>패키지 문의</ActionLink>
       </SectionHeading>
       <FaqList items={questions}/>
-      <div className="med-actions">
-        <a className="med-button" href="#diagnosis">무료 온라인 진단 받기</a>
-        <a className="med-button med-button-secondary" href={brand.dial}>전화 문의</a>
-      </div>
+      <DiagnosisActions local/>
     </div></section>
   </div>;
 }
