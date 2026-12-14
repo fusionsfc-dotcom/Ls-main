@@ -16,7 +16,7 @@ export function MedicalSEO({
   path: string;
   jsonLd?: object | object[];
 }) {
-  return <SEO title={`${title} | LS AX 컨설팅`} description={description} url={`${brand.origin}${path}`} jsonLd={jsonLd} />;
+  return <SEO title={path === '/about' ? title : `${title} | LS AX 컨설팅`} description={description} url={`${brand.origin}${path}`} jsonLd={jsonLd} />;
 }
 export function Eyebrow({
   children

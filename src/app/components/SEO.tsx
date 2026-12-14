@@ -19,7 +19,7 @@ export function SEO({
   title = `${brand.specialty} | ${brand.name}`,
   description = brand.description,
   keywords,
-  image = '/images/brand-v1/ls-user-logo-20261027.png',
+  image = '/images/brand-v1/ls-user-logo-20261027.png?v=20261215',
   url,
   robots,
   jsonLd,

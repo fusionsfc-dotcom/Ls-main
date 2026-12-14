@@ -13,7 +13,7 @@ function CampaignExperience() {
 
 export function About() {
   return <div className="med-site">
-    <MedicalSEO title="석현이 대표 이력 | 광고·홍보 기획과 병원 컨설팅" description="석현이 대표의 종합광고대행사 기획팀장·기획실장 경력과 보건복지부 대국민 캠페인, 병원 운영과 개원 컨설팅, PVM·의료 AX 개발 이력을 소개합니다." path="/about" />
+    <MedicalSEO title="석현이 대표 이력 | 병의원·암병원 컨설팅과 의료 AX" description="석현이 대표의 종합광고대행사 기획팀장·기획실장 경력과 보건복지부 대국민 캠페인, 병원 운영과 개원 컨설팅, PVM·의료 AX 개발 이력을 소개합니다." path="/about" />
     <PageHero eyebrow="석현이 · LS AX 컨설팅 대표 컨설턴트"
       title={<>광고와 공공 캠페인 기획에서<br />병원 운영과 의료 AX까지</>}
       text="병원 분야에 진출하기 전 기업·기관 홍보컨설팅 300건을 수행했습니다. 종합광고대행사에서 삼성·LG 등의 신제품 발표회 자료를 기획하고 보건복지부 대국민 캠페인 기획을 총괄했습니다. 병원에서는 2010년부터 총관리와 기획을 맡았고, 2017년부터 개원·직원교육·홍보를 컨설팅했습니다. 지금은 PVM과 의료 AX를 개발합니다." />

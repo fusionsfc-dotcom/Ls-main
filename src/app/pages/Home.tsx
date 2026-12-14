@@ -108,7 +108,7 @@ function ServiceGuide() {
 
 export function Home() {
   return <div className="med-site ls-home">
-    <MedicalSEO title="암요양·암재활 병원 개원과 운영 컨설팅" description={brand.description} path="/" />
+    <MedicalSEO title="병의원·암병원 컨설팅과 의료 AX" description={brand.description} path="/" />
     <ConsultingCover />
     <section className="med-section med-project-showcase">
       <div className="med-wrap">

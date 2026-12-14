@@ -1,7 +1,7 @@
 export const brand = {
   name: 'LS AX 컨설팅',
-  specialty: '암요양·암재활 의료서비스 컨설팅',
-  description: '병원 총관리·기획과 암환자 상담 경험을 바탕으로 암요양·암재활 병원의 개원, 상담, 직원교육, 운영과 홍보를 함께 설계합니다.',
+  specialty: '병의원·암병원 컨설팅과 의료 AX',
+  description: '제주 병의원 홍보대행과 무료 온라인 진단, 전국 암요양·암재활 병원 개원·운영 컨설팅, 병원 업무 AI 전환을 소개합니다.',
   origin: 'https://www.lsconsulting.co.kr',
   phone: '010-9297-0940',
   dial: 'tel:+821092970940',

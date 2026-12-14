@@ -62,7 +62,7 @@ const tiers = [{
 const websites = [['서울힐링요양병원', 'https://www.seoulhealinghospital.co.kr/'], ['흥덕우리요양병원', 'http://hdwoori.com/'], ['러스크서울병원', 'https://ruskseoul.co.kr/'], ['뷰티풀한방병원', 'https://www.btful.co.kr/'], ['네이처요양병원', 'https://www.naturehospital.co.kr/']];
 export function JejuHealthcare() {
   return <div className="med-site jeju-service">
-    <MedicalSEO title="제주 병의원 홍보대행 · 첫 1개월 0원" description="제주 병의원 대상 10분 방문 진단과 1개월 무료 테스트를 신청하세요. 검색 노출과 콘텐츠 결과를 확인하고 정식 계약 여부를 결정합니다." path="/ax/medical/jeju" />
+    <MedicalSEO title="제주 병의원 홍보대행·무료 온라인 진단" description="제주 병의원 1,049곳 DB를 바탕으로 검색 노출, 플레이스, 블로그, 홈페이지 상태를 무료로 진단합니다." path="/ax/medical/jeju" />
     <PageHero eyebrow="JEJU · LOCAL HEALTHCARE"
       title={<>제주 병의원 검색 노출, <br/><span>첫 1개월 0원</span>으로 먼저 보여드립니다</>}
       text="병원 총관리·개원 컨설팅·기업·기관 홍보 300건 베테랑의 노하우를 제주 의원급에 그대로 적용합니다.">
