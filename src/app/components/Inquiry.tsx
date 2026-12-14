@@ -6,11 +6,11 @@ import { concerns, topics, validate } from '../../inquiry';
 import { brand } from '../data/medicalPositioning';
 import { DirectContact } from './DirectContact';
 
-export function DiagnosisActions({local = false} = {}) {
+export function DiagnosisActions({local = false, hidePhone = false} = {}) {
   return <div className="med-actions diagnosis-actions">
     {local ? <a className="med-button" href="#diagnosis">무료 온라인 진단 받기</a>
       : <Link className="med-button" to="/contact?topic=free-diagnosis">무료 온라인 진단 받기</Link>}
-    <a className="med-button med-button-secondary" href={brand.dial}>전화 문의</a>
+    {!hidePhone && <a className="med-button med-button-secondary" href={brand.dial}>전화 문의</a>}
   </div>;
 }
 

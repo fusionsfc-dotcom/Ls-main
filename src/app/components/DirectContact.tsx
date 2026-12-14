@@ -20,9 +20,8 @@ export function DirectContact({ label = '전화 문의' }: {label?:string} = {})
   }
 
   return <div className="direct-contact" role="group" aria-label="석현이 대표에게 컨설팅 문의">
-    <a className="direct-call" href={brand.dial} aria-label={label + brand.phone + ' 석현이 대표에게 전화하기'}>
+    <a className="direct-call" href={brand.dial} aria-label={label + ' 석현이 대표에게 전화하기'}>
       <span><Phone size={13} aria-hidden="true"/>{label}</span>
-      <strong>{brand.phone}</strong>
     </a>
     <a className="direct-sms" href={brand.dial.replace('tel:', 'sms:')} aria-label={'석현이 대표에게 문자 보내기 ' + brand.phone}>
       <MessageSquare size={17} aria-hidden="true"/>문자

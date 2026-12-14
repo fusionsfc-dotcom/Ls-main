@@ -207,8 +207,7 @@
   .med-header .patient-home-link { padding-inline:0; color:#184eaa; border:0; background:none; }
   .med-header .patient-home-link:hover { color:#08234b; }
   .fixed-inquiry .direct-contact .direct-call { flex-direction:column; gap:1px; padding-inline:14px; }
-  .fixed-inquiry .direct-call strong { font-size:14px; }
-  .fixed-inquiry .direct-call span { font-size:12px; gap:4px; }
+  .fixed-inquiry .direct-call span { font-size:14px; gap:6px; }
   .fixed-inquiry .direct-call svg { background:none; color:inherit; padding:0; width:13px; height:13px; }
   .fixed-inquiry .direct-notice:not(:empty) { bottom:auto; top:calc(100% + 8px); }
   .fixed-inquiry .direct-contact, .fixed-inquiry .direct-contact :is(a,button) { border-radius:6px; }

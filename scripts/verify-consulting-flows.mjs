@@ -103,8 +103,8 @@ try {
           const [career] = row('.med-text-link');
           return offers.every(r=>Math.abs(r.width-offers[0].width)<1) &&
             Math.abs(offers[0].left-layout.left)<1 && Math.abs(offers[2].right-layout.right)<1 &&
-            buttons.length===2 && buttons[0].top===buttons[1].top &&
-            (innerWidth>=768 || buttons[0].width>buttons[1].width) &&
+            buttons.length===1 && !root.querySelector('.cover-intro') &&
+            !root.querySelector('.cover-story a[href^="tel:"]') &&
             career.left>=layout.left-1 && career.right<=layout.right+1;
         }),width+'px cover, services and experience alignment');
         assert(await hero.locator('.home-offers a').evaluateAll(cards=>cards.every(card=>
@@ -125,7 +125,8 @@ try {
         const phone = page.locator('.med-header-inner .direct-call:visible, .fixed-inquiry .direct-call:visible');
         assert.equal(await phone.count(),1,'one persistent phone '+path);
         assert.equal(await phone.getAttribute('href'),'tel:+821092970940');
-        assert.match(await phone.innerText(),/문의[\s\S]*010-9297-0940/);
+        assert.match(await phone.innerText(),/문의$/);
+        assert.doesNotMatch(await phone.innerText(),/\d/);
         const box = await phone.boundingBox();
         assert(box.y>=0 && box.y+box.height<=height && box.x+box.width<=width,'phone clear '+width);
         if (width===390) assert(await page.locator('.med-header-inner a[href="sms:+821092970940"]').isVisible());

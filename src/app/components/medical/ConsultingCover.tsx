@@ -10,7 +10,6 @@ const chapters = [
     image: 'opening', alt: '병원 개원 계획과 도면을 검토하는 상담 장면 예시',
     label: 'Healthcare Consulting',
     title: ['병의원 홍보 / AI사이트 개발', '암특화병원 전문 컨설팅'],
-    copy: '환자가 궁금해하는 진료 정보를 블로그와 홈페이지에 담습니다. 암특화병원은 개원 기획부터 상담 체계와 직원 교육까지 함께 준비합니다.',
   },
   {
     image: 'communication', alt: '병원 사진과 홈페이지 자료를 검토하는 장면 예시',
@@ -67,8 +66,8 @@ export function ConsultingCover() {
             <div key={chapter.image} className="cover-story">
               <p className="cover-kicker" lang={index===2?'ko':'en'}>{chapter.label}</p>
               <h1>{chapter.title[0]} <br/>{chapter.title[1]}<b aria-hidden="true" /></h1>
-              <p className="cover-intro">{chapter.copy}</p>
-              {index === 0 ? <DiagnosisActions/> : <div className="med-actions">
+              {chapter.copy && <p className="cover-intro">{chapter.copy}</p>}
+              {index === 0 ? <DiagnosisActions hidePhone/> : <div className="med-actions">
                 <ActionLink to={chapter.to}>{chapter.action}</ActionLink>
                 <ActionLink to={chapter.detail} secondary>{chapter.more}</ActionLink>
               </div>}
