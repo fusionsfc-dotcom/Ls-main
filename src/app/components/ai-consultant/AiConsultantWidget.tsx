@@ -53,7 +53,7 @@ function LeadCard({topic,history,dismiss}:{topic:string;history:Message[];dismis
     <label>문의 내용 (선택)<textarea name="message" maxLength={1000} rows={3} defaultValue={latest.slice(0,1000)}/></label>
     <p>환자분 개인정보(환자명·증상·주민번호·의무기록)는 적지 마세요. 입력하신 내용은 상담 목적으로만 사용됩니다.</p>
     <label className="aic-consent"><input type="checkbox" name="consent" required/>
-      신청 정보와 최근 대화 최대 10건을 수집해 서버 로그에 기록하고 상담 담당자에게 전달하는 데 동의합니다. (필수)</label>
+      상담을 위해 신청 정보와 최근 대화 최대 10건을 상담 담당자에게 전달하는 데 동의합니다. (필수)</label>
     <span aria-live="polite">{errors.consent}</span>
     <button className="aic-primary" disabled={status==='sending'}>{status==='sending'?'신청하는 중…':'무료 진단·상담 신청'}</button>
     <button type="button" disabled={status==='sending'} onClick={dismiss}>나중에 할게요</button>
@@ -75,6 +75,8 @@ export function AiConsultantWidget({open,onClose}:{open:boolean;onClose:()=>void
   const dialog=useRef<HTMLDialogElement>(null);
   const close=useRef<HTMLButtonElement>(null), feed=useRef<HTMLDivElement>(null);
   const lead=useRef<HTMLDivElement>(null), busy=useRef(false);
+  const [reportConsent,setReportConsent]=useState(false);
+  const [reportFailed,setReportFailed]=useState(false);
   const [messages,setMessages]=useState<Message[]>([]);
   const [input,setInput]=useState(''), [topic,setTopic]=useState('AI 상담');
   const [suggestions,setSuggestions]=useState<string[]>([]);
@@ -127,7 +129,7 @@ export function AiConsultantWidget({open,onClose}:{open:boolean;onClose:()=>void
   }
   async function send(value:string,retry=false) {
     const content=value.trim();
-    if (!content || busy.current) return;
+    if (!content || busy.current || !reportConsent) return;
     busy.current=true;
     const history:Message[]=retry?messages:[...messages.slice(-19),{role:'user',content}];
     if (!messages.length) setTopic(starters.find(([,text])=>content===text)?.[0] || 'AI 상담');
@@ -135,9 +137,10 @@ export function AiConsultantWidget({open,onClose}:{open:boolean;onClose:()=>void
     setInput('');setWaiting(true);setError(null);setSuggestions([]);
     let offer=/상담|신청|연락|견적|진단받|비용|기간|진행/.test(content);
     try {
-      const result=await post<Reply>('ai-consult',{messages:recent(history),page:pathname});
+      const result=await post<Reply>('ai-consult',{messages:recent(history),page:pathname,reportConsent});
       if (!result.reply) throw 500;
       save([...history.slice(-19),{role:'assistant',content:result.reply}]);
+      setReportFailed(result.reported===false);
       setSuggestions(result.suggestions || []);
       offer ||= result.askLead || history.filter(m=>m.role==='assistant').length>=1;
     } catch (e) {setError(typeof e==='number' && e in failures ? e : 500)}
@@ -156,26 +159,31 @@ export function AiConsultantWidget({open,onClose}:{open:boolean;onClose:()=>void
         if (!e.shiftKey && document.activeElement===last) {e.preventDefault();first.focus()}
       }}>
       <header><b>LS</b><div><h2 id="aic-title">LS AX AI 상담</h2><small>병원 컨설팅·홍보·AX</small></div>
-        <span>AI가 바로 답합니다</span><button aria-label="AI 상담 닫기" ref={close} onClick={()=>onClose()}><X/></button>
+        <span>AI 상담</span><button aria-label="AI 상담 닫기" ref={close} onClick={()=>onClose()}><X/></button>
       </header>
-      <div className="aic-guide"><strong>AI 상담 안내</strong> 이 창의 답변은 AI가 작성합니다. 정확한 견적·일정은 석현이 대표가 확인 후 안내합니다. 환자분 개인정보(이름·증상·의무기록)는 적지 마세요.</div>
+      <div className="aic-guide"><strong>AI 상담 안내</strong> 환자명·증상·의무기록은 적지 마세요. 견적과 일정은 담당자가 확인합니다.
+        <label className="aic-consent"><input type="checkbox" checked={reportConsent} onChange={e=>setReportConsent(e.target.checked)}/>
+          <span>답변 생성을 위해 최근 대화를 OpenAI에 보내고, 질문과 AI 답변을 상담 담당자(fusionsfc@gmail.com)에게 이메일로 전달하는 데 동의합니다. (필수)</span>
+        </label>
+      </div>
       <div className="aic-feed" ref={feed}>
         <div className="aic-bubble">안녕하세요, LS AX AI 상담입니다. 병원 홍보·개원·직원교육·홈페이지·업무 AX까지, 지금 걸리는 부분을 편하게 적어 주세요. 원장님 병원 상황에 맞춰 방향을 정리해 드리고, 필요하면 석현이 대표 상담으로 이어 드립니다.</div>
         {!messages.length && <div className="aic-start">{starters.map(([label,text])=>
-          <button key={label} onClick={()=>send(text)}>{label}</button>)}</div>}
+          <button key={label} disabled={!reportConsent} onClick={()=>send(text)}>{label}</button>)}</div>}
         <div aria-live="polite">{messages.map((m,i)=><div key={i} className={'aic-bubble '+m.role}>{m.content}</div>)}</div>
         {waiting && <Waiting/>}
+        {reportFailed && <p role="status">담당자에게 대화를 전달하지 못했습니다. 회신이 필요하면 상담을 신청해 주세요.</p>}
         {error!==null && <div role="alert" className="aic-error">{failures[error]}
-          {error===500 && <button onClick={()=>send(messages.at(-1)!.content,true)}>다시 시도</button>}
+          {error===500 && <button disabled={!reportConsent} onClick={()=>send(messages.at(-1)!.content,true)}>다시 시도</button>}
           {(error===429||error===503) && <ContactLinks/>}</div>}
-        <div className="aic-chips">{suggestions.map((s,i)=><button key={i} disabled={waiting} onClick={()=>send(s)}>{s}</button>)}</div>
+        <div className="aic-chips">{suggestions.map((s,i)=><button key={i} disabled={waiting||!reportConsent} onClick={()=>send(s)}>{s}</button>)}</div>
         {card==='shown' && <div ref={lead}><LeadCard topic={topic} history={messages} dismiss={()=>setCard('dismissed')}/></div>}
       </div>
       <form className="aic-compose" onSubmit={e=>{e.preventDefault();send(input)}}>
         <input aria-label="병원컨설팅 질문" placeholder="병원컨설팅에 대해 물어보세요" maxLength={1500} value={input}
           disabled={waiting} onChange={e=>setInput(e.target.value)}
           onKeyDown={e=>{if(e.key==='Enter' && (e.nativeEvent.isComposing || e.keyCode===229)) e.preventDefault()}}/>
-        <button aria-label="질문 보내기" disabled={waiting||!input.trim()}>{waiting?<LoaderCircle/>:<ArrowUp/>}</button>
+        <button aria-label="질문 보내기" disabled={waiting||!reportConsent||!input.trim()}>{waiting?<LoaderCircle/>:<ArrowUp/>}</button>
       </form>
       <footer><ContactLinks/><button disabled={waiting} onClick={()=>{
         setCard('shown');

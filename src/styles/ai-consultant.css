@@ -110,3 +110,9 @@
   .med-header-inner .header-ai svg { display:none; }
 }
 .med-header-inner:has(.header-ai) .med-logo { min-width:44px; min-height:44px; }
+.aic-guide .aic-consent { display:flex; gap:10px; align-items:center; cursor:pointer; margin-top:6px; min-height:44px; }
+.aic-panel button:disabled { cursor:not-allowed; opacity:.72; }
+@media(max-height:550px) {
+  .aic-panel[open] { overflow:auto; }
+  .aic-panel .aic-feed { min-height:155px; }
+}

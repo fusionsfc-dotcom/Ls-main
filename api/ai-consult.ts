@@ -1,3 +1,4 @@
+import { relay } from '../server/consult-mail.js';
 import { clean, day, invalid, limiter, rejectLimit, request } from '../server/consult.js';
 
 export const config = { maxDuration: 30 };
@@ -93,6 +94,7 @@ export default async function handler(req,res) {
   const last=messages.at(-1);
   if (last.role!=='user' || !last.content || last.content.length>1500 ||
       messages.reduce((n,m)=>n+m.content.length,0)>4000) return invalid(res,'messages');
+  if (data.reportConsent !== true) return invalid(res,'reportConsent');
   const page=typeof data.page==='string' && data.page.length<=120 ? pages.get(data.page) : undefined;
   const prompt=SYSTEM_PROMPT+'\n[현재 페이지] '+(page || '알 수 없음');
   const key=process.env.OPENAI_API_KEY;
@@ -129,7 +131,12 @@ export default async function handler(req,res) {
         const result=await response.json();
         const used=result.usage?.total_tokens;
         if (Number.isSafeInteger(used) && used>0) today.tokens+=used-estimate;
-        return res.status(200).json({...normalize(result.choices?.[0]?.message?.content),remaining:39-count});
+        const answer=normalize(result.choices?.[0]?.message?.content);
+        const report=['상담 시각 '+new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}),
+          '페이지 '+(page || '기타'),'질문\n'+last.content,'AI 답변\n'+answer.reply].join('\n\n');
+        const reported=await relay('chat',report);
+        if (!reported) console.warn('AI consultation email delivery failed');
+        return res.status(200).json({...answer,reported,remaining:39-count});
       }
       if (attempt || (response.status!==429 && response.status<500)) break;
       await new Promise(resolve=>setTimeout(resolve,400));

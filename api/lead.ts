@@ -1,3 +1,4 @@
+import { relay } from '../server/consult-mail.js';
 import { clean, invalid, limiter, rejectLimit, request } from '../server/consult.js';
 
 export const config = { maxDuration: 20 };
@@ -30,12 +31,11 @@ export default async function handler(req,res) {
   const transcript = history.map(m=>({role:m.role,content:clean(m.content)}));
   const until = throttle(id,Date.now());
   if (until) return rejectLimit(res,until);
-  const at = new Date().toISOString();
   const subject = '[LS AX] AI 상담 신청 - '+hospital;
   const details = [hospital, name+' '+role, phone, email, topic, message].filter(Boolean).join('\n');
   const summary = transcript.map(m=>(m.role==='user'?'문의':'AI')+' · '+m.content).join('\n');
   const html = '<h2>무료 진단·상담 신청</h2><pre>'+escapeHtml(details)+'</pre><h3>최근 대화</h3><pre>'+escapeHtml(summary)+'</pre>';
-  let delivered = 'logged';
+  let delivered = 'failed';
   if (process.env.RESEND_API_KEY) {
     try {
       const response = await fetch('https://api.resend.com/emails',{
@@ -47,7 +47,7 @@ export default async function handler(req,res) {
       if (response.ok && (await response.json()).id) delivered='email';
     } catch { /* 직접 연락 경로를 유지한다. */ }
   }
-  console.log(JSON.stringify({type:'lead',at,hospital,name,phone,topic,message,transcript}));
+  if (delivered!=='email' && await relay('lead',details+'\n\n최근 대화\n'+summary)) delivered='email';
   const body = encodeURIComponent(details);
   return res.status(200).json({ok:true,delivered,fallback:{
     tel:'tel:+821092970940',sms:'sms:+821092970940?&body='+body,

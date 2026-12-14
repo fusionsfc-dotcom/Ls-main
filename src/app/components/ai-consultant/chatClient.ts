@@ -1,9 +1,9 @@
 import { brand } from '../../data/medicalPositioning';
 
 export type Message = {role:'assistant'|'user';content:string};
-export type Reply = {reply:string;suggestions:string[];askLead:boolean;remaining:number};
+export type Reply = {reply:string;reported:boolean;suggestions:string[];askLead:boolean;remaining:number};
 export type Links = {tel:string;sms:string;mailto:string};
-export type LeadResult = {ok:boolean;delivered:'email'|'logged';fallback:Links};
+export type LeadResult = {ok:boolean;delivered:'email'|'failed';fallback:Links};
 export const contacts:Links={tel:brand.dial,sms:brand.dial.replace('tel:','sms:'),mailto:'mailto:'+brand.email};
 export const starters = [
   ['병의원 홍보·온라인 무료 진단','의원을 운영하고 있습니다. 블로그·플레이스 노출과 홈페이지를 무료로 진단받고 싶습니다.'],
@@ -32,7 +32,7 @@ export function recent(messages:Message[]) {
 export async function post<T>(route:'lead'|'ai-consult',body:object):Promise<T> {
   if (!navigator.onLine) throw 0;
   const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),25000);
+  const timer=setTimeout(()=>controller.abort(),30000);
   try {
     const response=await fetch('/api/'+route,{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify(body),signal:controller.signal});
