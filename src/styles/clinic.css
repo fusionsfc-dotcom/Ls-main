@@ -14,7 +14,6 @@
 .med-site .diagnosis-actions .med-button { padding-inline:16px; width:auto; min-height:48px; }
 .med-site .diagnosis-actions .med-button:first-child { background:#134a9e; color:white; border:1px solid white; }
 .med-site .diagnosis-actions .med-button-secondary { color:#123760; background:white; border:1px solid #36587a; }
-.ls-cover .diagnosis-actions .med-button:first-child { background:#91f1df; color:#092d4a; border-color:transparent; }
 .clinic-service #diagnosis,.clinic-service #examples { scroll-margin-top:105px; }
 .clinic-service .med-mapped-hero .med-text-link { margin-top:12px; }
 .clinic-service .med-mapped-hero h1 span { white-space:normal; }

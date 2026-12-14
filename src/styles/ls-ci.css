@@ -1,0 +1,67 @@
+/* LS mark: sky blue through periwinkle to violet. Darker stops keep white labels legible. */
+:root {
+  --ls-blue:#3155ce;
+  --ls-violet:#6542c8;
+  --ls-ink:#152344;
+  --ls-muted:#4c5c7b;
+  --ls-line:#dbe2f6;
+  --ls-wash:#f5f7ff;
+  --ls-tint:#edf1ff;
+  --ls-action:linear-gradient(110deg,#275cce,#5051d4 58%,#6942c7);
+  --ls-mark:linear-gradient(110deg,#21a6e1,#6380fc 48%,#b079ea);
+  --ls-night:linear-gradient(118deg,#101f45,#232354);
+  --ls-radius:11px;
+}
+.med-header,.med-site,.med-footer,.aic-panel,.ls-sheet {
+  --med-ink:var(--ls-ink); --med-muted:var(--ls-muted); --med-line:var(--ls-line);
+  --med-paper:var(--ls-wash); --med-green:var(--ls-blue);
+  --navy-900:var(--ls-ink); --navy-700:var(--ls-blue); --navy-200:var(--ls-line);
+  --navy-100:var(--ls-tint); --navy-50:var(--ls-wash);
+  accent-color:var(--ls-blue);
+}
+.med-header .med-desktop-nav a:is(:hover,[aria-current=page]),.med-header .patient-home-link,
+.med-footer h2,.med-footer a:hover,.home-offers svg:first-child,.cover-proof .consultant-experience dd,
+.med-site .med-text-link,.med-site .guide-grid .med-text-link,.med-site .med-section-heading .med-eyebrow,
+.med-mobile-tabbar :is(a[aria-current=page],button[data-current]) { color:var(--ls-blue); }
+.med-header .patient-home-link:hover { background:var(--ls-tint); color:var(--ls-violet); }
+.fixed-inquiry .direct-contact { background:transparent; border:0; padding:0; gap:6px; }
+.fixed-inquiry .direct-contact :is(a,button),.med-header-inner .direct-contact :is(a,button),
+.direct-contact :is(.direct-call,.direct-copy,.direct-sms),.med-header ~ .ls-motion-toggle {
+  border-radius:var(--ls-radius); border:1px solid var(--ls-line); color:var(--ls-blue); background:var(--ls-wash);
+}
+.fixed-inquiry .direct-contact :is(.direct-copy,.direct-sms) { margin:0; padding-inline:8px; }
+.fixed-inquiry :is(.direct-copy,.direct-sms)::before { content:none; }
+.med-header-inner .direct-contact .header-ai,.fixed-inquiry .direct-contact .header-ai,
+.med-site .med-button:not(.med-button-secondary),.med-site .diagnosis-actions .med-button:first-child,
+.med-site .med-contact-band .med-button:not(.med-button-secondary),.ls-sheet .med-button:not(.med-button-secondary),
+.med-site .med-filters button[aria-pressed=true],.aic-panel .aic-primary,.aic-panel footer button,.aic-panel .aic-compose button {
+  color:white; background:var(--ls-action); border:1px solid transparent; background-origin:border-box;
+  border-radius:var(--ls-radius); box-shadow:0 3px 9px #394dd016;
+}
+.med-site .med-button.med-button-secondary,.med-site .diagnosis-actions .med-button-secondary {
+  background:white; color:var(--ls-blue); border:1px solid #afbee9; border-radius:var(--ls-radius);
+}
+.med-site .med-button:hover,.direct-contact :is(a,button):hover,.fixed-inquiry .direct-contact :is(a,button):hover,
+.med-header-inner .direct-contact :is(a,button):hover,.aic-panel .aic-primary:hover { filter:brightness(.94); }
+.med-header-inner .direct-contact :is(a,button):not(.header-ai):hover,
+.fixed-inquiry .direct-contact :is(a,button):not(.header-ai):hover { color:var(--ls-violet); background:var(--ls-tint); }
+.cover-stage { --night:#111f46; }
+.cover-lines { color:#abaeff; }
+.cover-kicker::before,.ls-cover h1 b,.cover-progress i,.med-site .med-eyebrow>span { background:var(--ls-mark); }
+.cover-controls button { background:#16234bcc; border-color:#d0dbff99; }
+.med-site .ls-cover .med-actions .med-button { font-weight:700; border-radius:var(--ls-radius); }
+.cover-proof,.med-site .med-paper,.home-portfolio a,.clinic-projects a,.clinic-audiences article { background:var(--ls-wash); }
+.home-portfolio a:is(:hover,:focus-visible),.clinic-projects a:hover,.clinic-audiences article+article { background:var(--ls-tint); }
+.home-portfolio svg,.med-site .med-pill { color:var(--ls-blue); }
+.home-portfolio a:is(:hover,:focus-visible) svg,.aic-bubble.user { background:var(--ls-blue); color:white; }
+.med-site .med-mapped-hero { background:linear-gradient(120deg,#f7faff,#eeefff); }
+.med-site .med-contact-band,.ls-home .home-strengths,.aic-panel header { background:var(--ls-night); }
+.aic-guide strong,.aic-panel :is(.aic-start,.aic-chips) button { color:var(--ls-blue); border-color:#bac8f2; }
+.aic-panel header b { background:var(--ls-action); border:0; }
+.aic-panel .aic-compose button { border-radius:50%; }
+@media(max-width:767px) {
+  .med-header ~ .ls-motion-toggle { border-radius:var(--ls-radius); }
+  .med-header-inner .direct-contact :is(a,button) { min-height:44px; }
+  .med-site .ls-cover .diagnosis-actions .med-button { font-size:16px; }
+  .cover-layout { padding-bottom:26px; }
+}
