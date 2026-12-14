@@ -1,3 +1,4 @@
+import { TODO_CONFIRM } from './confirmation';
 export const brand = {
   name: 'LS AX 컨설팅',
   specialty: '병의원·암병원 컨설팅과 의료 AX',
@@ -5,7 +6,7 @@ export const brand = {
   origin: 'https://www.lsconsulting.co.kr',
   phone: '010-9297-0940',
   dial: 'tel:+821092970940',
-  email: 'fusionsfc@gmail.com'
+  email: TODO_CONFIRM.business.email || 'fusionsfc@gmail.com'
 };
 export const credentials = [{
   number: '2010',
