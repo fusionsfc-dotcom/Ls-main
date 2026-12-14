@@ -18,6 +18,7 @@ import { Marketing, Website } from './pages/HospitalServices';
 import { Healthcare } from './pages/Healthcare';
 import { About } from './pages/About';
 import { Projects } from './pages/Projects';
+const AiConsultantWidget = lazy(() => import('./components/ai-consultant/AiConsultantWidget').then(m => ({ default: m.AiConsultantWidget })));
 const AiConsult = lazy(() => import('./pages/AiConsult').then(m => ({ default: m.AiConsult })));
 import { Ax } from './pages/Ax';
 import { AxMedical } from './pages/AxMedical';
@@ -180,6 +181,9 @@ function AppContent() {
         <PageRoutes />
       </main>
       <Footer hidePricing />
+      {!pathname.startsWith('/admin') && pathname !== '/patients' && (
+        <Suspense fallback={null}><AiConsultantWidget /></Suspense>
+      )}
     </div>;
 }
 export default function App() {
