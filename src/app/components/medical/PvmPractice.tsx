@@ -32,7 +32,7 @@ export function PvmPractice() {
   return <section id="pvm-practice" className="med-section pvm-practice">
     <div className="med-wrap">
       <div className="med-section-heading pvm-practice-heading">
-        <div><Eyebrow>환자 목소리 분석 · PVM</Eyebrow><h2>환자가 묻기 전에 안내합니다</h2></div>
+        <div><Eyebrow>암병원 상담 사례 · PVM</Eyebrow><h2>환자가 묻기 전에 안내합니다</h2></div>
         <p>환자의 질문과 경험을 분석해 병원 안내에서 빠진 내용을 찾습니다.</p>
       </div>
       <div className="pvm-practice-tabs" role="tablist" aria-label="PVM 서비스 설계 사례">{scenarios.map((s,i)=><button key={s.label} ref={el=>{tabs.current[i]=el;}} type="button" role="tab" id={`${id}-tab-${i}`} aria-selected={active===i} aria-controls={`${id}-panel`} tabIndex={active===i?0:-1} onClick={()=>setActive(i)} onKeyDown={e=>{

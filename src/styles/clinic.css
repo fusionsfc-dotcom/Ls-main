@@ -32,3 +32,20 @@
 .med-newsletter form { flex-direction:column; }
 .med-newsletter .subscription-consent { margin:0; display:flex; gap:10px; align-items:center; min-height:44px; font-size:16px; }
 .med-newsletter .subscription-consent input { flex:none; width:22px; height:22px; padding:0; }
+
+.med-site :is(a,button,summary,input,textarea,select):focus-visible { outline:3px solid #1655ad; outline-offset:3px; box-shadow:0 0 0 3px white; }
+.med-site .contact-form-layout .direct-contact { display:flex; margin:16px 0 6px; }
+.med-site :is(.contact-form-layout,.ls-request) .direct-sms { display:inline-flex; }
+.ls-request input[hidden] { display:none !important; }
+.ls-cover .cover-intro, .clinic-audiences p, .clinic-projects h3 { word-break:keep-all; overflow-wrap:anywhere; }
+@media(min-width:1024px) {
+  .clinic-projects { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .clinic-projects:has(>a:last-child:nth-child(3)) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .clinic-projects a { padding:24px; }
+}
+@media(max-width:767px) {
+  .med-site .diagnosis-actions .med-button:first-child { flex:2; }
+  .med-site .diagnosis-actions .med-button-secondary { flex:1; }
+  .med-site .diagnosis-actions { width:100%; }
+  .med-site .diagnosis-actions .med-button { padding-inline:6px; }
+}

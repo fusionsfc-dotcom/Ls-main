@@ -3,8 +3,8 @@ import { Link, useLocation } from 'react-router';
 import { Menu, X, ArrowUpRight, HeartPulse, FolderOpen, Megaphone, PanelsTopLeft } from 'lucide-react';
 import { DirectContact } from './DirectContact';
 import { mainNavigation } from '../data/siteNavigation';
-export function BrandLogo({ onClick }: { onClick?: () => void } = {}) {
-  return <Link to="/" className="med-logo" aria-label="LS AX 컨설팅 홈" onClick={onClick}><span className="med-logo-mark med-logo-image"><img src="/images/brand-v1/ls-user-logo-20261027.png" width="527" height="478" alt="" aria-hidden="true" /></span><span className="med-logo-text"><strong>LS AX 컨설팅</strong><small>HEALTHCARE CONSULTING & AX</small></span></Link>;
+export function BrandLogo({ onClick, lazy }: { onClick?: () => void; lazy?:boolean } = {}) {
+  return <Link to="/" className="med-logo" aria-label="LS AX 컨설팅 홈" onClick={onClick}><span className="med-logo-mark med-logo-image"><img loading={lazy ? "lazy" : "eager"} src="/images/brand-v1/ls-user-logo-20261027.png" width="527" height="478" alt="" aria-hidden="true" /></span><span className="med-logo-text"><strong>LS AX 컨설팅</strong><small aria-hidden="true">HEALTHCARE CONSULTING & AX</small></span></Link>;
 }
 export function Header() {
   const location = useLocation();

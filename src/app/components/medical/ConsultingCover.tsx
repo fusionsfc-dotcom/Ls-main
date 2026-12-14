@@ -24,7 +24,7 @@ const chapters = [
   },
   {
     image: 'digital', alt: '병원 담당자가 상담 자료를 확인하는 장면 예시',
-    label: 'Healthcare AX',
+    label: '암병원 상담 사례 · 의료 AX',
     title: ['보호자의 입원 문의에', '병원은 어떻게 답할까요?'],
     copy: '보호자가 남긴 질문을 병원 직원이 확인하고 답변하는 과정을 환자 앱과 병원 프로그램에서 살펴보세요.',
     action: '의료 AX 시연 보기', to: '/ax/medical#inquiry-demo',
@@ -67,7 +67,7 @@ export function ConsultingCover() {
         <div className="med-wrap cover-layout">
           <div aria-live="polite" aria-atomic="true">
             <div key={chapter.image} className="cover-story">
-              <p className="cover-kicker" lang="en">{chapter.label}</p>
+              <p className="cover-kicker" lang={index===2?'ko':'en'}>{chapter.label}</p>
               <h1>{chapter.title[0]} <br/>{chapter.title[1]}<b aria-hidden="true" /></h1>
               <p className="cover-intro">{chapter.copy}</p>
               {index === 0 ? <DiagnosisActions/> : <div className="med-actions">

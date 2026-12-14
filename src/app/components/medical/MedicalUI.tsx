@@ -22,7 +22,7 @@ export function MedicalSEO({
   jsonLd?: object | object[];
 }) {
   const schemas = jsonLd ? [jsonLd].flat() : [];
-  const organization = {'@type':'Organization',name:brand.name,url:brand.origin};
+  const organization = {'@type':'Organization','@id':brand.origin+'/#org',name:brand.name,url:brand.origin+'/'};
   if (path === '/') schemas.push({'@context':'https://schema.org',...organization,telephone:brand.phone,email:brand.email});
   if (path === '/jeju' || path === '/ax/medical') schemas.push({
     '@context':'https://schema.org','@type':'Service',name:title,description,url:brand.origin+path,provider:organization
