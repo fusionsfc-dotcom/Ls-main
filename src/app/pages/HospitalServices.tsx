@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowDown, ArrowUpRight, FileText, Film, Link2, Search, Smartphone } from 'lucide-react';
 import { Link } from 'react-router';
-import { ActionLink, Eyebrow, FaqList, MedicalSEO, TextLink } from '../components/medical/MedicalUI';
+import { ActionLink, Eyebrow, FaqList, faqSchema, MedicalSEO, TextLink } from '../components/medical/MedicalUI';
 import { ConsultantExperience } from '../components/medical/ConsultantExperience';
 import { hospitalProjects } from '../data/hospitalProjects';
 
@@ -120,7 +120,7 @@ function ServicePage({kind}: {kind:Service}) {
   const path = '/' + kind;
   const contact = '/contact?topic=' + kind;
   return <div className={'med-site offer offer-' + kind}>
-    <MedicalSEO title={data.name} description={data.description} path={path}/>
+    <MedicalSEO jsonLd={faqSchema(data.faq)} title={data.name} description={data.description} path={path}/>
     <section className="offer-hero">
       <div className="med-wrap">
         <div className="offer-intro">

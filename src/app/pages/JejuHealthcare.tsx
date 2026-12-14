@@ -1,4 +1,4 @@
-import { ActionLink, FaqList, MedicalSEO, PageHero, SectionHeading } from '../components/medical/MedicalUI';
+import { ActionLink, FaqList, faqSchema, MedicalSEO, PageHero, SectionHeading } from '../components/medical/MedicalUI';
 import { Inquiry, DiagnosisActions } from '../components/Inquiry';
 
 const questions = [
@@ -47,7 +47,7 @@ const tiers = [{
 }];
 export function JejuHealthcare() {
   return <div className="med-site jeju-service">
-    <MedicalSEO title="제주 병의원 홍보대행·무료 온라인 진단" description="제주 병의원 1,049곳 DB를 바탕으로 검색 노출, 플레이스, 블로그, 홈페이지 상태를 무료로 진단합니다." path="/jeju" />
+    <MedicalSEO jsonLd={faqSchema(questions)} title="제주 병의원 홍보대행·무료 온라인 진단" description="제주 병의원 1,049곳 DB를 바탕으로 검색 노출, 플레이스, 블로그, 홈페이지 상태를 무료로 진단합니다." path="/jeju" />
     <PageHero eyebrow="제주 병의원 홍보대행"
       title={<>제주 병의원, <br/><span>검색에서 먼저 보이게</span></>}
       text="제주 병의원 1,049곳 DB를 바탕으로 우리 의원의 검색 노출, 플레이스, 블로그, 홈페이지 상태를 무료로 진단해 드립니다.">

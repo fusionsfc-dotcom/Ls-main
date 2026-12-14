@@ -5,6 +5,11 @@ import { SEO } from '../SEO';
 import { brand, credentials } from '../../data/medicalPositioning';
 import { axNavigation } from '../../data/siteNavigation';
 import { PvmNetwork } from './PvmNetwork';
+export function faqSchema(items: {question:string;answer:string}[]) {
+  return {'@context':'https://schema.org', '@type':'FAQPage', mainEntity:items.map(item=>({
+    '@type':'Question', name:item.question, acceptedAnswer:{'@type':'Answer',text:item.answer}
+  }))};
+}
 export function MedicalSEO({
   title,
   description,
@@ -16,7 +21,13 @@ export function MedicalSEO({
   path: string;
   jsonLd?: object | object[];
 }) {
-  return <SEO title={path === '/about' ? title : `${title} | LS AX 컨설팅`} description={description} url={`${brand.origin}${path}`} jsonLd={jsonLd} />;
+  const schemas = jsonLd ? [jsonLd].flat() : [];
+  const organization = {'@type':'Organization',name:brand.name,url:brand.origin};
+  if (path === '/') schemas.push({'@context':'https://schema.org',...organization,telephone:brand.phone,email:brand.email});
+  if (path === '/jeju' || path === '/ax/medical') schemas.push({
+    '@context':'https://schema.org','@type':'Service',name:title,description,url:brand.origin+path,provider:organization
+  });
+  return <SEO title={path === '/about' ? title : `${title} | LS AX 컨설팅`} description={description} url={`${brand.origin}${path}`} jsonLd={schemas} />;
 }
 export function Eyebrow({
   children
