@@ -92,27 +92,31 @@ function normalize(content:unknown, question:string, previousQuestion:string) {
     ? value.suggestions.filter((s:unknown)=>typeof s==='string' && s.trim()).slice(0,3).map((s:string)=>s.trim().slice(0,40)) : [];
   // Keep unverified terms and patient material out of promotional guidance, including suggestions.
   const query=question.replace(/\s/g,'');
-  const combined=[query,text.replace(/\s/g,'')].join(' ');
-  const marketing=/블로그|홍보대행/.test(query) ||
-    (/블로그|홍보대행/.test(previousQuestion) && !/홈페이지제작|웹사이트개발|앱개발|전략컨설팅/.test(query));
+  // Explicit user intent comes before any extra topics introduced by the model.
+  function sensitiveTopic(topic:string) {
+    if (/전후사진|치료후기|환자(?:사진|사례|후기)|성공(?:적인)?치료|치료성공|성공적인결과/.test(topic)) {
+      return {
+        reply:'환자 사진이나 치료 후기 없이도 안내 글을 만들 수 있습니다. 환자 사례나 전후 사진으로 치료 효과를 강조하는 방식은 권하지 않습니다. 환자명과 진료기록은 보내지 마세요. 대신 환자가 없는 공간 사진, 직원 설명, 초진 접수 절차와 방문 준비물을 활용해 보세요.',
+        suggestions:['촬영 없이 어떻게 준비하나요?', '원고는 누가 확인하나요?'],askLead:false
+      };
+    }
+    if (/출장|방문촬영|촬영.{0,8}(?:방문|오나요)|방문.{0,8}촬영/.test(topic)) {
+      return {
+        reply:'현장 방문과 촬영 가능 여부, 출장비 포함 여부는 일정과 장소를 확인한 뒤 안내합니다. 희망하는 촬영 장소와 필요한 장면을 알려주시면 취재 범위와 별도 비용을 구분해 견적을 상담할 수 있습니다.',
+        suggestions:['촬영 없이 진행할 수 있나요?', '견적을 요청하고 싶어요'],askLead:true
+      };
+    }
+  }
+  const direct=sensitiveTopic(query);
+  if (direct) return direct;
   if (/지역|주민/.test(query) && /다르게|구분/.test(query) && /블로그|홍보/.test(query)) {
     return {
       reply:'가까운 주민에게는 접수 마감 시간과 재방문 절차를, 멀리서 처음 오는 분에게는 대중교통·주차·초진 준비물을 먼저 안내해 보세요. 방문자가 실제로 자주 묻는 내용을 확인하고, 두 글 모두 의원이 확인한 진료 시간과 예약 경로로 연결하세요.',
       suggestions:['글 주제는 어떻게 고르나요?'],askLead:false
     };
   }
-  if (/전후사진|치료후기|환자(?:사진|사례|후기)|성공(?:적인)?치료|치료성공|성공적인결과/.test(combined)) {
-    return {
-      reply:'환자 사진이나 치료 후기 없이도 안내 글을 만들 수 있습니다. 환자 사례나 전후 사진으로 치료 효과를 강조하는 방식은 권하지 않습니다. 환자명과 진료기록은 보내지 마세요. 대신 환자가 없는 공간 사진, 직원 설명, 초진 접수 절차와 방문 준비물을 활용해 보세요.',
-      suggestions:['촬영 없이 어떻게 준비하나요?', '원고는 누가 확인하나요?'],askLead:false
-    };
-  }
-  if (/출장|방문촬영|촬영.{0,8}방문|방문.{0,8}촬영/.test(combined)) {
-    return {
-      reply:'현장 방문과 촬영 가능 여부, 출장비 포함 여부는 일정과 장소를 확인한 뒤 안내합니다. 희망하는 촬영 장소와 필요한 장면을 알려주시면 취재 범위와 별도 비용을 구분해 견적을 상담할 수 있습니다.',
-      suggestions:['촬영 없이 진행할 수 있나요?', '견적을 요청하고 싶어요'],askLead:true
-    };
-  }
+  const marketing=/블로그|홍보대행/.test(query) ||
+    (/블로그|홍보대행/.test(previousQuestion) && !/홈페이지제작|웹사이트개발|앱개발|전략컨설팅/.test(query));
   if (marketing) {
     if (/무료(?:온라인)?진단/.test(query) && /신청|어떻게|준비|받으려/.test(query)) {
       return {
@@ -134,7 +138,7 @@ function normalize(content:unknown, question:string, previousQuestion:string) {
     }
     if (/기존블로그|블로그.{0,12}새로만들/.test(query) && /유지|새로|다시시작/.test(query)) {
       return {
-        reply:'글이 뜸했다는 이유만으로 새 블로그를 만들 필요는 없습니다. 먼저 의원 계정의 관리 권한을 확인하고 기존 글을 살펴보세요. 지금도 정확한 글은 유지하고, 달라진 진료 시간과 예약 안내부터 수정하는 편이 좋습니다.',
+        reply:'기존 블로그를 유지할 수 있는지 먼저 점검해 보세요. 의원 계정의 관리 권한을 확인하고 기존 글을 살펴보세요. 지금도 정확한 글은 유지하고, 달라진 진료 시간과 예약 안내부터 수정하는 편이 좋습니다.',
         suggestions:['원고는 누가 작성하나요?', '무료 진단은 어떻게 받나요?'],askLead:false
       };
     }
@@ -157,6 +161,8 @@ function normalize(content:unknown, question:string, previousQuestion:string) {
       };
     }
   }
+  const fallback=sensitiveTopic([text,...suggestions].join(' ').replace(/\s/g,''));
+  if (fallback) return fallback;
   const reply=text.replace(/\*\*/g,'').replace(/^[-*] /gm,'· ').slice(0,1200);
   return {reply:reply || '죄송합니다. 다시 한 번 질문해 주세요.',suggestions,askLead:value?.askLead===true};
 }
