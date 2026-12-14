@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { ArrowLeft, ArrowRight, ArrowUpRight, ClipboardCheck, Megaphone, PanelsTopLeft, Workflow } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Megaphone, PanelsTopLeft, Workflow } from 'lucide-react';
 import { ActionLink, TextLink } from './MedicalUI';
 import { DiagnosisActions } from '../Inquiry';
 import { ConsultantExperience } from './ConsultantExperience';
@@ -73,9 +73,6 @@ export function ConsultingCover() {
               </div>}
             </div>
           </div>
-          <Link to="/clinic#examples" className="home-clinic">
-            <ClipboardCheck size={17} aria-hidden="true" /><span>진료과별 <strong>무료 진단 예시 보기</strong> →</span>
-          </Link>
           <div className="cover-controls">
             <span aria-hidden="true">0{index+1}</span>
             <span className="cover-progress" aria-hidden="true"><i style={{width: (index+1)*100/chapters.length+'%'}} /></span>

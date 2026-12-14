@@ -223,14 +223,15 @@ try {
       assert.equal(await page.locator('.guide-grid details[open]').count(),1);
     }
     await go('/');
-    const clinicEntry = link('진료과별 무료 진단 예시 보기 →');
-    const entryRect = await clinicEntry.boundingBox();
-    assert(entryRect.y >= 0 && entryRect.y+entryRect.height <= height,'Clinic above fold '+width);
-    assert(await clinicEntry.evaluate(el=>{
-      const r=el.getBoundingClientRect();
-      return el.contains(document.elementFromPoint(r.x+r.width/2,r.bottom-4));
-    }), 'Clinic link clear of fixed controls '+width);
-    await clinicEntry.click();
+    assert.equal(await page.locator('.ls-cover a[href="/clinic#examples"], .ai-consult-fab').count(),0);
+    const launch = page.locator('.header-ai:visible');
+    await launch.click();
+    await page.locator('dialog.aic-panel[open]').waitFor();
+    assert(await page.locator('.aic-start button').first().isDisabled());
+    await page.locator('.aic-guide input').check();
+    assert(await page.locator('.aic-start button').first().isEnabled());
+    await page.keyboard.press('Escape');
+    await page.locator('.med-footer a[href="/clinic"]').click();
     await active.locator('.clinic-service').waitFor();
     assert.equal(page.url(),origin+'/');
     assert.equal(await active.locator('.local-examples dt').count(),4);
