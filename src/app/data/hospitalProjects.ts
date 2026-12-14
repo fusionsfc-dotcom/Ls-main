@@ -95,11 +95,11 @@ export const hospitalProjects: HospitalProject[] = [{
 }, {
   id: 'nature',
   name: '네이처요양병원',
-  category: '홈페이지',
+  category: '홈페이지 · 온라인 홍보',
   tags: ['홍보·경영지원'],
   image: { src: '/images/optimized-v1/nature.webp', srcSet: '/images/optimized-v1/nature.webp 590w', alt: '네이처요양병원 전경' },
   website: 'https://www.naturehospital.co.kr/',
-  records: [{ scope: '홈페이지 관련 업무' }]
+  records: [{ scope: '홈페이지 제작, 온라인 홍보대행' }]
 }];
 
 const featuredIds = ['seoul-healing', 'rusk-seoul', 'beautiful'];

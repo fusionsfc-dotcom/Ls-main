@@ -118,7 +118,7 @@ export function Home() {
           {[
             ['seoul-healing', '서울힐링 암요양병원', '개원 기획 · 홍보 · 경영지원'],
             ['rusk-seoul', '러스크서울(재활/암)병원', '암병동 유치 컨설팅 · 직원 교육'],
-            ['nature', '네이처요양병원', '병원 홈페이지'],
+            ['nature', '네이처요양병원', '홈페이지 제작 · 온라인 홍보대행'],
             ['amina', '아미나 암요양병원', '암특화 병원 개원 컨설팅']
           ].map(([id, name, scope]) => {
             const { image } = hospitalProjects.find(item => item.id === id)!;
