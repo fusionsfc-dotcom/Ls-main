@@ -114,17 +114,21 @@ export function Home() {
     <section className="med-section">
       <div className="med-wrap">
         <SectionHeading eyebrow="SELECTED WORK" title="함께해 온 병원 프로젝트"/>
-        <div className="clinic-projects">
-          {['beautiful','onco-plus','webiang','seoul-healing'].map(id=>{
-            const project = hospitalProjects.find(item=>item.id === id)!;
-            const record = project.records[0];
-            return <Link key={id} to={'/projects#'+id}>
-              <span className="med-caption">{record.year} ↗</span>
-              <h3>{project.name}</h3><p>{record.scope}</p>
+        <div className="home-portfolio">
+          {[
+            ['seoul-healing', '서울힐링 암요양병원', '개원 기획 · 홍보 · 경영지원'],
+            ['rusk-seoul', '러스크서울(재활/암)병원', '암병동 유치 컨설팅 · 직원 교육'],
+            ['nature', '네이처요양병원', '병원 홈페이지'],
+            ['amina', '아미나 암요양병원', '암특화 병원 개원 컨설팅']
+          ].map(([id, name, scope]) => {
+            const { image } = hospitalProjects.find(item => item.id === id)!;
+            return <Link key={id} to={`/projects#${id}`}>
+              {image && <img src={image.src} srcSet={image.srcSet} sizes="(max-width: 599px) 34vw, (max-width: 1099px) 46vw, 300px" alt={image.alt} loading="lazy" decoding="async" />}
+              <div><h3>{name}</h3><p>{scope}</p></div>
+              <ArrowUpRight size={18} aria-hidden="true" />
             </Link>;
           })}
         </div>
-        <p className="med-note">공개된 주요 수행 사례입니다. 수행 당시의 기관명·연도·과업 기준입니다.</p>
         <TextLink to="/about#hospital-career">전체 프로젝트 {hospitalProjects.length}개 보기</TextLink>
       </div>
     </section>

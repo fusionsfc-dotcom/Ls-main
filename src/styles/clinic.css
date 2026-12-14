@@ -49,3 +49,25 @@
   .med-site .diagnosis-actions { width:100%; }
   .med-site .diagnosis-actions .med-button { padding-inline:6px; }
 }
+
+.home-portfolio { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; margin:24px 0; }
+.home-portfolio a { position:relative; overflow:hidden; border-radius:16px; background:#f0f6fc; color:#11345b; }
+.home-portfolio img { display:block; width:100%; aspect-ratio:1.55; object-fit:cover; }
+.home-portfolio a > div { padding:20px 16px; }
+.med-site .home-portfolio h3 { font-size:clamp(18px,1.5vw,22px); letter-spacing:-.04em; line-height:1.4; }
+.med-site .home-portfolio p { margin:6px 0 0; color:#435d77; font-size:15px; line-height:1.5; word-break:keep-all; }
+.home-portfolio svg { position:absolute; right:12px; top:12px; padding:6px; width:30px; height:30px; border-radius:50%; background:#fff; }
+.home-portfolio a:is(:hover,:focus-visible) { background:#e2eeff; }
+.home-portfolio a:is(:hover,:focus-visible) svg { background:#174baf; color:white; }
+@media(max-width:1099px) {
+  .home-portfolio { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:599px) {
+  .home-portfolio { grid-template-columns:1fr; gap:12px; }
+  .home-portfolio a { display:grid; grid-template-columns:34% 1fr; align-items:center; }
+  .home-portfolio img { height:100%; min-height:108px; aspect-ratio:auto; }
+  .home-portfolio a > div { padding:16px 12px; }
+  .med-site .home-portfolio h3 { font-size:clamp(15px,4.45vw,20px); }
+  .med-site .home-portfolio p { font-size:14px; }
+  .home-portfolio svg { display:none; }
+}

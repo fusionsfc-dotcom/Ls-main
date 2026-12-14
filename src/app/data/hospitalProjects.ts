@@ -61,6 +61,7 @@ export const hospitalProjects: HospitalProject[] = [{
   }]
 }, {
   id: 'amina',
+  image: { src: '/images/optimized-v1/amina.webp', srcSet: '/images/optimized-v1/amina.webp 658w', alt: '아미나요양병원 전경' },
   name: '아미나요양병원',
   category: '암특화 병원',
   tags: ['개원·기획'],
@@ -91,6 +92,14 @@ export const hospitalProjects: HospitalProject[] = [{
   category: '암특화의원',
   tags: ['홍보·경영지원'],
   records: [{ year: 2025, scope: '암특화의원 브랜딩 홈페이지 구축' }]
+}, {
+  id: 'nature',
+  name: '네이처요양병원',
+  category: '홈페이지',
+  tags: ['홍보·경영지원'],
+  image: { src: '/images/optimized-v1/nature.webp', srcSet: '/images/optimized-v1/nature.webp 590w', alt: '네이처요양병원 전경' },
+  website: 'https://www.naturehospital.co.kr/',
+  records: [{ scope: '홈페이지 관련 업무' }]
 }];
 
 const featuredIds = ['seoul-healing', 'rusk-seoul', 'beautiful'];

@@ -10,6 +10,7 @@ const tasks: Record<string, string> = {
   'gapyeong-sansok': '병원 개원 및 운영 기획',
   mokto: '암특화 한방병원 개원 준비',
   baekse: '암특화 요양병원 홍보 및 경영지원',
+  nature: '병원 홈페이지',
   amina: '암특화 병원 개원 준비',
   webiang: '암특화 병원 개원 준비',
   'onco-plus': '암특화의원 온라인 브랜딩'

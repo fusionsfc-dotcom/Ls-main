@@ -91,7 +91,12 @@ try {
           assert(await page.locator('.med-mobile-tabbar').evaluate(e=>getComputedStyle(e).backdropFilter.includes('blur')));
         }
       }
+      assert.equal(await page.locator('.med-footer a[href^="tel:"]').count(),0);
       if (path === '/') {
+        const portfolio = page.locator('.home-portfolio');
+        assert.deepEqual(await portfolio.locator('h3').allTextContents(), ['서울힐링 암요양병원','러스크서울(재활/암)병원','네이처요양병원','아미나 암요양병원']);
+        assert.equal(await portfolio.locator('img').count(),4);
+        assert.doesNotMatch(await portfolio.innerText(),/20\d{2}/);
         const hero = page.locator('.ls-cover');
         assert.equal(await hero.locator('.consultant-experience > div').count(),2);
         assert.equal(await hero.locator('.home-offers a').count(),3);
@@ -152,8 +157,8 @@ try {
         assert(toggle.y+toggle.height <= 72 && guide.x+guide.width <= toggle.x, 'separate mobile controls');
       }
       if (path === '/about') {
-        assert.equal(await page.locator('.hospital-career-records > ol > li').count(),9);
-        assert.equal(await page.locator('.hospital-career-photo img').count(),3);
+        assert.equal(await page.locator('.hospital-career-records > ol > li').count(),10);
+        assert.equal(await page.locator('.hospital-career-photo img').count(),5);
       }
       if (path === '/clinic') {
         assert.equal(await page.locator('#examples dt').count(),4);
@@ -161,8 +166,8 @@ try {
       }
       if (path === '/projects') {
         const titles = await page.locator('article.med-project h2').allInnerTexts();
-        assert.equal(titles.length,9);
-        assert.equal(await page.locator('.med-project-image img').count(),3);
+        assert.equal(titles.length,10);
+        assert.equal(await page.locator('.med-project-image img').count(),5);
         assert.deepEqual(titles.slice(0,3),['서울힐링요양병원','러스크서울병원','뷰티풀한방병원']);
       }
       if (path === '/insights') {
