@@ -406,10 +406,10 @@ export function PatientDischargeTransferStructure() {
             </div>
           </div>
 
-          {/* 병원 운영팀 */}
+          {/* 병원 내 운영 담당자 */}
           <div className="p-8 rounded-2xl bg-white border-2 report-editorial-panel" style={{ borderColor: '#0F2B46' }}>
             <h3 className="text-2xl font-bold mb-6" style={{ color: '#0F2B46' }}>
-              병원 운영팀
+              병원 내 운영 담당자
             </h3>
             
             <div className="p-4 rounded-lg report-editorial-panel" style={{ backgroundColor: '#F8F9FA' }}>

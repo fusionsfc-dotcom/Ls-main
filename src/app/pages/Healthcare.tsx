@@ -22,7 +22,7 @@ export function Healthcare() {
         }
       }))
     }} />
-    <PageHero eyebrow="MEDICAL CONSULTING" title={<>암요양·암재활 병원의<br />개원과 운영을 함께 설계합니다.</>} text="환자에게 필요한 서비스와 병원이 실행할 수 있는 운영을 연결합니다. 병원의 단계와 과제에 맞춰 기획, 상담, 직원교육, 홍보와 디지털 운영을 함께 검토합니다."><div className="med-actions"><ActionLink to="/healthcare#opening">개원을 준비하는 병원</ActionLink>
+    <PageHero eyebrow="MEDICAL CONSULTING" title={<>암요양·암재활 병원을 위한<br />병원컨설팅</>} text="환자가 필요로 하는 서비스를 병원 현장에 어떻게 적용할지 제안합니다. 병원의 단계와 과제에 맞춰 기획, 상담, 직원교육, 홍보와 디지털 운영을 함께 검토합니다."><div className="med-actions"><ActionLink to="/healthcare#opening">개원을 준비하는 병원</ActionLink>
         <ActionLink to="/healthcare#diagnosis" secondary>운영을 개선하려는 병원</ActionLink></div></PageHero>
     <section id="diagnosis" className="med-section">
       <div className="med-wrap med-split">
@@ -31,7 +31,7 @@ export function Healthcare() {
           <h2>입원 상담 흐름 진단</h2>
           <p className="med-lead">보호자가 홈페이지를 읽고도 같은 질문으로 다시 전화한다면, 웹 안내와 직원의 답변을 함께 살펴봅니다. 누가 언제 회신하는지도 확인합니다.</p>
           <p className="med-note">AI나 별도 프로그램을 도입하지 않아도 진단을 받을 수 있습니다.</p>
-          <div className="med-actions"><ActionLink to="/contact?topic=diagnosis">병원 운영 진단 문의</ActionLink></div>
+          <div className="med-actions"><ActionLink to="/contact?topic=diagnosis">병원컨설팅 문의</ActionLink></div>
         </div>
         <div className="consulting-output">
           <h3>진단 산출물 예시</h3>

@@ -13,7 +13,7 @@ const sectionNames: Record<string,string> = {
   '/clinic':'병의원 무료 온라인 진단', '/':'LS AX 컨설팅'
 };
 const offers = {
-  diagnosis: ['병원 운영 진단 문의','병원의 운영 과제를 함께 살펴봅니다.'],
+  diagnosis: ['병원컨설팅 문의','병원에 필요한 컨설팅을 함께 검토합니다.'],
   marketing: ['홍보대행 문의','환자에게 전하고 싶은 병원 이야기를 들려주세요.'],
   website: ['홈페이지 제작 문의','우리 병원에 필요한 화면과 기능을 상담하세요.'],
   happycare: ['해피케어 시연 문의','병원 업무에 맞춰 시연할 내용을 알려주세요.'],

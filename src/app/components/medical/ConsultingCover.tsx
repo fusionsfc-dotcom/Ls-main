@@ -94,8 +94,8 @@ export function ConsultingCover() {
         </article>
         <article>
           <h2>암특화병원 원장님께</h2>
-          <p>개원 기획부터 상담 체계, 직원교육, 홍보와 AX까지 운영 과제를 함께 설계합니다.</p>
-          <TextLink to="/contact?topic=diagnosis">병원 운영 진단 문의</TextLink>
+          <p>개원 기획부터 상담 체계, 직원교육, 홍보와 AX까지 병원에 필요한 개선안을 제안합니다.</p>
+          <TextLink to="/contact?topic=diagnosis">병원컨설팅 문의</TextLink>
         </article>
       </div>
       <nav className="home-offers med-wrap" aria-label="병의원 홍보·홈페이지·업무 AX 바로가기">
@@ -105,7 +105,7 @@ export function ConsultingCover() {
       </nav>
       <div className="cover-proof"><div className="med-wrap">
         <ConsultantExperience />
-        <TextLink to="/#hospital-marketing">광고 기획 · 병원 운영 · AI 개발 이력 보기</TextLink>
+        <TextLink to="/#hospital-marketing">광고 기획 · 병원컨설팅 · AI 개발 이력 보기</TextLink>
       </div></div>
     </section>
   );

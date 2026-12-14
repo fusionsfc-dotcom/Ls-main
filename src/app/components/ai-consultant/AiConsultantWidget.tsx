@@ -187,7 +187,7 @@ export function AiConsultantWidget() {
         {card==='shown' && <div ref={lead}><LeadCard topic={topic} history={messages} dismiss={()=>setCard('dismissed')}/></div>}
       </div>
       <form className="aic-compose" onSubmit={e=>{e.preventDefault();send(input)}}>
-        <input aria-label="병원 운영 질문" placeholder="병원 운영에 대해 물어보세요" maxLength={1500} value={input}
+        <input aria-label="병원컨설팅 질문" placeholder="병원컨설팅에 대해 물어보세요" maxLength={1500} value={input}
           disabled={waiting} onChange={e=>setInput(e.target.value)}
           onKeyDown={e=>{if(e.key==='Enter' && (e.nativeEvent.isComposing || e.keyCode===229)) e.preventDefault()}}/>
         <button aria-label="질문 보내기" disabled={waiting||!input.trim()}>{waiting?<LoaderCircle/>:<ArrowUp/>}</button>

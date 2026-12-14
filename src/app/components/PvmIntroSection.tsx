@@ -210,7 +210,7 @@ export function PvmIntroSection() {
                   { icon: BarChart3, title: '텍스트 마이닝 및 감정 분석', desc: 'AI 기반 텍스트 분석으로 질문 의도와 감정 패턴 파악' },
                   { icon: Target, title: '질환·치료·증상 기준 다차원 분류', desc: '15개 이상의 분류 기준으로 환자 니즈를 구조화' },
                   { icon: TrendingUp, title: '반복 질문 및 결핍 구간 도출', desc: '가장 자주 묻는 질문과 정보 공백 영역 식별' },
-                  { icon: FileText, title: '병원 전략·콘텐츠·운영 개선안 제시', desc: '데이터 기반 실행 가능한 병원 운영 전략 수립' }
+                  { icon: FileText, title: '병원 전략·콘텐츠·운영 개선안 제시', desc: '데이터 기반 실행 가능한 병원컨설팅 전략 수립' }
                 ].map((step, index) => (
                   <div key={index} className="flex items-start space-x-4">
                     <div className="flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center" style={{ backgroundColor: '#3A6FF8' }}>

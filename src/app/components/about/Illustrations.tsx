@@ -72,11 +72,11 @@ const pop = (on: boolean, delay = 0) => ({
   transition: { duration: 0.8, ease: EASE, delay },
 });
 
-/* ── 1. Cancer Hospital Platform — 병원 운영 대시보드 ── */
+/* ── 1. Cancer Hospital Platform — 병원 업무 대시보드 ── */
 export function HospitalDashboardArt() {
   const bars = [0.45, 0.62, 0.55, 0.78, 0.7, 0.88, 0.8];
   return (
-    <Art label="암 병원 운영 대시보드 일러스트" dark>
+    <Art label="암 병원 업무 대시보드 일러스트" dark>
       {(on) => (
         <g>
           <motion.g {...pop(on)}>

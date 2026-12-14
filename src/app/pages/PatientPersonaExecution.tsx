@@ -13,8 +13,8 @@ export function PatientPersonaExecution() {
 
   const handleDownloadPDF = () => {
     generatePDF('report-content', {
-      filename: 'LS AX 컨설팅_암환자질문유형기반병원운영실행보고서.pdf',
-      title: '암환자 및 보호자 질문 유형 기반 병원 운영 고도화 실행 보고서',
+      filename: 'LS AX 컨설팅_암환자질문유형기반병원컨설팅실행보고서.pdf',
+      title: '암환자 및 보호자 질문 유형 기반 병원컨설팅 실행 보고서',
       excludeSelectors: ['header', 'footer', '.no-pdf']
     });
   };
@@ -175,7 +175,7 @@ export function PatientPersonaExecution() {
         
         <h1 className="text-4xl lg:text-5xl font-bold mb-4 leading-tight" style={{ color: '#222222' }}>
           암환자 및 보호자 질문 유형 기반<br />
-          병원 운영 고도화 실행 보고서
+          병원컨설팅 실행 보고서
         </h1>
         
         <p className="text-2xl mb-8" style={{ color: '#666666' }}>

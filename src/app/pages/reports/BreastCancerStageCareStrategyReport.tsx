@@ -268,7 +268,7 @@ export function BreastCancerStageCareStrategyReport() {
   return (
     <div className="min-h-screen bg-white">
       <SEO
-        title="유방암 환자 니즈 기반 치료 단계별 케어 전략 리포트 – PVM 데이터 기반 병원 운영 혁신 가이드 –"
+        title="유방암 환자 니즈 기반 치료 단계별 케어 전략 리포트 – PVM 데이터 기반 병원컨설팅 가이드 –"
         description="2026년 3월 620건의 데이터 분석 결과. 환자는 치료보다 “치료를 버티는 방법”을 더 많이 묻고 있습니다. 병원의 실제 운영 전략을 재정의합니다."
         url="https://www.lsconsulting.co.kr/report/breast-cancer-stage-care-strategy"
       />
@@ -357,7 +357,7 @@ export function BreastCancerStageCareStrategyReport() {
                     <div>{card.statLine2}</div>
                   </div>
                   <div className="mt-5 text-base font-bold" style={{ color: BLUE }}>
-                    {card.implication || '→ 병원 운영 시스템 재설계 필요'}
+                    {card.implication || '→ 병원 업무 체계 재설계 필요'}
                   </div>
                 </div>
               ))}

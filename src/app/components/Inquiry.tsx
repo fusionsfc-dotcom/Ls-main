@@ -70,7 +70,7 @@ export function Inquiry({initial = 'free-diagnosis', fixed = false, preset = ''}
         <option value="">한 가지를 선택해 주세요</option>
         {concerns.map(c=><option key={c}>{c}</option>)}
       </select></label> : <label>현재 과제 (500자 이내)
-        <textarea name="task" rows={4} maxLength={500} key={topic} defaultValue={cache?.current.tasks[topic] ?? (initial === topic ? preset : "")} placeholder="병원 운영과 관련된 내용만 적어 주세요."/>
+        <textarea name="task" rows={4} maxLength={500} key={topic} defaultValue={cache?.current.tasks[topic] ?? (initial === topic ? preset : "")} placeholder="병원컨설팅이 필요한 내용을 적어 주세요."/>
       </label>}
       <label key={topic} className="request-consent"><input type="checkbox" name="consent" value="yes" required/>
         상담과 회신을 위해 입력한 개인정보를 수집·이용하는 데 동의합니다. (필수)</label>

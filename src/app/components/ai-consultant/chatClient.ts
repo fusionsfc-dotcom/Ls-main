@@ -7,7 +7,7 @@ export type LeadResult = {ok:boolean;delivered:'email'|'logged';fallback:Links};
 export const contacts:Links={tel:brand.dial,sms:brand.dial.replace('tel:','sms:'),mailto:'mailto:'+brand.email};
 export const starters = [
   ['병의원 홍보·온라인 무료 진단','의원을 운영하고 있습니다. 블로그·플레이스 노출과 홈페이지를 무료로 진단받고 싶습니다.'],
-  ['암요양·한방병원 개원·운영 컨설팅','암요양·한방병원 개원과 운영 컨설팅을 검토하고 있습니다.'],
+  ['암요양·한방병원 컨설팅','암요양·한방병원의 개원 준비와 업무 개선을 위한 컨설팅을 검토하고 있습니다.'],
   ['병원 홈페이지·AI(AX) 솔루션 개발','병원 홈페이지 제작이나 병원 업무 AI 전환(AX)을 검토하고 있습니다.'],
   ['비용·진행 기간 문의','컨설팅 비용과 진행 기간이 궁금합니다.']
 ];

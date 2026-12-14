@@ -354,7 +354,7 @@ export function Strategy() {
           <div className="mt-20 p-12 rounded-xl text-center" style={{ backgroundColor: 'var(--navy-50)' }}>
             <p className="text-2xl lg:text-3xl leading-relaxed font-medium" style={{ color: 'var(--navy-900)' }}>
               우리는 환자 여정을 설명하지 않습니다.<br />
-              <strong>환자 니즈 데이터로 병원 운영 구조를 재설계합니다.</strong>
+              <strong>환자의 요구를 분석해 병원 업무 개선안을 제안합니다.</strong>
             </p>
           </div>
         </div>

@@ -33,7 +33,7 @@ export const medicalAxCases: AxCase[] = [{
 }, {
   id: 'happy-care',
   name: '해피케어 병원 프로그램',
-  eyebrow: 'HappyCare · 병원 운영',
+  eyebrow: 'HappyCare · 병원 업무 지원',
   status: '개발 사례',
   summary: '병원의 환자 관리, 상담, 프로그램과 일정을 한 흐름에서 다루도록 설계한 병원용 서비스입니다.',
   scope: ['환자와 상담 현황', '프로그램과 일정 관리', '질문과 안내의 연결'],

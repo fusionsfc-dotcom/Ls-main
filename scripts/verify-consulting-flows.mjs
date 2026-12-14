@@ -295,7 +295,7 @@ try {
     for (const [path,cta,key,label] of [
       ['/marketing','홍보대행 문의','marketing','병의원 홍보대행'],
       ['/website','홈페이지 제작 문의','website','AI 최적화 홈페이지 제작'],
-      ['/','병원 운영 진단 문의','diagnosis','병원 운영 진단'],
+      ['/','병원컨설팅 문의','diagnosis','병원컨설팅'],
       ['/ax/medical','해피케어 시연 문의','happycare','해피케어 시연'],
       ['/clinic',clinicApply,'marketing','병의원 홍보대행']
     ]) {

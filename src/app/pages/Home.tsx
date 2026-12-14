@@ -21,7 +21,7 @@ function ConsultantStrengths() {
       <div className="med-wrap">
         <header>
           <Eyebrow>석현이 대표 컨설턴트</Eyebrow>
-          <h2 id="strengths-title">광고를 기획하고 병원을 운영했습니다.<br />
+          <h2 id="strengths-title">광고 기획과 병원컨설팅을 맡았습니다.<br />
             <span>이제 병원의 AI를 직접 개발합니다.</span>
           </h2>
         </header>
@@ -46,7 +46,7 @@ function ConsultantStrengths() {
               <span>{hospital.name} · 개원 기획 및 경영지원</span>
             </div>
             <div className="strength-body">
-              <h3>병원 운영</h3>
+              <h3>병원컨설팅</h3>
               <p><strong>1,000명 이상</strong> 암환자 직접 상담</p>
               <p className="strength-description">암요양·암한방병원 총관리와 기획</p>
               <span className="strength-link">환자 여정 실행 매뉴얼<ArrowUpRight size={17} aria-hidden="true"/></span>
@@ -151,7 +151,7 @@ export function Home() {
           </figure>
           <header>
             <Eyebrow>대표 주요 이력</Eyebrow>
-            <h2 id="founder-title">광고 기획부터<br />병원 운영까지</h2>
+            <h2 id="founder-title">광고 기획부터<br />병원컨설팅까지</h2>
             <p className="med-lead">삼성·LG 신제품 발표회 자료를 기획하고 보건복지부의 대국민 캠페인 ‘손씻기, 30초의 기적’을 총괄 기획했습니다. 암요양·암한방병원에서는 총관리와 기획을 맡았습니다.</p>
           </header>
         </div>

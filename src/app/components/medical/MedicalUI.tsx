@@ -92,7 +92,7 @@ export function ContactBand({
 }: {
   ax?: boolean;
 }) {
-  return <section className="med-contact-band"><div className="med-wrap"><div><Eyebrow>LET’S WORK TOGETHER</Eyebrow><h2>{ax ? <>실제 업무에서 시작하는<br />AX를 이야기해 보세요.</> : <>지금 병원에 필요한 변화부터<br />이야기해 보세요.</>}</h2><p>{ax ? '현재 업무와 만들고 싶은 서비스를 듣고, 구현할 범위를 함께 정리합니다.' : '개원 준비, 상담과 교육, 서비스 정비, 홍보와 디지털 운영을 함께 검토합니다.'}</p></div><ActionLink to={ax ? '/contact?type=ax' : '/contact?topic=diagnosis'}>{ax ? 'AX 상담하기' : '병원 운영 진단 문의'}</ActionLink></div></section>;
+  return <section className="med-contact-band"><div className="med-wrap"><div><Eyebrow>LET’S WORK TOGETHER</Eyebrow><h2>{ax ? <>실제 업무에서 시작하는<br />AX를 이야기해 보세요.</> : <>지금 병원에 필요한 변화부터<br />이야기해 보세요.</>}</h2><p>{ax ? '현재 업무와 만들고 싶은 서비스를 듣고, 구현할 범위를 함께 정리합니다.' : '개원 준비, 상담과 교육, 서비스 정비, 홍보와 디지털 운영을 함께 검토합니다.'}</p></div><ActionLink to={ax ? '/contact?type=ax' : '/contact?topic=diagnosis'}>{ax ? 'AX 상담하기' : '병원컨설팅 문의'}</ActionLink></div></section>;
 }
 export function AxNavigation() {
   const {

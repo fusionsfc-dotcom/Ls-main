@@ -2,7 +2,7 @@ import { TODO_CONFIRM } from './confirmation';
 export const brand = {
   name: 'LS AX 컨설팅',
   specialty: '병의원·암병원 컨설팅과 의료 AX',
-  description: '병의원 홍보와 AI사이트 개발, 암특화병원 개원·운영 컨설팅, 병원 업무 AI 전환을 소개합니다.',
+  description: '병의원 홍보와 AI사이트 개발, 암특화병원 전문 컨설팅, 병원 업무 AI 전환을 소개합니다.',
   origin: 'https://www.lsconsulting.co.kr',
   phone: '010-9297-0940',
   dial: 'tel:+821092970940',
@@ -35,7 +35,7 @@ export const medicalServices = [{
   id: 'service-design',
   number: '02',
   title: '의료서비스 설계',
-  description: '입원 전 안내부터 입원 생활, 퇴원 후 접점까지. 환자의 경험과 병원의 운영을 함께 살펴봅니다.',
+  description: '입원 전 안내부터 입원 생활, 퇴원 후 접점까지. 환자가 겪는 어려움과 병원의 업무 절차를 함께 살펴봅니다.',
   output: '환자 여정 지도 · 서비스 구성안 · 개선 우선순위',
   question: '서비스의 방향을 다시 잡고 싶습니다'
 }, {

@@ -9,7 +9,7 @@
 
   Run `npm run dev` to start the development server.
 
-## 병원 운영자용 AI 상담
+## 병원컨설팅 AI 상담
 
 로컬에서는 Node 22.18 이상을 권장합니다. 루트의 `.env.example`을 참고해 `.env.local`에 서버 설정을 넣고 `npm run dev -- --port 5174`로 시작합니다. 로컬에서는 `ALLOWED_ORIGINS`를 비워 두거나 현재 주소를 포함하세요. 개발 서버와 정적 빌드 서버에서 제공하는 API가 다릅니다. 실제 키 테스트는 개발 서버에서 진행하세요.
 
