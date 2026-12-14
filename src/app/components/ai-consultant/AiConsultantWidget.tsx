@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useLocation } from 'react-router';
-import { ArrowUp, LoaderCircle, Sparkles, X } from 'lucide-react';
-import { chatKey, contacts, failures, hintKey, post, recent, starters,
+import { ArrowUp, LoaderCircle, X } from 'lucide-react';
+import { chatKey, contacts, failures, post, recent, starters,
   type Message, type Reply, type LeadResult, type Links } from './chatClient';
 
 function ContactLinks({links=contacts}:{links?:Links}) {
@@ -70,21 +70,17 @@ function Waiting() {
     {['질문을 정리하고 있어요','병원 상황에 맞춰 보고 있어요','답변을 준비하고 있어요'][step]}</div>;
 }
 
-export function AiConsultantWidget() {
+export function AiConsultantWidget({open,onClose}:{open:boolean;onClose:()=>void}) {
   const {pathname}=useLocation();
-  const dialog=useRef<HTMLDialogElement>(null), launch=useRef<HTMLButtonElement>(null);
+  const dialog=useRef<HTMLDialogElement>(null);
   const close=useRef<HTMLButtonElement>(null), feed=useRef<HTMLDivElement>(null);
   const lead=useRef<HTMLDivElement>(null), busy=useRef(false);
-  const [open,setOpen]=useState(false), [hint,setHint]=useState(false);
   const [messages,setMessages]=useState<Message[]>([]);
   const [input,setInput]=useState(''), [topic,setTopic]=useState('AI 상담');
   const [suggestions,setSuggestions]=useState<string[]>([]);
   const [waiting,setWaiting]=useState(false), [error,setError]=useState<number|null>(null);
   const [card,setCard]=useState<'new'|'shown'|'dismissed'>('new');
   useEffect(()=>{
-    try {
-      if (!localStorage.getItem(hintKey)) {localStorage.setItem(hintKey,'1');setHint(true)}
-    } catch { /* 저장소 차단 */ }
     try {
       const saved=JSON.parse(sessionStorage.getItem(chatKey)||'[]');
       if (Array.isArray(saved) && saved.every(m=>['user','assistant'].includes(m?.role)&&typeof m.content==='string')) {
@@ -94,15 +90,8 @@ export function AiConsultantWidget() {
     } catch { /* 새 대화로 시작 */ }
   },[]);
   useEffect(()=>{
-    if (!hint) return;
-    const hide=()=>setHint(false);
-    const timer=setTimeout(hide,5000);
-    window.addEventListener('scroll',hide,{once:true});
-    return ()=>{clearTimeout(timer);window.removeEventListener('scroll',hide)};
-  },[hint]);
-  useEffect(()=>{
     if (!open) return;
-    const node=dialog.current!, origin=launch.current;
+    const node=dialog.current!, origin=document.activeElement;
     const before=document.body.style.overflow;
     document.body.style.overflow='hidden';
     node.showModal();
@@ -121,7 +110,7 @@ export function AiConsultantWidget() {
       viewport?.removeEventListener('scroll',resize);
       node.close();
       document.body.style.overflow=before;
-      origin?.focus({preventScroll:true});
+      if (origin instanceof HTMLElement) origin.focus({preventScroll:true});
     };
   },[open]);
   useEffect(()=>{
@@ -158,12 +147,8 @@ export function AiConsultantWidget() {
     }
   }
   return <>
-    {hint && !open && <div className="aic-hint">병원 홍보·개원·AX, 1분만 물어보세요
-      <button aria-label="상담 안내 닫기" onClick={()=>setHint(false)}><X size={16}/></button></div>}
-    <button className="ai-consult-fab" ref={launch} aria-label="AI 상담 열기" aria-haspopup="dialog"
-      onClick={()=>{setHint(false);setOpen(true)}}><Sparkles size={25}/><span>AI 상담</span></button>
     <dialog ref={dialog} className="aic-panel" role="dialog" aria-modal="true" aria-labelledby="aic-title"
-      onCancel={e=>{e.preventDefault();setOpen(false)}} onKeyDown={e=>{
+      onCancel={e=>{e.preventDefault();onClose()}} onKeyDown={e=>{
         if (e.key!=='Tab') return;
         const items=Array.from(e.currentTarget.querySelectorAll<HTMLElement>('button:enabled,a[href],input:enabled,textarea:enabled'));
         const first=items[0],last=items.at(-1)!;
@@ -171,7 +156,7 @@ export function AiConsultantWidget() {
         if (!e.shiftKey && document.activeElement===last) {e.preventDefault();first.focus()}
       }}>
       <header><b>LS</b><div><h2 id="aic-title">LS AX AI 상담</h2><small>병원 컨설팅·홍보·AX</small></div>
-        <span>AI가 바로 답합니다</span><button aria-label="AI 상담 닫기" ref={close} onClick={()=>setOpen(false)}><X/></button>
+        <span>AI가 바로 답합니다</span><button aria-label="AI 상담 닫기" ref={close} onClick={()=>onClose()}><X/></button>
       </header>
       <div className="aic-guide"><strong>AI 상담 안내</strong> 이 창의 답변은 AI가 작성합니다. 정확한 견적·일정은 석현이 대표가 확인 후 안내합니다. 환자분 개인정보(이름·증상·의무기록)는 적지 마세요.</div>
       <div className="aic-feed" ref={feed}>

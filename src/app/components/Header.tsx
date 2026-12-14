@@ -1,14 +1,19 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { Menu, X, ArrowUpRight, HeartPulse, FolderOpen, Megaphone, PanelsTopLeft } from 'lucide-react';
 import { DirectContact } from './DirectContact';
 import { mainNavigation } from '../data/siteNavigation';
+const AiConsultantWidget = lazy(() => import('./ai-consultant/AiConsultantWidget').then(m => ({ default: m.AiConsultantWidget })));
 export function BrandLogo({ onClick, lazy }: { onClick?: () => void; lazy?:boolean } = {}) {
   return <Link to="/" className="med-logo" aria-label="LS AX 컨설팅 홈" onClick={onClick}><span className="med-logo-mark med-logo-image"><img loading={lazy ? "lazy" : "eager"} src="/images/brand-v1/ls-user-logo-20261027.png" width="527" height="478" alt="" aria-hidden="true" /></span><span className="med-logo-text"><strong>LS AX 컨설팅</strong><small aria-hidden="true">HEALTHCARE CONSULTING & AX</small></span></Link>;
 }
 export function Header() {
   const location = useLocation();
   const patientGuide = location.pathname === '/patients';
+  const [consultOpen, setConsultOpen] = useState(false);
+  const canConsult = !patientGuide && !location.pathname.startsWith('/admin');
+  const startConsult = canConsult ? () => setConsultOpen(true) : undefined;
+  useEffect(() => setConsultOpen(false), [location.pathname]);
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const mobileTrigger = useRef<HTMLButtonElement>(null);
@@ -69,13 +74,16 @@ export function Header() {
         <BrandLogo />
         <nav className="med-desktop-nav" aria-label="주 메뉴">{menuLinks}</nav>
         <a className="med-happylife-link patient-home-link" href="https://happylifecare.kr/" target="_blank" rel="noopener noreferrer" aria-label="해피라이프케어 새 창에서 열기"><span>해피라이프케어</span><ArrowUpRight size={14} aria-hidden="true"/></a>
-        <DirectContact label={patientGuide ? '컨설팅 문의' : '전화 문의'} />
+        <DirectContact onConsult={startConsult} label={patientGuide ? '컨설팅 문의' : '전화 문의'} />
         <button ref={trigger} className="med-menu-button" aria-label="메뉴 열기" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(true)}><Menu size={25} /></button>
       </div>
     </header>
     {!open && !location.pathname.startsWith('/admin') && <div className="fixed-inquiry">
-      <DirectContact label={patientGuide ? '컨설팅 문의' : '전화 문의'} />
+      <DirectContact onConsult={startConsult} label={patientGuide ? '컨설팅 문의' : '전화 문의'} />
     </div>}
+    {canConsult && <Suspense fallback={null}>
+      <AiConsultantWidget open={consultOpen} onClose={() => setConsultOpen(false)} />
+    </Suspense>}
     <nav className="med-mobile-tabbar" aria-label="모바일 주 메뉴">
       {shortcuts.map(({path,icon:Icon}) => (
         <Link key={path} to={path} aria-current={active(path) ? 'page' : undefined}>

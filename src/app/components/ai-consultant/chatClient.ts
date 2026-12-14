@@ -19,7 +19,6 @@ export const failures:Record<number,string> = {
   500:'지금 답변을 받지 못했습니다. 다시 한 번 보내 주시거나 전화로 문의해 주세요.'
 };
 export const chatKey='ls-ai-consult-chat';
-export const hintKey='ls-ai-consult-hint';
 export function recent(messages:Message[]) {
   const result:Message[]=[];
   let left=4000;
