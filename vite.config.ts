@@ -24,11 +24,54 @@ function figmaAssetFallback(): Plugin {
   }
 }
 
+function devApiRoutes(env:Record<string,string>): Plugin {
+  return {
+    name:'ls-consult-development',
+    apply:'serve',
+    configureServer(server) {
+      for (const key of ['OPENAI_API_KEY','OPENAI_MODEL','RESEND_API_KEY','LEAD_NOTIFY_TO','LEAD_FROM_EMAIL','ALLOWED_ORIGINS']) {
+        if (env[key] !== undefined) process.env[key] ??= env[key]
+      }
+      server.middlewares.use(async (req,res,next)=>{
+        const route = req.url?.split('?')[0]
+        if (route !== '/api/ai-consult' && route !== '/api/lead') return next()
+        try {
+          const chunks:Buffer[] = []
+          let size = 0
+          for await (const chunk of req) {
+            size += chunk.length
+            if (size > 32768) {
+              res.writeHead(400,{'Content-Type':'application/json'})
+              res.end(JSON.stringify({error:'invalid_input',message:'요청 본문이 너무 깁니다.'}))
+              return
+            }
+            chunks.push(chunk)
+          }
+          const {default:handler} = await server.ssrLoadModule(path.resolve(__dirname,'.'+route+'.ts'))
+          const api = {
+            setHeader:(key:string,value:string)=>res.setHeader(key,value),
+            status(code:number){res.statusCode=code;return api},
+            json(data:unknown){res.setHeader('Content-Type','application/json; charset=utf-8');res.end(JSON.stringify(data))}
+          }
+          const raw = Buffer.concat(chunks).toString()
+          let body
+          try {body=JSON.parse(raw)} catch {body=null}
+          await handler({headers:req.headers,method:req.method,socket:req.socket,body},api)
+        } catch {
+          res.writeHead(500,{'Content-Type':'application/json'})
+          res.end(JSON.stringify({error:'upstream_failed'}))
+        }
+      })
+    }
+  }
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
 
   return {
     plugins: [
+      devApiRoutes(env),
       figmaAssetFallback(),
       { name: 'prerender-medical-marketing', apply: 'build', writeBundle: { sequential: true, order: 'post', handler: () => prerenderMarketingPages(__dirname) } },
       // The React and Tailwind plugins are both required for Make, even if

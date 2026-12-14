@@ -31,6 +31,25 @@ http.createServer((req, res) => {
     res.end('Bad path');
     return;
   }
+  if (pathname === '/api/ai-consult' || pathname === '/api/lead') {
+    let body = '';
+    req.setEncoding('utf8');
+    req.on('data',part=>{if (body.length <= 32768) body+=part});
+    req.on('end',async()=>{
+      res.setHeader('Content-Type','application/json; charset=utf-8');
+      try {
+        const {default:handler}=await import('..'+pathname+'.ts');
+        req.body=body;
+        res.status=code=>{res.statusCode=code;return res};
+        res.json=data=>res.end(JSON.stringify(data));
+        await handler(req,res);
+      } catch {
+        res.statusCode=500;
+        res.end(JSON.stringify({error:'upstream_failed'}));
+      }
+    });
+    return;
+  }
   if (pathname === '/api/contact') {
     let body = '';
     req.setEncoding('utf8');
@@ -67,7 +86,8 @@ http.createServer((req, res) => {
   let target = candidate;
   if (existsSync(path.join(candidate,'index.html'))) target=path.join(candidate,'index.html');
   if (!existsSync(target) || !statSync(target).isFile()) {
-    const rewrite = config.rewrites.find(r => r.source === pathname) || config.rewrites.find(r => r.source === '/(.*)');
+    const rewrite = config.rewrites.find(r => r.source === pathname) || config.rewrites.find(r => r.destination === '/app.html' && !pathname.startsWith('/api/'));
+    if (!rewrite) { res.writeHead(404); res.end('Not found'); return; }
     target = path.join(root, rewrite.destination);
   }
   if (!existsSync(target)) {
