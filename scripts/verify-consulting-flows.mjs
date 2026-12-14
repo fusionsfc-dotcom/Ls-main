@@ -127,10 +127,15 @@ try {
           await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
         }
       }
-      if (width < 768 && path === '/contact') {
-        const toggle = await page.locator('.ls-motion-toggle').boundingBox();
-        const guide = await page.locator('.med-header-inner .direct-contact:visible, .med-header-inner .patient-home-link:visible').boundingBox();
-        assert(toggle.y+toggle.height <= 72 && guide.x+guide.width <= toggle.x, 'separate mobile controls');
+      if (width < 768) {
+        assert(!await page.locator('.ls-motion-toggle').isVisible());
+        const sms = page.locator('.med-header-inner .direct-sms');
+        assert(await sms.isVisible());
+        assert.equal(await sms.evaluate(el=>getComputedStyle(el).flexDirection),'row');
+      }
+      if (path==='/' || path==='/about') {
+        assert.deepEqual(await page.locator('.campaign-periods .campaign-role').allTextContents(),
+          ['2005~2012년','2012년부터','2017년부터','2024년부터']);
       }
       if (path === '/about') {
         assert.equal(await page.locator('.hospital-career-records > ol > li').count(),10);

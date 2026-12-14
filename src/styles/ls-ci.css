@@ -60,7 +60,9 @@
 .aic-panel header b { background:var(--ls-action); border:0; }
 .aic-panel .aic-compose button { border-radius:50%; }
 @media(max-width:767px) {
-  .med-header ~ .ls-motion-toggle { border-radius:var(--ls-radius); }
+  .med-header ~ .ls-motion-toggle { display:none; }
+  .med-header-inner .direct-contact .direct-sms { display:inline-flex; flex-direction:row; gap:4px; font-size:13px; padding-inline:8px; }
+  .med-header-inner .direct-sms svg { width:14px; }
   .med-header-inner .direct-contact :is(a,button) { min-height:44px; }
   .med-site .ls-cover .diagnosis-actions .med-button { font-size:16px; }
   .cover-layout { padding-bottom:26px; }

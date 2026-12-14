@@ -42,7 +42,6 @@
 }
 @media (max-width:767px) {
   .med-header .med-header-inner { gap:5px; }
-  .med-header:has(~ .ls-motion-toggle) .med-header-inner .direct-contact { margin-right:48px; }
   .med-header-inner .med-logo { gap:6px; }
   .med-header-inner .med-logo-text strong { font-size:15px; }
   .ls-sheet-cta,.ls-sheet .inquiry-actions {
@@ -53,7 +52,6 @@
   .direct-contact .direct-call { padding-inline:6px; }
 }
 @media (max-width:374px) {
-  .med-header-inner .direct-contact .direct-sms { display:none; }
   .ls-sheet-cta > a svg,.ls-sheet .inquiry-actions .med-button svg { display:none; }
 }
 @media (prefers-contrast:more) {

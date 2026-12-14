@@ -101,7 +101,7 @@
 @media(max-width:767px) {
   .med-header-inner .direct-contact .header-ai { padding-inline:8px; }
 }
-@media(max-width:460px) {
+@media(max-width:419px) {
   .med-header-inner:has(.header-ai) .med-logo-text { display:none; }
   .med-header-inner:has(.header-ai) .direct-contact { gap:4px; }
   .med-header-inner:has(.header-ai) .direct-call span { font-size:13px; }
