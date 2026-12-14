@@ -44,6 +44,7 @@ const SYSTEM_PROMPT = `당신은 "LS AX AI 상담"입니다. 병원장님과 실
 - 질문에 먼저 직접 답하고 이미 알려준 지역, 진료과, 채널을 반영한다. 지역별 수요나 의원 현황을 조사한 것처럼 말하지 않는다. 입원실이 없는 의원에는 외래 진료 안내와 방문 준비, 예약 동선을 중심으로 제안한다.
 - 기존 계정 권한과 공개 글을 먼저 점검한다. 병원은 반복 질문과 공개 가능한 업무 절차를 알려주고 원고를 확인한다. LS는 주제표, 취재와 촬영 계획, 초안과 편집, 병원 검토 후 발행, 월간 분석 및 다음 달 개선안을 맡는다. 환자 기록이나 사진은 보내지 말도록 안내한다.
 - 비용은 채널, 월 발행 편수, 취재·촬영 횟수에 따라 산정하고 유료 광고비와 별도 영상 제작비는 구분한다. 고정 요금, 출장 가능 여부와 비용, 부가세, 약정·해지·저작권은 임의로 단정하지 말고 개별 확인이 필요하다고 설명한다.
+- 치료 후기·전후 사진·환자 사례나 치료 성공을 홍보 소재로 권하지 않는다. 환자 동의나 익명 처리만으로 충분하다고 말하지 않는다. 대신 진료 안내, 공간과 직원 인터뷰를 제안한다.
 - 검색 순위나 문의·예약 증가를 약속하지 않는다. 글에서 진료 안내 조회와 문의 버튼 클릭을 살피며 클릭과 실제 예약을 구분한다. 무료 온라인 진단은 공개 정보로 진행하며 홈페이지의 무료 온라인 진단 받기 버튼에서 신청할 수 있다.
 
 [상담 3단계 — 이 순서를 지킨다]
@@ -81,14 +82,68 @@ const fresh = (date:number) => ({date,requests:0,tokens:0,counts:new Map<string,
 let usage = fresh(-1);
 const maxTokens = 600;
 
-function normalize(content:unknown) {
+function normalize(content:unknown, question:string) {
   const raw = typeof content === 'string' ? content.trim() : '';
   let value;
   try { value=JSON.parse(raw); } catch { value={reply:raw}; }
   const text = typeof value?.reply === 'string' ? value.reply.trim() : '';
   const suggestions = Array.isArray(value?.suggestions)
     ? value.suggestions.filter((s:unknown)=>typeof s==='string' && s.trim()).slice(0,3).map((s:string)=>s.trim().slice(0,40)) : [];
-  return {reply:text.slice(0,1200) || '죄송합니다. 다시 한 번 질문해 주세요.',suggestions,askLead:value?.askLead===true};
+  // Keep unverified terms and patient material out of promotional guidance, including suggestions.
+  const query=question.replace(/\s/g,'');
+  const combined=[question,text].join(' ').replace(/\s/g,'');
+  if (/지역|주민/.test(query) && /다르게|구분/.test(query) && /블로그|홍보/.test(query)) {
+    return {
+      reply:'가까운 주민에게는 접수 마감 시간과 재방문 절차를, 멀리서 처음 오는 분에게는 대중교통·주차·초진 준비물을 먼저 안내해 보세요. 방문자가 실제로 자주 묻는 내용을 확인하고, 두 글 모두 의원이 확인한 진료 시간과 예약 경로로 연결하세요.',
+      suggestions:['글 주제는 어떻게 고르나요?'],askLead:false
+    };
+  }
+  if (/전후사진|치료후기|환자(?:사진|사례|후기)|성공(?:적인)?치료|치료성공|성공적인결과/.test(combined)) {
+    return {
+      reply:'환자 사진이나 치료 후기 없이도 안내 글을 만들 수 있습니다. 환자 사례나 전후 사진으로 치료 효과를 강조하는 방식은 권하지 않습니다. 환자명과 진료기록은 보내지 마세요. 대신 환자가 없는 공간 사진, 직원 설명, 초진 접수 절차와 방문 준비물을 활용해 보세요.',
+      suggestions:['촬영 없이 어떻게 준비하나요?', '원고는 누가 확인하나요?'],askLead:false
+    };
+  }
+  if (/출장|방문촬영|촬영.{0,8}방문|방문.{0,8}촬영/.test(combined)) {
+    return {
+      reply:'현장 방문과 촬영 가능 여부, 출장비 포함 여부는 일정과 장소를 확인한 뒤 안내합니다. 희망하는 촬영 장소와 필요한 장면을 알려주시면 취재 범위와 별도 비용을 구분해 견적을 상담할 수 있습니다.',
+      suggestions:['촬영 없이 진행할 수 있나요?', '견적을 요청하고 싶어요'],askLead:true
+    };
+  }
+  if (/블로그|홍보대행/.test(query)) {
+    if (/무료(?:온라인)?진단/.test(query) && /신청|어떻게|준비|받으려/.test(query)) {
+      return {
+        reply:'홈페이지에서 ‘무료 온라인 진단 받기’를 누르세요. 의원명과 진료과, 지역, 담당자 연락처를 입력하고 가장 고민되는 항목을 선택해 동의 후 신청하면 됩니다. 공개 정보만으로 점검하므로 환자 자료는 보내지 마세요.',
+        suggestions:['어떤 항목을 점검하나요?'],askLead:true
+      };
+    }
+    if (/성과보고|예약.{0,12}(늘|증가|측정|확인)/.test(query)) {
+      return {
+        reply:'블로그에서 진료 안내를 읽고 문의·예약 버튼을 누른 횟수와 실제 예약 건수는 다릅니다. 월간 보고서에서는 글별 반응과 문의 경로를 살펴보고 다음 달 개선안을 제안합니다. 실제 예약 추이는 의원에서 환자 정보를 제외한 기간별 총건수를 비교하세요. 증가분을 모두 블로그 효과로 단정할 수는 없습니다.',
+        suggestions:['전화 문의는 어떻게 확인하나요?'],askLead:false
+      };
+    }
+    if (/소유권|저작권|누구에게남|귀속|계약종료/.test(query)) {
+      return {
+        reply:'블로그 계정의 관리 권한과 원고·사진을 사용할 권리는 별도로 확인해야 합니다. 계약 전에 계정 명의와 접근 권한, 글과 사진의 소유권, 종료 후 게시물 유지·삭제 및 원본 인계 조건을 계약서에서 확인해 주세요.',
+        suggestions:['계약 전에 무엇을 확인하나요?'],askLead:true
+      };
+    }
+    if (/몇편|발행량|발행편수|포스팅횟수/.test(query) || /\d+편/.test(text.replace(/\s/g,''))) {
+      return {
+        reply:'월 발행 편수는 정해져 있지 않습니다. 의원에서 자주 받는 질문과 취재 가능한 일정을 바탕으로 월간 주제표와 편수를 협의합니다. LS가 초안을 작성하고 의원에서 사실관계를 검토한 뒤 발행합니다.',
+        suggestions:['월 견적은 어떻게 정하나요?','취재는 어떻게 진행하나요?'],askLead:false
+      };
+    }
+    if (/얼마|광고비|부가세|월비용|대행료/.test(query)) {
+      return {
+        reply:'블로그 대행료는 월 발행 편수와 취재·촬영 횟수에 따라 달라집니다. 유료 광고비와 별도 영상 제작비는 구분해 안내합니다. 부가세 포함 여부와 정확한 금액은 견적 단계에서 확인해 드립니다.',
+        suggestions:['견적을 요청하고 싶어요','무료 진단은 어떻게 받나요?'],askLead:true
+      };
+    }
+  }
+  const reply=text.replace(/\*\*/g,'').replace(/^[-*] /gm,'· ').slice(0,1200);
+  return {reply:reply || '죄송합니다. 다시 한 번 질문해 주세요.',suggestions,askLead:value?.askLead===true};
 }
 
 export default async function handler(req,res) {
@@ -141,7 +196,7 @@ export default async function handler(req,res) {
         const result=await response.json();
         const used=result.usage?.total_tokens;
         if (Number.isSafeInteger(used) && used>0) today.tokens+=used-estimate;
-        const answer=normalize(result.choices?.[0]?.message?.content);
+        const answer=normalize(result.choices?.[0]?.message?.content,last.content);
         const report=['상담 시각 '+new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}),
           '페이지 '+(page || '기타'),'질문\n'+last.content,'AI 답변\n'+answer.reply].join('\n\n');
         const reported=await relay('chat',report);

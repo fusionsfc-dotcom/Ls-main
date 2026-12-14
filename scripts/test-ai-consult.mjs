@@ -80,3 +80,28 @@ await run(lead,data,429);
 assert.equal(records.length,0);
 console.log=log;
 console.log('PASS AI validation, origin, retry, payload, limits, lead delivery and escaping');
+
+// Recheck unsupported recommendations from the live marketing consultation.
+process.env.LS_CONSULT_MAIL_SECRET='test-only';
+for (const [questionText, unsafe, expected] of [
+  ['블로그 사진 소유권은요?', '병원에 귀속됩니다.', /별도로 확인/],
+  ['지역별로 어떻게 쓰나요?', '성공적인 결과를 중심으로 작성하세요.', /권하지 않습니다/],
+  ['병원 사진이 필요할까요?', '환자 사례를 익명으로 공유하세요.', /보내지 마세요/],
+  ['촬영하러 오나요?', '출장이 가능합니다.', /확인한 뒤/],
+  ['블로그 발행 빈도는요?', '월 4~8편입니다.', /편수를 협의/],
+  ['블로그 대행료는 얼마인가요?', '부가세는 별도입니다.', /포함 여부/]
+]) {
+  let mailed;
+  global.fetch=async(url,opts)=>{
+    if(url.endsWith('/ls-consult-mail')) {
+      mailed=JSON.parse(opts.body).text;
+      return Response.json({ok:true});
+    }
+    return Response.json({choices:[{message:{content:JSON.stringify({reply:unsafe})}}]});
+  };
+  const answer=await run(chat,{...body,messages:[{role:'user',content:questionText}]},200,{'x-real-ip':'marketing-test'});
+  assert.match(answer.reply,expected);
+  assert(!answer.reply.includes(unsafe));
+  assert(mailed.includes(answer.reply));
+}
+console.log('PASS marketing response and email content checks');
