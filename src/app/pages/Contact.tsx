@@ -14,7 +14,7 @@ export function Contact() {
     : topic === 'marketing' && intent === 'estimate' ? '취재·촬영 범위별 대행 견적을 받고 싶습니다.'
     : intent === 'story' ? '우리 병원 이야기를 콘텐츠로 소개하고 싶습니다.' : '';
   return <div className="med-site">
-    <MedicalSEO title="병원 컨설팅·홍보대행·홈페이지 제작 문의" description="병원 운영 진단, 홍보대행, AI 최적화 홈페이지 제작, 해피케어 시연과 제주 의원 상담을 온라인으로 신청하세요." path="/contact" />
+    <MedicalSEO title="병원 컨설팅·홍보대행·홈페이지 제작 문의" description="병원 운영 진단, 홍보대행, AI 최적화 홈페이지 제작, 해피케어 시연과 무료 온라인 진단을 신청하세요." path="/contact" />
     <section className="med-section med-wrap med-split contact-form-layout">
       <div>
         <Eyebrow>LS AX 컨설팅</Eyebrow>

@@ -14,7 +14,7 @@ import { AxMedical } from './app/pages/AxMedical';
 import { AxCases } from './app/pages/AxCases';
 import { Patients } from './app/pages/Patients';
 import { Contact } from './app/pages/Contact';
-import { JejuHealthcare } from './app/pages/JejuHealthcare';
+import { ClinicDiagnosis } from './app/pages/ClinicDiagnosis';
 
 // Deliberately allowlist public marketing pages. Never import report bodies or gates here.
 const pages = {
@@ -28,7 +28,7 @@ const pages = {
   '/ax': Ax,
   '/ax/medical': AxMedical,
   '/ax/cases': AxCases,
-  '/jeju': JejuHealthcare,
+  '/clinic': ClinicDiagnosis,
   '/patients': Patients,
   '/contact': Contact
 };

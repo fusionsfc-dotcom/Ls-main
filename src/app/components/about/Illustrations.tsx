@@ -620,8 +620,8 @@ export function DataGridArt() {
   );
 }
 
-/* ── 9. 제주 AI 개발 커뮤니티 — 제주 섬 위 네트워크 ── */
-export function JejuNetworkArt() {
+/* ── 9. AI 개발 커뮤니티 — 섬 위 네트워크 ── */
+export function DeveloperNetworkArt() {
   const nodes: [number, number][] = [
     [170, 205], [228, 168], [262, 236], [318, 190], [360, 150], [384, 238],
     [436, 196], [474, 160], [500, 232], [292, 276], [420, 286], [212, 260],
@@ -631,7 +631,7 @@ export function JejuNetworkArt() {
     [6, 7], [6, 8], [2, 9], [9, 5], [5, 10], [10, 8], [1, 2],
   ];
   return (
-    <Art label="제주 AI 개발 커뮤니티 네트워크 일러스트" dark>
+    <Art label="AI 개발 커뮤니티 네트워크 일러스트" dark>
       {(on, reduce) => (
         <g>
           <circle cx="330" cy="215" r="200" fill="url(#ls-glow)" opacity="0.6" />
@@ -680,7 +680,7 @@ export function JejuNetworkArt() {
           ))}
           <motion.g {...pop(on, 1.2)}>
             <rect x="40" y="36" width="186" height="34" rx="17" fill="#fff" />
-            <text x="133" y="58" fontSize="12" fill={N900} fontWeight="800" textAnchor="middle">Jeju AI Dev Community</text>
+            <text x="133" y="58" fontSize="12" fill={N900} fontWeight="800" textAnchor="middle">AI Dev Community</text>
           </motion.g>
         </g>
       )}

@@ -20,14 +20,14 @@ globalThis.Element=class {
   getAttribute(){return this.href}
 };
 metrics.enableConversions('');
-metrics.track('jeju_landing_view');
+metrics.track('clinic_landing_view');
 assert.equal(calls.length,0);
 metrics.enableConversions('example.invalid');
 metrics.trackAction({target:new Element('/contact?topic=free-diagnosis')});
-metrics.trackAction({target:new Element('/contact?topic=jeju&private=yes','스타트')});
+metrics.trackAction({target:new Element('/contact?topic=marketing&private=yes')});
 metrics.trackAction({target:new Element('tel:private')});
-for(const event of ['jeju_landing_view','free_diagnosis_submit_success','contact_submit_success','newsletter_submit']) metrics.track(event);
-assert.equal(new Set(calls.map(c=>c.name)).size,7);
+for(const event of ['clinic_landing_view','free_diagnosis_submit_success','contact_submit_success','newsletter_submit']) metrics.track(event);
+assert.equal(new Set(calls.map(c=>c.name)).size,6);
 assert.deepEqual(calls[0].props,{location:'home_hero'});
-assert.deepEqual(calls[2].props,{package:'스타트'});
-console.log('PASS seven conversion types, disabled default and fixed event labels.');
+assert.deepEqual(calls[2].props,{location:'home_hero',destination:'contact'});
+console.log('PASS six conversion types, disabled default and fixed event labels.');

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 const origin = 'https://www.lsconsulting.co.kr';
-const pages = ['/', '/healthcare', '/marketing', '/website', '/projects', '/about', '/insights', '/ax', '/ax/medical', '/ax/cases', '/jeju', '/patients', '/contact'];
+const pages = ['/', '/healthcare', '/marketing', '/website', '/projects', '/about', '/insights', '/ax', '/ax/medical', '/ax/cases', '/clinic', '/patients', '/contact'];
 for (const route of pages) {
   const file = route === '/' ? 'dist/index.html' : `dist${route}/index.html`;
   const html = readFileSync(file, 'utf8');

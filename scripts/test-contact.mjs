@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import handler from '../api/contact.js';
 const base = {topic:'diagnosis',contact:'010-0000-0000',consent:'yes'};
-const free = {...base,topic:'free-diagnosis',organization:'테스트 의원',area:'노형동',department:'정형외과',concern:'홈페이지'};
+const free = {...base,topic:'free-diagnosis',organization:'테스트 의원',area:'중앙동',department:'정형외과',concern:'홈페이지'};
 let ip=0;
 async function check(body,status,address=String(++ip)) {
   let actual;

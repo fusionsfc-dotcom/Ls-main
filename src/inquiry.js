@@ -1,6 +1,6 @@
 export const topics = {
   diagnosis: '병원 운영 진단', happycare: '해피케어 시연', marketing: '병의원 홍보대행',
-  website: 'AI 최적화 홈페이지 제작', jeju: '제주 의원 문의',
+  website: 'AI 최적화 홈페이지 제작',
   ...Object.fromEntries(['개원·서비스 기획', '상담·직원교육', '홍보·콘텐츠', '의료 AX', '기업 AX', '기타'].map(t => [t,t])),
   'free-diagnosis': '무료 온라인 진단표 신청'
 };

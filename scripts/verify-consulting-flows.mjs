@@ -8,9 +8,9 @@ const origin = new URL(process.env.PREVIEW_URL || 'http://127.0.0.1:5188').origi
 assert(['localhost', '127.0.0.1'].includes(new URL(origin).hostname));
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH });
 const errors = [];
-const jejuApply = '방문 진단 · 1개월 무료 테스트 신청';
+const clinicApply = '홍보대행 문의';
 const pages = ['/', '/projects', '/healthcare', '/marketing', '/website', '/about', '/ax', '/ax/medical', '/ax/cases',
-  '/jeju', '/contact', '/patients', '/insights'];
+  '/clinic', '/contact', '/patients', '/insights'];
 
 async function localPage(options) {
   const page = await browser.newPage(options);
@@ -154,8 +154,8 @@ try {
         assert.equal(await page.locator('.hospital-career-records > ol > li').count(),9);
         assert.equal(await page.locator('.hospital-career-photo img').count(),3);
       }
-      if (path === '/jeju') {
-        assert.equal(await page.locator('.med-faq details').count(),5);
+      if (path === '/clinic') {
+        assert.equal(await page.locator('#examples dt').count(),4);
         assert.equal(await page.locator('#diagnosis form').count(),1);
       }
       if (path === '/projects') {
@@ -217,28 +217,20 @@ try {
       assert.equal(await page.locator('.guide-grid details[open]').count(),1);
     }
     await go('/');
-    const jejuEntry = link('제주 병의원 홍보대행 · 첫 달 0원 →');
-    const entryRect = await jejuEntry.boundingBox();
-    assert(entryRect.y >= 0 && entryRect.y+entryRect.height <= height,'Jeju above fold '+width);
-    assert(await jejuEntry.evaluate(el=>{
+    const clinicEntry = link('진료과별 무료 진단 예시 보기 →');
+    const entryRect = await clinicEntry.boundingBox();
+    assert(entryRect.y >= 0 && entryRect.y+entryRect.height <= height,'Clinic above fold '+width);
+    assert(await clinicEntry.evaluate(el=>{
       const r=el.getBoundingClientRect();
       return el.contains(document.elementFromPoint(r.x+r.width/2,r.bottom-4));
-    }), 'Jeju link clear of fixed controls '+width);
-    await jejuEntry.click();
-    await active.locator('.jeju-service').waitFor();
+    }), 'Clinic link clear of fixed controls '+width);
+    await clinicEntry.click();
+    await active.locator('.clinic-service').waitFor();
     assert.equal(page.url(),origin+'/');
     assert.equal(await active.locator('.local-examples dt').count(),4);
-    assert.deepEqual(await active.locator('.med-price strong').evaluateAll(items=>items.map(el=>el.textContent.match(/\d+/)[0])),['50','80','150']);
-    const packageLinks=active.locator('.med-price a');
-    assert.equal(await packageLinks.count(),3);
-    for (const a of await packageLinks.all()) {
-      assert.equal(await a.getAttribute('href'),'/contact?topic=jeju');
-      assert.equal((await a.innerText()).trim(),jejuApply);
-    }
-    assert(await active.locator('.ls-sheet-body').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Jeju overflow '+width);
-    await packageLinks.first().click();
-    assert.equal(await active.locator('select').inputValue(),'jeju');
-    assert.equal(await active.locator('[name=task]').getAttribute('maxlength'),'500');
+    assert(await active.locator('.ls-sheet-body').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Clinic overflow '+width);
+    await active.locator('.diagnosis-actions a').first().click();
+    await active.locator('#diagnosis form').waitFor();
     await closeSheet();
     await go('/');
     await page.locator('.home-offers a[href="/ax/medical#inquiry-demo"]').click();
@@ -304,7 +296,7 @@ try {
       ['/website','홈페이지 제작 문의','website','AI 최적화 홈페이지 제작'],
       ['/','병원 운영 진단 문의','diagnosis','병원 운영 진단'],
       ['/ax/medical','해피케어 시연 문의','happycare','해피케어 시연'],
-      ['/jeju',jejuApply,'jeju','제주 의원 문의']
+      ['/clinic',clinicApply,'marketing','병의원 홍보대행']
     ]) {
       await go(path);
       const inquiry = link(cta);

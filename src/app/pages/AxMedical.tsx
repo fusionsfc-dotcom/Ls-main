@@ -36,7 +36,7 @@ export function AxMedical() {
       text="LS AX 컨설팅이 기획·개발하고, 해피라이프케어는 공개 정보 플랫폼, 해피라이프는 환자·보호자 앱, 해피케어는 병원용 프로그램입니다.">
       <div className="med-actions">
         <ActionLink to="/contact?topic=happycare">해피케어 시연 문의</ActionLink>
-        <TextLink to="/jeju">제주 병의원 홍보·오피스</TextLink>
+        <TextLink to="/clinic">병의원 무료 온라인 진단</TextLink>
       </div>
     </PageHero>
     <section className="med-section" id="inquiry-demo" aria-labelledby="demo-heading">
@@ -87,8 +87,8 @@ export function AxMedical() {
     </section>
     <section className="med-section med-paper">
       <div className="med-wrap med-inline-banner">
-        <div><h3>제주 병의원 홍보와 오피스 서비스</h3><p>제주닥터와 병의원 콘텐츠·온라인 운영 패키지를 살펴보세요.</p></div>
-        <TextLink to="/jeju">제주 서비스 보기</TextLink>
+        <div><h3>병의원 홍보와 홈페이지 진단</h3><p>환자가 진료 정보를 찾고 예약하는 과정을 살펴보세요.</p></div>
+        <TextLink to="/clinic">진단 항목 보기</TextLink>
       </div>
     </section>
   </div>;

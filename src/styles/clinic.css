@@ -15,9 +15,9 @@
 .med-site .diagnosis-actions .med-button:first-child { background:#134a9e; color:white; border:1px solid white; }
 .med-site .diagnosis-actions .med-button-secondary { color:#123760; background:white; border:1px solid #36587a; }
 .ls-cover .diagnosis-actions .med-button:first-child { background:#91f1df; color:#092d4a; border-color:transparent; }
-.jeju-service #diagnosis,.jeju-service #package { scroll-margin-top:105px; }
-.jeju-service .med-mapped-hero .med-text-link { margin-top:12px; }
-.jeju-service .med-mapped-hero h1 span { white-space:normal; }
+.clinic-service #diagnosis,.clinic-service #examples { scroll-margin-top:105px; }
+.clinic-service .med-mapped-hero .med-text-link { margin-top:12px; }
+.clinic-service .med-mapped-hero h1 span { white-space:normal; }
 
 .clinic-audiences,.clinic-projects { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:20px; padding-block:32px; }
 .clinic-audiences article,.clinic-projects a { padding:clamp(20px,3vw,36px); background:#edf5ff; color:#13345b; border-radius:18px; }

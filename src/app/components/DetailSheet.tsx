@@ -10,20 +10,20 @@ const sectionNames: Record<string,string> = {
   '/marketing':'병의원 홍보대행', '/website':'AI 최적화 홈페이지 제작', '/healthcare':'병원 컨설팅',
   '/projects':'병원 프로젝트', '/about':'대표 소개', '/contact':'상담 문의', '/patients':'환자·보호자 안내',
   '/insights':'암 리포트', '/ax':'AX 개발 사례', '/ax/medical':'의료 AX', '/ax/cases':'산업별 AX',
-  '/jeju':'제주 병의원 서비스', '/':'LS AX 컨설팅'
+  '/clinic':'병의원 무료 온라인 진단', '/':'LS AX 컨설팅'
 };
 const offers = {
   diagnosis: ['병원 운영 진단 문의','병원의 운영 과제를 함께 살펴봅니다.'],
   marketing: ['홍보대행 문의','환자에게 전하고 싶은 병원 이야기를 들려주세요.'],
   website: ['홈페이지 제작 문의','우리 병원에 필요한 화면과 기능을 상담하세요.'],
   happycare: ['해피케어 시연 문의','병원 업무에 맞춰 시연할 내용을 알려주세요.'],
-  jeju: ['방문 진단 · 1개월 무료 테스트 신청','제주 병의원 홍보대행 첫 달은 0원입니다.'],
+  'free-diagnosis': ['무료 온라인 진단 받기','병의원 공개 정보만으로 진단합니다.'],
   '기업 AX': ['기업 AX 문의','자동화하고 싶은 업무를 알려주세요.']
 };
 type Topic = keyof typeof offers;
 type Entry = { path:string; topic: Topic };
 function topicFor(url:URL, previous:Topic = 'diagnosis'):Topic {
-  if (url.pathname === '/jeju') return 'jeju';
+  if (url.pathname === '/clinic') return 'free-diagnosis';
   if (url.pathname === '/website' || ['#beautiful','#onco-plus','#ai-website'].includes(url.hash)) return 'website';
   if (url.pathname === '/marketing' || ['#campaign-career','#communication','#baekse','#seoul-healing'].includes(url.hash)) return 'marketing';
   if (url.pathname === '/ax/cases' || url.pathname.startsWith('/reports/business/')) return '기업 AX';

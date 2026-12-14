@@ -491,7 +491,7 @@ export function PvmKpiExecutionReport() {
           <p className="text-sm" style={{ color: '#666666' }}>Research / Strategy / Execution</p>
           <p className="text-sm" style={{ color: '#666666' }}>이메일: fusionsfc@gmail.com</p>
           <p className="text-sm" style={{ color: '#666666' }}>전화: +82.10.9297.0940</p>
-          <p className="text-sm" style={{ color: '#666666' }}>서울특별시, 제주특별자치도</p>
+          <p className="text-sm" style={{ color: '#666666' }}>서울특별시</p>
         </div>
       </footer>
     </div>

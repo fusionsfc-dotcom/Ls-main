@@ -63,7 +63,7 @@ export function Inquiry({initial = 'free-diagnosis', fixed = false, preset = ''}
         <label>{free ? '의원·병원명 (필수)' : '기관명'}<input name="organization" defaultValue={free ? "" : cache?.current.organization} autoComplete="organization" required={free} maxLength={80}/></label>
         {free ? <label key="department">진료과 (필수)<input name="department" required maxLength={80}/></label>
           : <label key="manager">담당자 이름<input name="manager" autoComplete="name" maxLength={80}/></label>}
-        {free && <label>지역 (필수)<input name="area" required maxLength={80} placeholder="예) 노형동"/></label>}
+        {free && <label>지역 (필수)<input name="area" required maxLength={80} placeholder="예) 중앙동"/></label>}
         <label>담당자 연락처 (필수)<input name="contact" defaultValue={free ? "" : cache?.current.contact} required maxLength={120} placeholder="전화번호 또는 이메일"/></label>
       </div>
       {free ? <label>가장 고민인 것 (필수)<select name="concern" required defaultValue="">

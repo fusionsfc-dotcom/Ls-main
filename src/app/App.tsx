@@ -23,7 +23,7 @@ import { Ax } from './pages/Ax';
 import { AxMedical } from './pages/AxMedical';
 import { AxCases } from './pages/AxCases';
 import { Contact } from './pages/Contact';
-import { JejuHealthcare } from './pages/JejuHealthcare';
+import { ClinicDiagnosis } from './pages/ClinicDiagnosis';
 import { medicalMarketingPaths } from './data/siteNavigation';
 import { SEO } from './components/SEO';
 import { isReportPathRequiringPassword } from './constants/reportAccess';
@@ -126,7 +126,7 @@ function PageRoutes() {
             <Route path="/ax" element={<Ax />} />
             <Route path="/ax/medical" element={<AxMedical />} />
             <Route path="/ax/cases" element={<AxCases />} />
-            <Route path="/jeju" element={<JejuHealthcare />} />
+            <Route path="/clinic" element={<ClinicDiagnosis />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/consultation" element={<LegacyRedirect kind="consultation" />} />
             <Route path="/projects" element={<Projects />} />

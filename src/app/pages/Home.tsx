@@ -166,7 +166,7 @@ export function Home() {
       <DiagnosisActions/>
     </div></section>
     <nav className="med-wrap secondary-paths" aria-label="지역 및 산업별 서비스">
-      <TextLink to="/jeju">제주 병의원 홍보·오피스</TextLink>
+      <TextLink to="/clinic">병의원 무료 온라인 진단</TextLink>
       <TextLink to="/ax/cases">산업별 AX 사례</TextLink>
     </nav>
   </div>;

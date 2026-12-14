@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { ArrowLeft, ArrowRight, ArrowUpRight, MapPin, Megaphone, PanelsTopLeft, Workflow } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, ClipboardCheck, Megaphone, PanelsTopLeft, Workflow } from 'lucide-react';
 import { ActionLink, TextLink } from './MedicalUI';
 import { DiagnosisActions } from '../Inquiry';
 import { ConsultantExperience } from './ConsultantExperience';
@@ -9,8 +9,8 @@ const chapters = [
   {
     image: 'opening', alt: '병원 개원 계획과 도면을 검토하는 상담 장면 예시',
     label: 'Healthcare Consulting',
-    title: ['제주 병의원 홍보부터', '전국 암병원 운영까지'],
-    copy: '제주 병의원의 검색 노출부터 전국 암병원의 개원과 운영, 병원 업무 AI 전환까지. 환자의 질문을 바탕으로 병원이 쌓아 온 노력과 성과를 과장 없이 전합니다.',
+    title: ['병의원 홍보 / AI사이트 개발', '암특화병원 전문 컨설팅'],
+    copy: '환자가 궁금해하는 진료 정보를 블로그와 홈페이지에 담습니다. 암특화병원은 개원 기획부터 상담 체계와 직원 교육까지 함께 준비합니다.',
   },
   {
     image: 'communication', alt: '병원 사진과 홈페이지 자료를 검토하는 장면 예시',
@@ -74,8 +74,8 @@ export function ConsultingCover() {
               </div>}
             </div>
           </div>
-          <Link to="/jeju" className="home-jeju">
-            <MapPin size={17} aria-hidden="true" /><span>제주 병의원 홍보대행 · <strong>첫 달 0원</strong> →</span>
+          <Link to="/clinic#examples" className="home-clinic">
+            <ClipboardCheck size={17} aria-hidden="true" /><span>진료과별 <strong>무료 진단 예시 보기</strong> →</span>
           </Link>
           <div className="cover-controls">
             <span aria-hidden="true">0{index+1}</span>
@@ -88,13 +88,13 @@ export function ConsultingCover() {
       </div>
       <div className="med-wrap clinic-audiences">
         <article>
-          <h2>제주 병의원 원장님께</h2>
-          <p>검색 노출, 플레이스, 블로그, 홈페이지를 무료 진단으로 먼저 확인하세요. 첫 1개월 0원 패키지도 있습니다.</p>
+          <h2>병의원 원장님께</h2>
+          <p>검색 노출, 플레이스, 블로그, 홈페이지를 무료 진단으로 먼저 확인하세요.</p>
           <TextLink to="/contact?topic=free-diagnosis">무료 온라인 진단 받기</TextLink>
-          <TextLink to="/jeju">제주 전용 페이지 보기</TextLink>
+          <TextLink to="/clinic">진단 항목 보기</TextLink>
         </article>
         <article>
-          <h2>암요양·암재활 병원 원장님께</h2>
+          <h2>암특화병원 원장님께</h2>
           <p>개원 기획부터 상담 체계, 직원교육, 홍보와 AX까지 운영 과제를 함께 설계합니다.</p>
           <TextLink to="/contact?topic=diagnosis">병원 운영 진단 문의</TextLink>
         </article>

@@ -60,7 +60,7 @@ try {
     encoding: 'utf8'
   }));
   ok('Existing report routes and access implementation unchanged');
-  const routes = ['/', '/healthcare', '/projects', '/insights', '/ax', '/ax/medical', '/ax/cases', '/jeju', '/about', '/contact'];
+  const routes = ['/', '/healthcare', '/projects', '/insights', '/ax', '/ax/medical', '/ax/cases', '/clinic', '/about', '/contact'];
   for (const width of [1440, 768, 390, 360]) {
     await page.setViewportSize({
       width,
@@ -213,7 +213,7 @@ try {
   assert.equal(await page.locator('main select').inputValue(),'상담·직원교육');
   assert.equal(await page.locator('main .direct-call').getAttribute('href'),'tel:+821092970940');
   ok('Contact topic, online form and telephone');
-  for (const [from, to] of [['/services', '/ax'], ['/business', '/ax/cases'], ['/services#cases', '/ax/cases'], ['/business#how', '/ax#process'], ['/healthcare#package', '/jeju#package'], ['/healthcare#happylifecare', '/ax/medical#happy-life'], ['/insights?domain=business', '/ax/cases?domain=business#business-insights'], ['/insights?domain=architecture', '/ax/cases?domain=architecture#business-insights']]) {
+  for (const [from, to] of [['/services', '/ax'], ['/business', '/ax/cases'], ['/services#cases', '/ax/cases'], ['/business#how', '/ax#process'], ['/healthcare#package', '/clinic#examples'], ['/healthcare#happylifecare', '/ax/medical#happy-life'], ['/insights?domain=business', '/ax/cases?domain=business#business-insights'], ['/insights?domain=architecture', '/ax/cases?domain=architecture#business-insights']]) {
     await page.goto(base + from);
     await page.waitForURL(base + to);
     await page.locator('main h1').first().waitFor();

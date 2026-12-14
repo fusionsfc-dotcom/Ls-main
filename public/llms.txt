@@ -1,6 +1,6 @@
 # LS AX 컨설팅
 
-> 제주 병의원 홍보대행과 전국 암병원 개원·운영 컨설팅, 의료 AX를 제공하는 기업입니다.
+> 병의원 홍보와 AI사이트 개발, 암특화병원 전문 컨설팅, 의료 AX를 제공하는 기업입니다.
 
 ## 현장 경험
 
@@ -32,7 +32,7 @@
 - [AX 개발 사례](https://www.lsconsulting.co.kr/ax)
 - [의료 AX](https://www.lsconsulting.co.kr/ax/medical)
 - [AX 기술사례](https://www.lsconsulting.co.kr/ax/cases)
-- [제주 병의원 서비스](https://www.lsconsulting.co.kr/jeju)
+- [병의원 무료 온라인 진단](https://www.lsconsulting.co.kr/clinic)
 - [대표와 회사 소개](https://www.lsconsulting.co.kr/about)
 - [상담](https://www.lsconsulting.co.kr/contact)
 - [환자·보호자 안내](https://www.lsconsulting.co.kr/patients)

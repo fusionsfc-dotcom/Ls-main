@@ -7,7 +7,7 @@ const b=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{execut
 const checks=[],errors=[];
 try{
  const p=await b.newPage({reducedMotion:'reduce'});p.on('pageerror',e=>errors.push(e.message));
- const routes=['/','/healthcare','/projects','/about','/insights','/ax','/ax/medical','/ax/cases','/jeju','/contact'];
+ const routes=['/','/healthcare','/projects','/about','/insights','/ax','/ax/medical','/ax/cases','/clinic','/contact'];
  for(const width of [1440,768,390,360]){
   await p.setViewportSize({width,height:1000});
   for(const route of routes){

@@ -24,7 +24,7 @@ export function MedicalSEO({
   const schemas = jsonLd ? [jsonLd].flat() : [];
   const organization = {'@type':'Organization','@id':brand.origin+'/#org',name:brand.name,url:brand.origin+'/'};
   if (path === '/') schemas.push({'@context':'https://schema.org',...organization,telephone:brand.phone,email:brand.email});
-  if (path === '/jeju' || path === '/ax/medical') schemas.push({
+  if (path === '/clinic' || path === '/ax/medical') schemas.push({
     '@context':'https://schema.org','@type':'Service',name:title,description,url:brand.origin+path,provider:organization
   });
   return <SEO title={path === '/about' ? title : `${title} | LS AX 컨설팅`} description={description} url={`${brand.origin}${path}`} jsonLd={schemas} />;

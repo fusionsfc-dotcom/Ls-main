@@ -2,10 +2,13 @@
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
-const origin='http://127.0.0.1:5187';
-const redirect=await fetch(origin+'/ax/medical/jeju?source=test',{redirect:'manual'});
+const origin=process.env.PREVIEW_URL || 'http://127.0.0.1:5187';
+assert.equal(new URL(origin).hostname,'127.0.0.1');
+for (const old of ['/jeju','/ax/medical/jeju']) {
+const redirect=await fetch(origin+old+'?source=test',{redirect:'manual'});
 assert.equal(redirect.status,301);
-assert.equal(redirect.headers.get('location'),'/jeju?source=test');
+assert.equal(redirect.headers.get('location'),'/clinic?source=test');
+}
 const browser=await chromium.launch();
 try {
   for(const width of [390,1440]) {
@@ -24,7 +27,7 @@ try {
     });
     const titles={
       '/':'병의원·암병원 컨설팅과 의료 AX | LS AX 컨설팅',
-      '/jeju':'제주 병의원 홍보대행·무료 온라인 진단 | LS AX 컨설팅',
+      '/clinic':'병의원 홍보·무료 온라인 진단 | LS AX 컨설팅',
       '/ax/medical':'병원 업무 AI 전환(AX)과 의료 플랫폼 | LS AX 컨설팅',
       '/insights':'PVM 환자 인사이트와 의료서비스 연구 | LS AX 컨설팅',
       '/about':'석현이 대표 이력 | 병의원·암병원 컨설팅과 의료 AX',
@@ -42,24 +45,27 @@ try {
       assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://www.lsconsulting.co.kr'+path);
       assert.equal(await page.locator('h1').count(),1);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-      if(path==='/'||path==='/jeju'){
+      if(path==='/'||path==='/clinic'){
         const actions=page.locator('main .diagnosis-actions');
         assert.equal(await actions.count(),2);
         assert((await actions.first().boundingBox()).y<700);
-        assert.match(await page.locator('h1').innerText(),/제주 병의원/);
+        if(path==='/') {
+          assert.equal((await page.locator('h1').innerText()).replace(/\s+/g,' '),'병의원 홍보 / AI사이트 개발 암특화병원 전문 컨설팅');
+          assert(await page.locator('h1').evaluate(h=>h.offsetHeight<=2*parseFloat(getComputedStyle(h).lineHeight)+1));
+        }
         for(const action of await actions.all()) assert.equal(await action.locator('a').first().innerText(),'무료 온라인 진단 받기');
       }
     }
-    for(const [path,topic] of [['/','free-diagnosis'],['/jeju','free-diagnosis'],['/contact?topic=diagnosis','diagnosis'],['/contact?topic=jeju','jeju']]){
+    for(const [path,topic] of [['/','free-diagnosis'],['/clinic','free-diagnosis'],['/contact?topic=diagnosis','diagnosis'],['/contact?topic=marketing','marketing']]){
       await go(path);
-      if(path==='/'||path==='/jeju') await page.locator('.diagnosis-actions a').first().click();
+      if(path==='/'||path==='/clinic') await page.locator('.diagnosis-actions a').first().click();
       const form=page.locator('form.ls-request:visible');
       const submit=form.locator('[type=submit]');
       const count=sent.length;
       await submit.click();
       assert.equal(sent.length,count);
       if(topic==='free-diagnosis'){
-        for(const [name,value] of Object.entries({organization:'테스트의원',area:'노형동',department:'정형외과'}))
+        for(const [name,value] of Object.entries({organization:'테스트의원',area:'중앙동',department:'정형외과'}))
           await form.locator('[name='+name+']').fill(value);
         await form.locator('[name=concern]').selectOption('홈페이지');
       } else {

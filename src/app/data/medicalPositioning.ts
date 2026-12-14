@@ -2,7 +2,7 @@ import { TODO_CONFIRM } from './confirmation';
 export const brand = {
   name: 'LS AX 컨설팅',
   specialty: '병의원·암병원 컨설팅과 의료 AX',
-  description: '제주 병의원 홍보대행과 무료 온라인 진단, 전국 암요양·암재활 병원 개원·운영 컨설팅, 병원 업무 AI 전환을 소개합니다.',
+  description: '병의원 홍보와 AI사이트 개발, 암특화병원 개원·운영 컨설팅, 병원 업무 AI 전환을 소개합니다.',
   origin: 'https://www.lsconsulting.co.kr',
   phone: '010-9297-0940',
   dial: 'tel:+821092970940',
