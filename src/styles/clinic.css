@@ -18,3 +18,10 @@
 .jeju-service #diagnosis,.jeju-service #package { scroll-margin-top:105px; }
 .jeju-service .med-mapped-hero .med-text-link { margin-top:12px; }
 .jeju-service .med-mapped-hero h1 span { white-space:normal; }
+
+.clinic-audiences,.clinic-projects { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:20px; padding-block:32px; }
+.clinic-audiences article,.clinic-projects a { padding:clamp(20px,3vw,36px); background:#edf5ff; color:#13345b; border-radius:18px; }
+.clinic-audiences article+article { background:#eaf8f5; }
+.med-site .clinic-audiences h2,.med-site .clinic-projects h3 { font-size:clamp(20px,2vw,26px); color:#12345a; }
+.clinic-audiences p,.clinic-projects p { margin:12px 0; line-height:1.7; }
+.clinic-audiences .med-text-link { margin-right:18px; }

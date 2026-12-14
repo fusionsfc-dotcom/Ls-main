@@ -9,8 +9,8 @@ const chapters = [
   {
     image: 'opening', alt: '병원 개원 계획과 도면을 검토하는 상담 장면 예시',
     label: 'Healthcare Consulting',
-    title: ['병의원 개원과 운영컨설팅', '홍보대행 전문회사'],
-    copy: '환자의 질문을 바탕으로 입원 상담과 직원 교육을 설계하고, 병원이 쌓아 온 노력과 성과를 과장 없이 전합니다.',
+    title: ['제주 병의원 홍보부터', '전국 암병원 운영까지'],
+    copy: '제주 병의원의 검색 노출부터 전국 암병원의 개원과 운영, 병원 업무 AI 전환까지. 환자의 질문을 바탕으로 병원이 쌓아 온 노력과 성과를 과장 없이 전합니다.',
     action: '병원 운영 진단 문의', to: '/contact?topic=diagnosis',
     more: '수행 사례 보기', detail: '/projects'
   },
@@ -88,10 +88,23 @@ export function ConsultingCover() {
           </div>
         </div>
       </div>
+      <div className="med-wrap clinic-audiences">
+        <article>
+          <h2>제주 병의원 원장님께</h2>
+          <p>검색 노출, 플레이스, 블로그, 홈페이지를 무료 진단으로 먼저 확인하세요. 첫 1개월 0원 패키지도 있습니다.</p>
+          <TextLink to="/contact?topic=free-diagnosis">무료 온라인 진단 받기</TextLink>
+          <TextLink to="/jeju">제주 전용 페이지 보기</TextLink>
+        </article>
+        <article>
+          <h2>암요양·암재활 병원 원장님께</h2>
+          <p>개원 기획부터 상담 체계, 직원교육, 홍보와 AX까지 운영 과제를 함께 설계합니다.</p>
+          <TextLink to="/contact?topic=diagnosis">병원 운영 진단 문의</TextLink>
+        </article>
+      </div>
       <nav className="home-offers med-wrap" aria-label="병의원 홍보·홈페이지·업무 AX 바로가기">
         <Link to="/marketing"><Megaphone/><strong>병의원 <br/>홍보대행</strong><span>취재 예시와 견적 기준</span><ArrowUpRight/></Link>
         <Link to="/website"><PanelsTopLeft/><strong>AI 최적화 <br/>홈페이지</strong><span>콘텐츠 기획과 구축 사례</span><ArrowUpRight/></Link>
-        <Link to="/ax/medical#inquiry-demo"><Workflow/><strong>병원 업무 <br/>AX 설계</strong><span>입원 상담 시연</span><ArrowUpRight/></Link>
+        <Link to="/ax/medical#inquiry-demo"><Workflow/><strong>병원 업무 <br/>AX 설계</strong><span>암병원 입원 상담 시연</span><ArrowUpRight/></Link>
       </nav>
       <div className="cover-proof"><div className="med-wrap">
         <ConsultantExperience />

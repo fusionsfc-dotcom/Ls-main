@@ -7,7 +7,7 @@ import { CaseVisual } from '../components/medical/EditorialVisuals';
 import { ServicePhoto } from '../components/medical/ServicePhoto';
 import { ArrowUpRight, Plus } from 'lucide-react';
 import { Link } from 'react-router';
-import { ContactBand, Credentials, Eyebrow, MedicalSEO, SectionHeading, TextLink } from '../components/medical/MedicalUI';
+import { Credentials, Eyebrow, MedicalSEO, SectionHeading, TextLink } from '../components/medical/MedicalUI';
 import { brand, medicalServices } from '../data/medicalPositioning';
 import { featuredProjects } from '../data/hospitalProjects';
 import { PvmPractice } from '../components/medical/PvmPractice';
@@ -142,7 +142,7 @@ export function Home() {
     <section className="med-section">
       <div className="med-wrap med-split ax-teaser">
         <div>
-          <Eyebrow>의료 AX 시연</Eyebrow>
+          <Eyebrow>암병원 상담 사례 · 의료 AX 시연</Eyebrow>
           <h2>보호자가 보낸 입원 문의에<br/>누가 답할까요?</h2>
           <p className="med-lead">보호자가 해피라이프케어에서 병원 정보를 찾고 해피라이프 앱으로 입원 절차를 묻습니다. 병원 직원이 해피케어에서 문의를 확인하고 답하는 과정을 가상의 사례로 살펴보세요.</p>
           <TextLink to="/ax/medical">의료 AX 시연 보기</TextLink>
