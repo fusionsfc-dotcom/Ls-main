@@ -242,7 +242,6 @@
 }
 @media(max-width:767px) and (min-height:830px) {
   .home-offers { padding-block:24px 32px; }
-  .cover-proof>.med-wrap { padding-top:76px; }
 }
 @media(prefers-reduced-motion:reduce) {
   .cover-progress i, .home-offers svg:last-child { transition:none; }
