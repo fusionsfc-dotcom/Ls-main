@@ -9,7 +9,7 @@ import { ArrowUpRight, Plus } from 'lucide-react';
 import { Link } from 'react-router';
 import { Credentials, Eyebrow, MedicalSEO, SectionHeading, TextLink } from '../components/medical/MedicalUI';
 import { brand, medicalServices } from '../data/medicalPositioning';
-import { featuredProjects } from '../data/hospitalProjects';
+import { featuredProjects, hospitalProjects } from '../data/hospitalProjects';
 import { PvmPractice } from '../components/medical/PvmPractice';
 
 function ConsultantStrengths() {
@@ -111,29 +111,21 @@ export function Home() {
   return <div className="med-site ls-home">
     <MedicalSEO title="병의원·암병원 컨설팅과 의료 AX" description={brand.description} path="/" />
     <ConsultingCover />
-    <section className="med-section med-project-showcase">
+    <section className="med-section">
       <div className="med-wrap">
-        <SectionHeading eyebrow="SELECTED WORK" title="대표 수행 사례">
-          <TextLink to="/projects">전체 수행 사례</TextLink>
-        </SectionHeading>
-        <div className="med-featured-grid">
-          {featuredProjects.map((project, i) => (
-            <Link className="med-featured-card" to={`/projects#${project.id}`} key={project.id}>
-              <div className="med-featured-image">
-                <img src={project.image!.src} srcSet={project.image!.srcSet}
-                  sizes="(max-width: 767px) calc(100vw - 40px), 380px" alt={project.image!.alt}
-                  width="720" height="480" loading="lazy" decoding="async" />
-                <span>0{i + 1} / {project.category}</span>
-              </div>
-              <div className="med-featured-copy">
-                <span className="med-caption">{project.records[0].year}</span>
-                <h3>{project.name}</h3>
-                <p>{project.records.map(record => record.scope).join(' · ')}</p>
-                <div className="med-featured-footer"><span>수행 내용 보기</span><ArrowUpRight size={20}/></div>
-              </div>
-            </Link>
-          ))}
+        <SectionHeading eyebrow="SELECTED WORK" title="함께해 온 병원 프로젝트"/>
+        <div className="clinic-projects">
+          {['beautiful','onco-plus','webiang','seoul-healing'].map(id=>{
+            const project = hospitalProjects.find(item=>item.id === id)!;
+            const record = project.records[0];
+            return <Link key={id} to={'/projects#'+id}>
+              <span className="med-caption">{record.year} ↗</span>
+              <h3>{project.name}</h3><p>{record.scope}</p>
+            </Link>;
+          })}
         </div>
+        <p className="med-note">공개된 주요 수행 사례입니다. 수행 당시의 기관명·연도·과업 기준입니다.</p>
+        <TextLink to="/about#hospital-career">전체 프로젝트 {hospitalProjects.length}개 보기</TextLink>
       </div>
     </section>
     <ConsultantStrengths />
