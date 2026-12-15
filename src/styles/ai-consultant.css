@@ -130,7 +130,6 @@
 .aic-panel::backdrop{background:#10294240;backdrop-filter:blur(3px)}
 .aic-panel header{background:white;color:inherit;border-bottom:1px solid #eaf0f3;
  padding:10px 12px 10px var(--gap);gap:6px}
-.aic-panel header img{width:28px;clip-path:inset(3% 0 round 5px)}
 .aic-panel header h2{font-size:18px}
 .aic-panel .aic-representative,.aic-panel .aic-follow{
  margin-left:auto;color:#125bda;border-radius:40px;padding:0 14px;font-size:14px;background:#edf5ff}

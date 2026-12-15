@@ -120,7 +120,14 @@
 .med-logo.ax-brand img {
   width: var(--mark);
   height: var(--mark);
-  clip-path: inset(2% 0 round 4px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .med-logo.ax-brand img {
+    transition: transform .36s cubic-bezier(.2,.8,.25,1.4);
+  }
+  .med-logo.ax-brand:is(:hover, :focus-visible) img {
+    transform: scale(1.06) rotate(-4deg);
+  }
 }
 .ax-brand .wordmark {
   display: flex;

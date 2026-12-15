@@ -1,3 +1,4 @@
+import { BrandSymbol } from './BrandSymbol';
 import { useConsult } from './ConsultContext';
 import { brand } from '../data/medicalPositioning';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
@@ -8,7 +9,7 @@ import { mainNavigation } from '../data/siteNavigation';
 const AiConsultantWidget = lazy(() => import('./ai-consultant/AiConsultantWidget').then(m => ({ default: m.AiConsultantWidget })));
 export function BrandLogo({ onClick, lazy }: { onClick?: () => void; lazy?:boolean } = {}) {
   return <Link to="/" className="med-logo ax-brand" aria-label="LS AX 컨설팅 홈" onClick={onClick}>
-    <img src="/images/brand-v1/apple-touch-20261027.png" loading={lazy?'lazy':'eager'} alt="" width="40" height="40"/>
+    <BrandSymbol lazy={lazy} />
     <span className="wordmark"><span>LS AX</span><span>컨설팅</span></span>
   </Link>;
 }

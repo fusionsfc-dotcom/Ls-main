@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { useLocation } from 'react-router';
 import { ArrowUp, ArrowUpLeft, LoaderCircle, X, RefreshCw, PencilLine, PanelsTopLeft, Hospital, Sparkles, Search, Clock } from 'lucide-react';
+import { BrandSymbol } from '../BrandSymbol';
 import { replyBlocks } from './replyBlocks';
 import { ConsultWave } from './ConsultWave';
 import { ChatReport, reportNotice, type Turn } from './chatReport';
@@ -204,7 +205,7 @@ export function AiConsultantWidget({onClose,initialQuestion=''}:{onClose:()=>voi
         if (!e.shiftKey && document.activeElement===last) {e.preventDefault();first.focus()}
       }}>
       <header>
-        <img alt="LS" width="30" height="30" src="/images/brand-v1/apple-touch-20261027.png"/>
+        <BrandSymbol alt="LS" size={28} />
         <h2 id="aic-title">AI 상담</h2>
         <button className="aic-representative" disabled={waiting} onClick={()=>setCard(card==='shown'?'dismissed':'shown')}>{card==='shown'?'대화로 돌아가기':'대표 상담'}</button>
         <button aria-label="AI 상담 닫기" ref={close} onClick={onClose}><X/></button>

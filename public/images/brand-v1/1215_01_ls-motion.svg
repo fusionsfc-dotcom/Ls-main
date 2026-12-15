@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="78 58 360 360" width="40" height="40">
+  <defs>
+    <!-- Original LS outlines. The light follows the centre of both strokes. -->
+    <clipPath id="mark">
+      <path d="M123.5 72.5c-19.6 0-35.5 15.9-35.5 35.5v215c0 53.3 28.3 81.6 81.6 81.6h35.8c19.5 0 35.3-15.9 35.3-35.5s-15.8-35.5-35.3-35.5h-35.8c-9.2 0-10.4-1.2-10.4-10.6V108c0-19.6-16-35.5-35.7-35.5z"/>
+      <path d="M304 72.5c-53.4 0-81.7 28.3-81.7 81.7v34.4c0 53.4 28.3 81.7 81.7 81.7h44.1c8.2 0 9.3 1.1 9.3 9.4v44.5c0 8.3-1.1 9.4-9.3 9.4h-60.3c-19.5 0-35.4 15.9-35.4 35.5s15.9 35.5 35.4 35.5h60.3c53.4 0 80.7-28.4 80.7-81.5v-44.5c0-52.9-27.3-80.3-80.7-80.3H304c-8.4 0-9.7-1.1-9.7-9.7v-34.4c0-8.4 1.3-10.4 9.7-10.4h89c19.7 0 35.6-15.9 35.6-35.6s-15.9-35.7-35.6-35.7z"/>
+    </clipPath>
+    <linearGradient id="silk" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#08afc7"/>
+      <stop offset=".33" stop-color="#2677ef"/>
+      <stop offset=".64" stop-color="#6658ec"/>
+      <stop offset="1" stop-color="#b961db"/>
+    </linearGradient>
+    <radialGradient id="pool">
+      <stop stop-color="#22e6e5"/>
+      <stop offset=".54" stop-color="#11baf7" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#1689ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fff" stop-opacity=".96"/>
+      <stop offset=".18" stop-color="#dcffff" stop-opacity=".77"/>
+      <stop offset=".56" stop-color="#a3eeff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#c7eaff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    .light { opacity:0 }
+    @media screen and (prefers-reduced-motion:no-preference) {
+      .pool { animation: tide 5s ease-in-out infinite }
+      .light {
+        offset-path:path("M123.5 46 V323 Q123.5 369 170 369 H348 Q393 369 393 324 V280 Q393 235 348 235 H304 Q258 235 258 189 V154 Q258 108 304 108 H465");
+        animation: trace 5s cubic-bezier(.32,.08,.35,1) infinite;
+      }
+      .symbol { transform-origin:258px 238px; animation: breathe 5s ease-in-out infinite }
+    }
+    @keyframes tide {
+      0%,100% { transform:translate(-55px,-65px) }
+      35% { transform:translate(30px,222px) }
+      68% { transform:translate(237px,79px) }
+    }
+    @keyframes trace {
+      0% { offset-distance:0%; opacity:0 }
+      10%,77% { opacity:1 }
+      88%,100% { offset-distance:100%; opacity:0 }
+    }
+    @keyframes breathe {
+      0%,100% { transform:scale(.96) }
+      40% { transform:scale(1.014) }
+      68% { transform:translateY(-5px) scale(.99) }
+    }
+  </style>
+  <g class="symbol">
+    <g clip-path="url(#mark)">
+      <rect x="78" y="58" width="360" height="360" fill="url(#silk)"/>
+      <circle class="pool" cx="143" cy="114" r="219" fill="url(#pool)" opacity=".82"/>
+      <g class="light">
+        <ellipse cx="-34" rx="103" ry="64" fill="url(#glow)" opacity=".6"/>
+        <ellipse rx="46" ry="39" fill="url(#glow)"/>
+      </g>
+    </g>
+  </g>
+</svg>
