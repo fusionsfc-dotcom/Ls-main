@@ -14,7 +14,7 @@ const services = {
     intent: 'estimate',
     intentLabel: '대행 견적 문의',
     cta: '홍보대행 문의',
-    example: '취재 대화 예시',
+    example: '홍보 콘텐츠 예시',
     proof: '보건복지부 ‘손씻기, 30초의 기적’ 캠페인 기획을 총괄한 석현이 대표는 암요양·암한방병원에서 총관리와 기획을 맡았습니다. 병원에서 당연하게 여겨 온 일도 환자의 눈으로 다시 봅니다. 실제로 하는 일인지, 어떤 점이 환자에게 도움이 되는지 병원과 함께 확인한 뒤 공개합니다.',
     scope: '취재부터 발행 후 점검까지',
     steps: [
@@ -133,7 +133,7 @@ function ServicePage({kind}: {kind:Service}) {
           </div>
           <div className="med-actions">
             <ActionLink to={contact}>{data.cta}</ActionLink>
-            <Link className="offer-jump" to={path+'#example'}>{data.example}<ArrowDown size={17} aria-hidden="true"/></Link>
+            <Link className="offer-jump" to={path+'#example'}>콘텐츠 예시 보기<ArrowDown size={17} aria-hidden="true"/></Link>
             <Link className="offer-estimate" to={contact+'&intent='+data.intent}>{data.intentLabel}<ArrowUpRight size={17} aria-hidden="true"/></Link>
           </div>
         </div>

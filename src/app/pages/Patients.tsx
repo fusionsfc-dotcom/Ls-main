@@ -679,12 +679,13 @@ export function Patients() {
           </div>
 
           {/* Category Filter */}
-          <div className="flex gap-2 mb-8 overflow-x-auto pb-2">
+          <div className="flex flex-wrap gap-2 mb-8 pb-2">
             {faqCategories.map((category) => (
               <button
                 key={category}
                 onClick={() => setFaqCategory(category)}
-                className="px-4 py-2 text-sm whitespace-nowrap transition-all"
+                aria-pressed={faqCategory === category}
+                className="shrink-0 px-4 py-2 text-sm whitespace-nowrap transition-all"
                 style={{
                   backgroundColor: faqCategory === category ? 'var(--navy-900)' : 'white',
                   color: faqCategory === category ? 'white' : 'var(--navy-900)',

@@ -11,6 +11,18 @@
 .ls-request input[type=checkbox] { width:22px; height:22px; flex:none; }
 .ls-request [role=alert] { color:#952e21; margin:12px 0; }
 .med-site .diagnosis-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.med-site .diagnosis-layout { gap:clamp(18px, 4vw, 48px); }
+.med-site .diagnosis-request {
+  padding:clamp(16px, 2.5vw, 28px);
+  background:#f0f6fb;
+  border-radius:24px;
+}
+.diagnosis-request fieldset { gap:14px; }
+.diagnosis-request label { font-size:15px; }
+.diagnosis-request .request-consent { word-break:keep-all; text-wrap:balance; gap:10px; font-size:14px; line-height:1.5; }
+.diagnosis-request input[type=checkbox] { accent-color:#125bda; }
+.med-site .diagnosis-request button[type=submit] { width:100%; min-height:50px; }
+.med-site .diagnosis-request .diagnosis-note { font-size:13px; color:#48627a; text-align:center; margin:0; }
 .med-site .diagnosis-actions .med-button { padding-inline:16px; width:auto; min-height:48px; }
 .med-site .diagnosis-actions .med-button:first-child { background:#134a9e; color:white; border:1px solid white; }
 .med-site .diagnosis-actions .med-button-secondary { color:#123760; background:white; border:1px solid #36587a; }

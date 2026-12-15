@@ -23,13 +23,13 @@ export default async function handler(req, res) {
   if (req.headers['content-type']?.split(';')[0] !== 'application/json') return finish(415);
   const data = req.body;
   if (validate(data)) return finish(400);
-  const {topic, organization, contact, department, area, concern, task, manager} = data;
+  const {topic, organization, contact, email, task, manager} = data;
   const to = process.env.CONTACT_RECEIVER_EMAIL;
   const from = process.env.CONTACT_FROM_EMAIL;
   const key = process.env.RESEND_API_KEY;
 
   const fields = topic === 'free-diagnosis'
-    ? {기관명:organization, 진료과:department, 지역:area, 고민:concern, 연락처:contact}
+    ? {병원명:organization.trim(), '휴대폰 번호':contact.trim(), '이메일 주소':email.trim()}
     : {기관명:organization, 담당자:manager, 연락처:contact, 과제:task};
   const text = ['topic: '+topic, ...Object.entries(fields).map(([k,v])=>k+': '+(v || '')), '개인정보 수집·이용 동의: 예'].join('\n');
   if (!to || !from || !key) {

@@ -558,11 +558,11 @@ export function StomachCancerPvmAnalysis() {
           
           <div className="max-w-xl mx-auto">
             <form onSubmit={handleNewsletterSubmit}>
-              <div className="flex gap-3">
+              <div className="flex flex-col gap-3 sm:flex-row">
                 <input
                   type="email"
                   placeholder="이메일 주소"
-                  className="flex-1 px-6 py-4 border-2 focus:outline-none focus:border-opacity-100 rounded-lg"
+                  className="min-w-0 sm:flex-1 px-6 py-4 border-2 focus:outline-none focus:border-opacity-100 rounded-lg"
                   style={{ 
                     borderColor: '#0F2B46',
                     color: '#0E1B3D'
@@ -571,7 +571,7 @@ export function StomachCancerPvmAnalysis() {
                   onChange={(e) => setEmail(e.target.value)}
                 />
                 <button
-                  className="px-8 py-4 text-white transition-all hover:opacity-90 rounded-lg font-semibold"
+                  className="shrink-0 px-8 py-4 text-white transition-all hover:opacity-90 rounded-lg font-semibold"
                   style={{ backgroundColor: '#0F2B46' }}
                   disabled={isSubmitting}
                 >

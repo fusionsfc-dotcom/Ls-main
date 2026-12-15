@@ -2,6 +2,13 @@
    If scripting is disabled the real page remains visible, including in print. */
 @media screen and (prefers-reduced-motion: no-preference) {
   @media (scripting: enabled) {
+    /* The HTML canvas otherwise inherits the report tint before its body is revealed. */
+    html:has(> body.ax-report-motion) {
+      background: white;
+    }
+    body.ax-report-motion[data-ax-ready] {
+      animation: ax-paper 360ms ease-out;
+    }
     #root:has(#main-content):not(:has([data-ax-ready])),
     .ls-sheet[data-motion='on'] .ls-sheet-body:not(.ls-sheet-document):not([data-ax-ready]),
     body.ax-report-motion:not([data-ax-ready]) {
@@ -17,6 +24,9 @@
   .ax-route-curtain {
     display: none !important;
   }
+}
+@keyframes ax-paper {
+  from { background-color: white; }
 }
 @keyframes ax-boot {
   from {
@@ -52,6 +62,18 @@
   border-radius: 3px;
   box-shadow: 0 0 12px #2d83ff94;
   z-index: 3;
+}
+[data-ax-anchor] {
+  position: relative;
+}
+.ax-frame-track {
+  overflow: clip;
+  overflow-clip-margin: 32px;
+  z-index: 6;
+}
+.ax-frame-track .ax-pointer {
+  margin: -2px 0 0 -2px;
+  transform-origin: 2px 2px;
 }
 .ax-selection {
   border: 1.5px solid #4487ff;

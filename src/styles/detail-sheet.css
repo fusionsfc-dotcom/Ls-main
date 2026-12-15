@@ -104,7 +104,6 @@
 .ls-sheet .offer-hero .med-eyebrow,
 .ls-sheet .offer-hero .med-actions .med-button { display:none; }
 .ls-sheet .offer-hero .med-actions { margin-top:10px; }
-.ls-sheet .offer-jump { color:#214890; border-bottom:1px solid #9eb6d9; }
 .ls-sheet .med-contact-band { display:none; }
 @media(max-width:767px) {
   .ls-sheet .offer-hero .med-wrap { gap:16px; }

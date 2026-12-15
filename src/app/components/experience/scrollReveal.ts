@@ -1,18 +1,19 @@
-import { type Scene, typeHeading, drawButton, drawFrame, assembleScreens } from './designMotion';
+import { type Scene, typeHeading, drawButton, drawFrame } from './designMotion';
 // Observe the untransformed target. Content stays readable without script and during fast scrolling.
 const metric = '.nums>div,.med-stats>div,.consultant-experience>div';
 const homeParts = [
   '.intro h1,.intro p,.intro .pill,.film-frame',
   '.work h2,.work .sectionhead .actions,.project .art,.project b,.project small,.work .all-work',
-  '#services,.duo figure,.duo .over,.duo h2,.duo .choice',
+  '.duo figure,.duo .over,.duo h2,.duo .choice',
   '.founder-photo,#founder>.over,#founder h2,#founder>p,.nums>div,#founder>.link',
-  '#diagnosis,#diagnosis .wrap>h2,#diagnosis .wrap>p,#diagnosis .pill',
+  '#diagnosis .wrap>h2,#diagnosis .wrap>p,#diagnosis .pill',
 ].join(',');
 // Traverse by content instead of maintaining a route-specific allowlist.
 // Keep the words, label and icon of a single control together.
 const unit = [
   'h1,h2,h3,h4,h5,h6,p,li,dt,dd,blockquote,pre,table,figure,picture,video,iframe,details,summary',
   'a,button,label,select,input,textarea,legend,output,[role=button],[role=tab],[role=status]',
+  '.progress-track,.track:has(> #progress-fill)',
   '.med-report-card,.med-lab-toolbar,.med-filters,.med-anchor-nav,.offer-cost,.med-ax-nav',
   '.direct-contact,.med-project-kicker,.ax-screen,.pvm-network,.med-stats>div,.consultant-experience>div',
 ].join(',');
@@ -42,25 +43,49 @@ function collect(container: HTMLElement, add: (el: HTMLElement) => void, shell: 
   for (const el of container.children) if (el instanceof HTMLElement) visit(el);
 }
 
+// Paint a newly opened surface with its first child, never while the pointer
+// is still approaching. A fade avoids clipping sticky content in long reports.
+function paintSurfaces(parents: HTMLElement[], scene: Scene): Scene {
+  const surfaces = parents.filter((el) => {
+    const style = getComputedStyle(el);
+    return style.backgroundImage !== 'none' || style.backgroundColor !== 'rgba(0, 0, 0, 0)' ||
+      style.boxShadow !== 'none' || [style.borderTopWidth, style.borderBottomWidth,
+        style.borderLeftWidth, style.borderRightWidth].some((w) => parseFloat(w) > 0);
+  });
+  if (!surfaces.length) return scene;
+  // A clip on a parent would make its children leave the intersection observer
+  // and cancel their animation as soon as the parent starts painting.
+  const mask = {
+    maskImage: 'linear-gradient(black 46%, transparent 54%)',
+    maskSize: '100% 240%',
+    maskRepeat: 'no-repeat',
+  };
+  const fills = surfaces.map((el) => {
+    const fade = !CSS.supports('mask-image', mask.maskImage) ||
+      el.offsetHeight > innerHeight * 1.5 || el.matches('header,footer');
+    const frames = fade
+      ? [{ opacity: 0 }, { opacity: 1 }]
+      : [{ ...mask, maskPosition: '0% 100%' }, { ...mask, maskPosition: '0% 0%' }];
+    return el.animate(frames, {
+      duration: fade ? 230 : 340, delay: scene.paintDelay ?? 0,
+      easing: 'cubic-bezier(.32,0,.15,1)', fill: 'backwards',
+    });
+  });
+  return {
+    paintDelay: scene.paintDelay,
+    finished: Promise.allSettled([scene.finished, ...fills.map((fill) => fill.finished)]),
+    stop() {
+      fills.forEach((fill) => fill.cancel());
+      scene.stop();
+    },
+  };
+}
+
 function play(el: HTMLElement): Scene {
   // Each scene finishes before the next begins, including the cursor leaving the frame.
-  // Clear a soft white veil from top to bottom before drawing either tinted home section.
-  // Keep the final background color in CSS for printing and reduced motion.
-  if (el.matches('.ax-home > :is(#services, #diagnosis)')) {
-    const veil = {
-      backgroundImage: 'linear-gradient(transparent 42%, white 58%)',
-      backgroundSize: '100% 250%',
-      backgroundRepeat: 'no-repeat',
-    };
-    const fill = el.animate(
-      [{ ...veil, backgroundPosition: '0% 100%' }, { ...veil, backgroundPosition: '0% 0%' }],
-      { duration: 560, easing: 'cubic-bezier(.38,0,.32,1)', fill: 'backwards' },
-    );
-    return { stop: () => fill.cancel(), finished: fill.finished };
-  }
   const title = el.matches('h1,h2,.project b') && !el.closest('.med-footer') ? el : null;
   const photo =
-    '.film-frame,.founder-photo,.duo figure,.art:not(.app),.offer-photo,.med-project-image,.med-service-photo,.hospital-career-photo,.ed-hospital-photo';
+    '.film-frame,.founder-photo,.duo figure,.project .art,.offer-photo,.med-project-image,.med-service-photo,.hospital-career-photo,.ed-hospital-photo';
   const image = el.matches(photo) ? el : el.querySelector<HTMLElement>(photo);
   const button = el.matches(
     '.intro .pill,.all-work,#founder>.link,#diagnosis .pill,.med-button,.offer-estimate,.offer-jump',
@@ -73,10 +98,8 @@ function play(el: HTMLElement): Scene {
       ? drawFrame(image)
       : button
         ? drawButton(button)
-        : el.matches('.art.app')
-          ? assembleScreens(el)
-          : undefined;
-  if (scene) return scene;
+        : undefined;
+  if (scene) return image && image !== el ? paintSurfaces([el], scene) : scene;
   const logo = el.matches('.ax-brand');
   const open =
     logo ||
@@ -128,11 +151,16 @@ export function observeReveals(root: HTMLElement, onHeroReady?: () => void) {
   const shown = new WeakSet<HTMLElement>();
   const chrome = new Set([bar, tabs, cta]);
   function openShell(el: HTMLElement) {
+    const opened: HTMLElement[] = [];
     el.removeAttribute('data-ax-wait');
     for (let p = el.parentElement; p && p !== root; p = p.parentElement) {
-      if (shells.delete(p)) p.removeAttribute('data-ax-shell');
+      if (shells.delete(p)) {
+        p.removeAttribute('data-ax-shell');
+        opened.push(p);
+      }
       shown.add(p);
     }
+    return opened;
   }
   const seen = new WeakSet<HTMLElement>();
   const waiting = new Set<HTMLElement>();
@@ -189,8 +217,8 @@ export function observeReveals(root: HTMLElement, onHeroReady?: () => void) {
         continue;
       }
       waiting.delete(el);
-      openShell(el);
-      const scene = play(el);
+      const parents = openShell(el);
+      const scene = paintSurfaces(parents, play(el));
       current = { el, scene };
       const done = () => {
         if (current?.scene !== scene) return;
@@ -236,8 +264,10 @@ export function observeReveals(root: HTMLElement, onHeroReady?: () => void) {
     shells.add(el);
   }
   function scan() {
-    if (home) root.querySelectorAll<HTMLElement>(homeParts).forEach(add);
-    else collect(root, add, shell);
+    if (home) {
+      root.querySelectorAll<HTMLElement>('#services,#diagnosis,.nums').forEach(shell);
+      root.querySelectorAll<HTMLElement>(homeParts).forEach(add);
+    } else collect(root, add, shell);
     for (const el of waiting) if (!el.isConnected) skip(el);
     for (const el of shells) if (!el.isConnected) shells.delete(el);
   }

@@ -1,7 +1,7 @@
 // Decorative layers only. Text, controls and the original images remain in the DOM.
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ease = 'cubic-bezier(.18,.74,.24,1)';
-export type Scene = { finished: Promise<unknown>; stop: () => void };
+export type Scene = { finished: Promise<unknown>; stop: () => void; paintDelay?: number };
 
 function layer(parent: HTMLElement, name: string) {
   const overlay = document.createElement('span');
@@ -140,17 +140,35 @@ export function drawButton(host: HTMLElement): Scene | undefined {
 // Drag out a frame, release it with a click and leave the real, interactive element in place.
 export function drawFrame(host: HTMLElement): Scene | undefined {
   if (reduced() || !host.offsetWidth) return;
-  const frameContent = host.querySelector<HTMLElement>('.film, .ax-photo-stage, img');
-  if (!frameContent) return;
-  const border = layer(host, 'ax-selection');
-  const pointer = layer(host, 'ax-pointer');
-  const dx = host.offsetWidth,
-    dy = host.offsetHeight;
-  const from = [5, 5];
-  const to = [dx - 25, dy - 30];
+  const parent = host.parentElement;
+  if (!parent || !host.querySelector('img')) return;
+
+  // Some project links also own a caption outside the image frame.
+  const label = host.matches('.offer-photo,.hospital-career-photo')
+    ? host.nextElementSibling
+    : host.querySelector(':scope > figcaption:not(.dots)');
+
+  // Clip the whole card (paint, image, icon and overlays). Keep the drawing tools
+  // on a sibling layer so the cursor can approach over an empty canvas.
+  const anchor = getComputedStyle(parent).position === 'static';
+  if (anchor) parent.dataset.axAnchor = '';
+  const track = layer(parent, 'ax-frame-track');
+  const rect = host.getBoundingClientRect();
+  const origin = track.getBoundingClientRect();
+  const dx = rect.width, dy = rect.height;
+  Object.assign(track.style, {
+    left: rect.left - origin.left + 'px', top: rect.top - origin.top + 'px',
+    width: dx + 'px', height: dy + 'px',
+  });
+  const border = layer(track, 'ax-selection');
+  const pointer = layer(track, 'ax-pointer');
+  const from = [0, 0];
+  const to = [dx, dy];
   const move = (x: number, y: number, scale = 1) =>
     'translate3d(' + x + 'px,' + y + 'px,0) scale(' + scale + ')';
   const settings = { duration: 790, fill: 'both' as const, easing: 'linear' };
+  const drag = 'cubic-bezier(.32,0,.15,1)';
+  const paintDelay = settings.duration * 0.3;
   const cursor = pointer.animate(
     [
       { transform: move(Math.min(dx * 0.82, 175), dy * 0.72 + 16), opacity: 0, offset: 0, easing: ease },
@@ -159,7 +177,7 @@ export function drawFrame(host: HTMLElement): Scene | undefined {
         transform: move(from[0], from[1], 0.74),
         opacity: 1,
         offset: 0.3,
-        easing: 'cubic-bezier(.32,0,.15,1)',
+        easing: drag,
       },
       { transform: move(to[0], to[1]), opacity: 1, offset: 0.7 },
       { transform: move(to[0], to[1], 0.76), opacity: 1, offset: 0.76 },
@@ -171,15 +189,14 @@ export function drawFrame(host: HTMLElement): Scene | undefined {
   const frame = border.animate(
     [
       { width: '0%', height: '0%', opacity: 0, offset: 0 },
-      { width: '2%', height: '4%', opacity: 0, offset: 0.23 },
-      { width: '2%', height: '4%', opacity: 1, offset: 0.3, easing: 'cubic-bezier(.32,0,.15,1)' },
+      { width: '0%', height: '0%', opacity: 0, offset: 0.3, easing: drag },
       { width: '100%', height: '100%', opacity: 1, offset: 0.7 },
       { width: '100%', height: '100%', opacity: 1, offset: 0.81 },
       { width: '100%', height: '100%', opacity: 0, offset: 1 },
     ],
     settings,
   );
-  const pulse = layer(host, 'ax-click');
+  const pulse = layer(track, 'ax-click');
   pulse.style.left = to[0] + 'px';
   pulse.style.top = to[1] + 'px';
   const click = pulse.animate(
@@ -191,19 +208,11 @@ export function drawFrame(host: HTMLElement): Scene | undefined {
     ],
     settings,
   );
-  const reveal = frameContent.animate(
-    [{ clipPath: 'inset(0 98% 96% 0 round 6px)' }, { clipPath: 'inset(0 0 0 0 round 20px)' }],
-    {
-      duration: settings.duration * 0.4,
-      delay: settings.duration * 0.3,
-      fill: 'backwards',
-      easing: 'cubic-bezier(.32,0,.15,1)',
-    },
+  const reveal = host.animate(
+    [{ clipPath: 'inset(0 100% 100% 0 round 6px)' }, { clipPath: 'inset(0 0 0 0 round 0px)' }],
+    { duration: settings.duration * 0.4, delay: paintDelay, fill: 'backwards', easing: drag },
   );
-  // Some project links also own a caption outside the image frame.
-  const label = host.matches('.offer-photo,.hospital-career-photo')
-    ? host.nextElementSibling
-    : host.querySelector(':scope > figcaption:not(.dots)');
+  const screens = host.matches('.art.app') ? assembleScreens(host, paintDelay) : [];
   const caption = label?.animate(
     [
       { opacity: 0, translate: '0 8px' },
@@ -213,17 +222,16 @@ export function drawFrame(host: HTMLElement): Scene | undefined {
   );
   const stop = () => {
     caption?.cancel();
-    for (const effect of [frame, cursor, click, reveal]) effect.cancel();
-    border.remove();
-    pointer.remove();
-    pulse.remove();
+    for (const effect of [frame, cursor, click, reveal, ...screens]) effect.cancel();
+    track.remove();
+    if (anchor) delete parent.dataset.axAnchor;
   };
-  return { finished: (caption ?? cursor).finished, stop };
+  return { finished: (caption ?? cursor).finished, stop, paintDelay };
 }
 
 // Compose the two existing product screenshots, with independent depth and timing.
-export function assembleScreens(el: HTMLElement): Scene {
-  const layers = Array.from(el.querySelectorAll('img')).map((img, i) =>
+function assembleScreens(el: HTMLElement, delay: number) {
+  return Array.from(el.querySelectorAll('img')).map((img, i) =>
     img.animate(
       [
         {
@@ -237,11 +245,7 @@ export function assembleScreens(el: HTMLElement): Scene {
         },
         { transform: 'none', opacity: 1 },
       ],
-      { duration: 330, delay: i * 330, easing: ease, fill: 'backwards' },
+      { duration: 300, delay: delay + i * 225, easing: ease, fill: 'backwards' },
     ),
   );
-  return {
-    finished: Promise.allSettled(layers.map((anim) => anim.finished)),
-    stop: () => layers.forEach((anim) => anim.cancel()),
-  };
 }

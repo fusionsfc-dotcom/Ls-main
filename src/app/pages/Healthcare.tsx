@@ -22,8 +22,8 @@ export function Healthcare() {
         }
       }))
     }} />
-    <PageHero eyebrow="MEDICAL CONSULTING" title={<>암요양·암재활 병원을 위한<br /><span>병원컨설팅</span></>} text="환자가 필요로 하는 서비스를 병원 현장에 어떻게 적용할지 제안합니다. 병원의 단계와 과제에 맞춰 기획, 상담, 직원교육, 홍보와 디지털 운영을 함께 검토합니다."><div className="med-actions"><ActionLink to="/healthcare#opening">개원을 준비하는 병원</ActionLink>
-        <ActionLink to="/healthcare#diagnosis" secondary>운영을 개선하려는 병원</ActionLink></div></PageHero>
+    <PageHero eyebrow="MEDICAL CONSULTING" title={<>암요양·암재활 병원을 위한<br /><span>병원컨설팅</span></>} text="환자가 필요로 하는 서비스를 병원 현장에 어떻게 적용할지 제안합니다. 병원의 단계와 과제에 맞춰 기획, 상담, 직원교육, 홍보와 디지털 운영을 함께 검토합니다."><div className="med-actions"><ActionLink to="/healthcare#opening">개원 준비</ActionLink>
+        <ActionLink to="/healthcare#diagnosis" secondary>운영 개선</ActionLink></div></PageHero>
     <section id="diagnosis" className="med-section">
       <div className="med-wrap med-split">
         <div>
