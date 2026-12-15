@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { useLocation } from 'react-router';
 import { ArrowUp, ArrowUpLeft, LoaderCircle, X, RefreshCw, PencilLine, PanelsTopLeft, Hospital, Sparkles, Search, Clock } from 'lucide-react';
+import { replyBlocks } from './replyBlocks';
 import { ConsultWave } from './ConsultWave';
 import { ChatReport, reportNotice, type Turn } from './chatReport';
 import { contacts, failures, post, recent, starters,
@@ -60,6 +61,19 @@ function LeadCard({topic,history,dismiss}:{topic:string;history:Message[];dismis
     <button className="aic-primary" disabled={status==='sending'}>{status==='sending'?'신청하는 중…':'무료 진단·상담 신청'}</button>
     <button type="button" disabled={status==='sending'} onClick={dismiss}>나중에 할게요</button>
   </form>;
+}
+
+function AssistantReply({text}:{text:string}) {
+  return <>{replyBlocks(text).map((block,index)=>{
+    if (block.kind==='paragraph') return <p key={index}>{block.text}</p>;
+    const List=block.kind;
+    return <List key={index}>{block.items.map((item,i)=>
+      <li key={i} value={item.number}>
+        {item.title && <strong>{item.title}</strong>}
+        {item.text}
+      </li>
+    )}</List>;
+  })}</>;
 }
 
 function Waiting() {
@@ -143,8 +157,15 @@ export function AiConsultantWidget({onClose,initialQuestion=''}:{onClose:()=>voi
     }
     const latest=node.querySelector<HTMLElement>('.aic-error,.aic-wait') ||
       node.querySelector<HTMLElement>('.aic-bubble.assistant:last-child');
-    if (latest) node.scrollTop=Math.max(0,latest.offsetTop-18);
-    else node.scrollTop=messages.length?node.scrollHeight:0;
+    if (!latest) {
+      node.scrollTop=messages.length?node.scrollHeight:0;
+      return;
+    }
+    // Keep a short question in view when the full reply fits beneath it.
+    const question=latest.previousElementSibling;
+    const showBoth=question instanceof HTMLElement && question.matches('.aic-bubble.user') &&
+      latest.offsetTop+latest.offsetHeight-question.offsetTop+24<=node.clientHeight;
+    node.scrollTop=Math.max(0,showBoth ? question.offsetTop-8 : latest.offsetTop-12);
   },[messages,card,error,waiting]);
   async function send(value:string,retry=false) {
     const content=value.trim();
@@ -202,7 +223,11 @@ export function AiConsultantWidget({onClose,initialQuestion=''}:{onClose:()=>voi
             return <button key={label} onClick={()=>{setInput(text);editor.current?.focus()}}><Icon size={20}/>{text}<ArrowUpLeft size={17}/></button>;
           })}</div></div>
         </div>}
-        <div aria-live="polite">{messages.map((m,i)=><div key={i} className={'aic-bubble '+m.role}>{m.content}</div>)}</div>
+        <div aria-live="polite">{messages.map((m,i)=>
+          <div key={i} className={'aic-bubble '+m.role}>
+            {m.role==='assistant' ? <AssistantReply text={m.content}/> : m.content}
+          </div>
+        )}</div>
         {waiting && <Waiting/>}
         {reportFailed && <p role="status">담당자에게 대화를 전달하지 못했습니다. 회신이 필요하면 상담을 신청해 주세요.</p>}
         {error!==null && <div role="alert" className="aic-error">{failures[error]}

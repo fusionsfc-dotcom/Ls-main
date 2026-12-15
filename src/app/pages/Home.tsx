@@ -160,7 +160,7 @@ function HeroFilm({ ready }: { ready: boolean }) {
           {subtitle}
         </span>
         <span className="talklink">
-          AI와 대화하기 <ArrowUpRight />
+          AI 상담하기 <ArrowUpRight />
         </span>
       </button>
       <figcaption className="dots" role="group" aria-label="배너 선택">

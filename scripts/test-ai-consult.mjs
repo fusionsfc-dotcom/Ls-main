@@ -1,5 +1,6 @@
 // Run under Node 22.18+ with native TypeScript support. No external requests.
 import assert from 'node:assert/strict';
+import { replyBlocks } from '../src/app/components/ai-consultant/replyBlocks.ts';
 import chat from '../api/ai-consult.ts';
 import closeChat from '../api/ai-consult-close.ts';
 import { ChatReport, reportNotice } from '../src/app/components/ai-consultant/chatReport.ts';
@@ -200,3 +201,13 @@ const next=new ChatReport();
 next.begin();next.finish(answer.turn);next.close();
 assert.deepEqual(outgoing[1],{reportNotice,turns:[answer.turn]});
 console.log('PASS signed transcripts, long sessions, duplicate closes, pending reply, empty chat and reopening');
+
+const example=replyBlocks('이렇게 소개하세요. · 진료 시간: 09:00부터 안내합니다. · 준비물: 서류를 확인합니다. 이런 내용을 담으면 됩니다.');
+assert.deepEqual(example.map(b=>b.kind),['paragraph','ul','paragraph']);
+assert.deepEqual(example[1].items.map(i=>i.title),['진료 시간','준비물']);
+assert.equal(example[1].items[0].text,'09:00부터 안내합니다.');
+assert.equal(example[2].text,'이런 내용을 담으면 됩니다.');
+assert.deepEqual(replyBlocks('1. 접수\n2. 안내')[0].items.map(i=>i.number),[1,2]);
+assert.equal(replyBlocks('개원·운영과 홍보 · 상담을 함께 안내합니다.').length,1);
+assert.equal(replyBlocks(quoted).map(b=>b.text).join(' ').replace(/\s+/g,' '),quoted.replace(/\s+/g,' '));
+console.log('PASS AI paragraphs, list labels, numbered items, times and pricing');
