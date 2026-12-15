@@ -78,9 +78,18 @@
   right: -4px;
   bottom: -4px;
 }
-.ax-home .blue .ax-selection,
-.med-site .med-button .ax-selection {
-  border-radius: 60px;
+.ax-button-track {
+  width: 0;
+  height: 0;
+  z-index: 6;
+}
+.ax-button-outline {
+  box-shadow: inset 0 0 0 1.5px #538ffa, inset 0 0 8px #72ceff45;
+}
+/* The pointer SVG's tip is at (2, 2), including when pressed. */
+.ax-button-track .ax-pointer {
+  margin: -2px 0 0 -2px;
+  transform-origin: 2px 2px;
 }
 .ax-pointer {
   width: 29px;

@@ -315,7 +315,7 @@ function Founder() {
         </h2>
         <p>
           <strong>1,000명이 넘는 환자</strong>를 직접 상담하며 병원이 선택되는 이유를 현장에서 배웠습니다.
-          100병상 이상 병원 컨설팅 <strong>5건</strong>과 병의원 브랜드 마케팅(홍보 등){' '}
+          100병상급 병원 개원 컨설팅 <strong>5건</strong>과 병의원 브랜드 마케팅(홍보 등){' '}
           <strong>20여 건</strong>을 수행했습니다.
         </p>
         <p>
@@ -330,7 +330,7 @@ function Founder() {
           </div>
           <div>
             <b>5건</b>
-            <small>100병상 이상 병원 컨설팅</small>
+            <small>100병상급 병원 개원 컨설팅</small>
           </div>
           <div>
             <b>20여 건</b>

@@ -77,20 +77,80 @@ export function typeHeading(el: HTMLElement): Scene | undefined {
   return { finished: text.finished, stop };
 }
 
+// The real link is clipped. Keep the cursor outside that clip and drive both from one edge.
+export function drawButton(host: HTMLElement): Scene | undefined {
+  if (reduced() || !host.offsetWidth || !host.parentElement) return;
+  const track = layer(host.parentElement, 'ax-button-track');
+  const outline = layer(track, 'ax-button-outline');
+  const pointer = layer(track, 'ax-pointer');
+  const pulse = layer(track, 'ax-click');
+  const radius = getComputedStyle(host).borderTopRightRadius;
+  const originalClip = host.style.clipPath;
+  const pressMs = 95, dragMs = 390, releaseMs = 145;
+  const start = performance.now();
+  outline.style.borderRadius = radius;
+  let frame = 0;
+  let finish: () => void;
+  const finished = new Promise<void>((resolve) => { finish = resolve; });
+  const ramp = (t: number) => Math.min(1, Math.max(0, t));
+  const smooth = (t: number) => t * t * (3 - 2 * t);
+
+  function paint(now: number) {
+    // Re-read both boxes together so font swaps, scrolling and wrapping cannot move the tip off the link.
+    const box = host.getBoundingClientRect();
+    const origin = track.getBoundingClientRect();
+    const x = box.left - origin.left;
+    const y = box.top - origin.top + box.height / 2;
+    const elapsed = now - start;
+    const press = smooth(ramp(elapsed / pressMs));
+    const drag = smooth(ramp((elapsed - pressMs) / dragMs));
+    const release = ramp((elapsed - pressMs - dragMs) / releaseMs);
+    const edge = box.width * drag;
+    const height = Math.min(box.height, edge);
+    const inset = (box.height - height) / 2;
+
+    host.style.clipPath = `inset(${inset}px ${box.width - edge}px ${inset}px 0 round ${radius})`;
+    outline.style.transform = `translate(${x}px, ${y - height / 2}px)`;
+    outline.style.width = `${edge}px`;
+    outline.style.height = `${height}px`;
+    outline.style.opacity = String(1 - release);
+
+    const lift = 1 - press;
+    const scale = .82 - .14 * press + .14 * smooth(ramp(release * 3));
+    pointer.style.transform = `translate(${x + edge + 14 * lift}px, ${y + 12 * lift}px) scale(${scale})`;
+    pointer.style.opacity = String(press * (1 - release ** 2));
+    pulse.style.transform = `translate(${x + box.width}px, ${y}px) scale(${.08 + release * .64})`;
+    pulse.style.opacity = String(Math.sin(release * Math.PI) * .85);
+
+    if (release < 1) frame = requestAnimationFrame(paint);
+    else finish();
+  }
+  paint(start);
+  return {
+    finished,
+    stop() {
+      cancelAnimationFrame(frame);
+      host.style.clipPath = originalClip;
+      track.remove();
+      finish();
+    },
+  };
+}
+
 // Drag out a frame, release it with a click and leave the real, interactive element in place.
-export function drawFrame(host: HTMLElement, button = false): Scene | undefined {
+export function drawFrame(host: HTMLElement): Scene | undefined {
   if (reduced() || !host.offsetWidth) return;
-  const frameContent = button ? host : host.querySelector<HTMLElement>('.film, .ax-photo-stage, img');
+  const frameContent = host.querySelector<HTMLElement>('.film, .ax-photo-stage, img');
   if (!frameContent) return;
   const border = layer(host, 'ax-selection');
   const pointer = layer(host, 'ax-pointer');
   const dx = host.offsetWidth,
     dy = host.offsetHeight;
-  const from = button ? [dx * 0.1, dy * 0.38] : [5, 5];
-  const to = button ? [dx * 0.88, dy * 0.7] : [dx - 25, dy - 30];
+  const from = [5, 5];
+  const to = [dx - 25, dy - 30];
   const move = (x: number, y: number, scale = 1) =>
     'translate3d(' + x + 'px,' + y + 'px,0) scale(' + scale + ')';
-  const settings = { duration: button ? 540 : 790, fill: 'both' as const, easing: 'linear' };
+  const settings = { duration: 790, fill: 'both' as const, easing: 'linear' };
   const cursor = pointer.animate(
     [
       { transform: move(Math.min(dx * 0.82, 175), dy * 0.72 + 16), opacity: 0, offset: 0, easing: ease },
@@ -104,7 +164,7 @@ export function drawFrame(host: HTMLElement, button = false): Scene | undefined 
       { transform: move(to[0], to[1]), opacity: 1, offset: 0.7 },
       { transform: move(to[0], to[1], 0.76), opacity: 1, offset: 0.76 },
       { transform: move(to[0], to[1]), opacity: 1, offset: 0.82, easing: ease },
-      { transform: move(to[0] + (button ? 15 : -16), to[1] + 18), opacity: 0, offset: 1 },
+      { transform: move(to[0] - 16, to[1] + 18), opacity: 0, offset: 1 },
     ],
     settings,
   );
@@ -132,18 +192,12 @@ export function drawFrame(host: HTMLElement, button = false): Scene | undefined 
     settings,
   );
   const reveal = frameContent.animate(
-    button
-      ? [
-          { transform: 'scale(.76)', opacity: 0.6 },
-          { transform: 'scale(1.05)', opacity: 1, offset: 0.73 },
-          { transform: 'scale(1)', opacity: 1 },
-        ]
-      : [{ clipPath: 'inset(0 98% 96% 0 round 6px)' }, { clipPath: 'inset(0 0 0 0 round 20px)' }],
+    [{ clipPath: 'inset(0 98% 96% 0 round 6px)' }, { clipPath: 'inset(0 0 0 0 round 20px)' }],
     {
-      duration: settings.duration * (button ? 0.53 : 0.4),
-      delay: settings.duration * (button ? 0.24 : 0.3),
+      duration: settings.duration * 0.4,
+      delay: settings.duration * 0.3,
       fill: 'backwards',
-      easing: button ? ease : 'cubic-bezier(.32,0,.15,1)',
+      easing: 'cubic-bezier(.32,0,.15,1)',
     },
   );
   // Some project links also own a caption outside the image frame.

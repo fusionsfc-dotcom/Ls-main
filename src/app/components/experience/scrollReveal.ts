@@ -1,4 +1,4 @@
-import { type Scene, typeHeading, drawFrame, assembleScreens } from './designMotion';
+import { type Scene, typeHeading, drawButton, drawFrame, assembleScreens } from './designMotion';
 // Observe the untransformed target. Content stays readable without script and during fast scrolling.
 const metric = '.nums>div,.med-stats>div,.consultant-experience>div';
 const homeParts = [
@@ -72,7 +72,7 @@ function play(el: HTMLElement): Scene {
     : image
       ? drawFrame(image)
       : button
-        ? drawFrame(button, true)
+        ? drawButton(button)
         : el.matches('.art.app')
           ? assembleScreens(el)
           : undefined;
