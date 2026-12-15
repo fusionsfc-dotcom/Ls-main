@@ -4,7 +4,7 @@ const metric = '.nums>div,.med-stats>div,.consultant-experience>div';
 const homeParts = [
   '.intro h1,.intro p,.intro .pill,.film-frame',
   '.work h2,.work .sectionhead .actions,.project .art,.project b,.project small,.work .all-work',
-  '.duo figure,.duo .over,.duo h2,.duo .choice',
+  '#services,.duo figure,.duo .over,.duo h2,.duo .choice',
   '.founder-photo,#founder>.over,#founder h2,#founder>p,.nums>div,#founder>.link',
   '#diagnosis,#diagnosis .wrap>h2,#diagnosis .wrap>p,#diagnosis .pill',
 ].join(',');
@@ -44,9 +44,9 @@ function collect(container: HTMLElement, add: (el: HTMLElement) => void, shell: 
 
 function play(el: HTMLElement): Scene {
   // Each scene finishes before the next begins, including the cursor leaving the frame.
-  // Clear a soft white veil from top to bottom before typing the home CTA.
+  // Clear a soft white veil from top to bottom before drawing either tinted home section.
   // Keep the final background color in CSS for printing and reduced motion.
-  if (el.matches('.ax-home > #diagnosis')) {
+  if (el.matches('.ax-home > :is(#services, #diagnosis)')) {
     const veil = {
       backgroundImage: 'linear-gradient(transparent 42%, white 58%)',
       backgroundSize: '100% 250%',

@@ -2,9 +2,22 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 const origin = 'https://www.lsconsulting.co.kr';
 const pages = ['/', '/healthcare', '/marketing', '/website', '/projects', '/about', '/insights', '/ax', '/ax/medical', '/ax/cases', '/clinic', '/patients', '/contact'];
+const shareImage='/images/share/1215_01_lsax-consulting.jpg';
+function verifyPreview(html, route) {
+  const head=html.split('</head>')[0];
+  for (const tag of ['og:image', 'twitter:image']) {
+    const tags=head.match(new RegExp('<meta[^>]+(?:name|property)="'+tag+'"[^>]*>','g')) || [];
+    assert.equal(tags.length,1,route+' unique '+tag);
+    assert(tags[0].includes('content="'+origin+shareImage+'"'),route+' '+tag);
+  }
+  for (const [name,value] of [['width','1200'],['height','675'],['type','image/jpeg']]) {
+    assert(head.includes('property="og:image:'+name+'" content="'+value+'"'),route+' image '+name);
+  }
+}
 for (const route of pages) {
   const file = route === '/' ? 'dist/index.html' : `dist${route}/index.html`;
   const html = readFileSync(file, 'utf8');
+  verifyPreview(html,route);
   const head = html.slice(0, html.indexOf('</head>'));
   assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, `${route} has one prerendered H1`);
   assert.equal((head.match(/<title(?:\s|>)/g) || []).length, 1, `${route} title is unique`);
@@ -37,6 +50,7 @@ const publications=JSON.parse(readFileSync('dist/publication-index.json','utf8')
 for(const report of publications){
  const pathname=new URL(report.url).pathname;
  const html=readFileSync(pathname.endsWith('.html')?'dist'+pathname:'dist'+pathname+'/index.html','utf8');
+ verifyPreview(html,pathname);
  assert(html.includes('<h1'),pathname+' public report has initial HTML');
  assert(html.includes(report.url),pathname+' canonical');
 }
@@ -47,7 +61,7 @@ for(const report of publications)assert(sitemap.includes('<loc>'+report.url+'</l
 assert(!/비밀번호 필요|소개 사진|기존 AI 상담 열기/.test(pages.map(route=>readFileSync(route==='/'?'dist/index.html':`dist${route}/index.html`,'utf8')).join('')));
 assert(readFileSync('dist/index.html','utf8').includes('naver-site-verification'));
 assert(readFileSync('dist/index.html','utf8').includes('google-site-verification'));
-assert(existsSync('dist/images/repositioning/og-medical.png'));
+assert(existsSync('dist'+shareImage));
 console.log(`PASS ${pages.length} prerendered pages: unique metadata, canonical, H1, valid JSON-LD, no old claims or internal paths.`);
 console.log('PASS Public report HTML, noindexed utility fallback, verified search ownership tags, sitemap and OG asset.');
 if (process.env.PREVIEW_URL) {
@@ -68,7 +82,8 @@ if (process.env.PREVIEW_URL) {
   const report = await fetch(base + '/disease/breast-cancer-report');
   assert.equal(report.status, 200);
   assert((await report.text()).includes('<h1'));
-  const png = await fetch(base + '/images/repositioning/og-medical.png');
-  assert.equal(png.headers.get('content-type'), 'image/png');
+  const photo = await fetch(base + shareImage);
+  assert.equal(photo.status,200);
+  assert.equal(photo.headers.get('content-type'), 'image/jpeg');
   console.log('PASS Local built-site HTTP: initial page metadata, permanent redirects with query retention, public report body and static assets.');
 }

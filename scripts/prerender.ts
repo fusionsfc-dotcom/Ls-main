@@ -1,3 +1,4 @@
+import { sharePreview } from '../src/app/data/sharePreview';
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
@@ -82,16 +83,16 @@ export async function prerenderMarketingPages(root: string) {
       if((html.match(/<meta\b[^>]*>/gi)||[]).some(tag=>/name=["']robots["']/i.test(tag)&&/content=["'][^"']*noindex/i.test(tag)))throw new Error('Refusing to index an explicitly noindexed report: '+report.link);
       html=html.replace(/<title\b[^>]*>[\s\S]*?<\/title>/gi,'')
         .replace(/<link[^>]+rel=["']canonical["'][^>]*>/gi,'')
-        .replace(/<meta[^>]+(?:name|property)=["'](?:robots|description|og:(?:title|description|url|type|image)|twitter:(?:card|title|description|image)|article:(?:published_time|modified_time))["'][^>]*>/gi,'')
+        .replace(/<meta[^>]+(?:name|property)=["'](?:robots|description|og:(?:title|description|url|type|image(?::(?:alt|type|width|height))?)|twitter:(?:card|title|description|image(?::alt)?)|article:(?:published_time|modified_time))["'][^>]*>/gi,'')
         .replace(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi,(_tag,json)=>{
           const kept=withoutPublicationSchema(JSON.parse(json));
           return kept?`<script type="application/ld+json">${JSON.stringify(kept).replace(/</g,'\\u003c')}</script>`:'';
         });
       const title=xml(report.title.replace(/\n/g,' ')),description=xml(report.excerpt),url=xml(origin+report.link);
       const schema=JSON.stringify([render.publicationSchema(report),render.publicationBreadcrumb(report)]).replace(/</g,'\\u003c');
-      const image=origin+'/images/brand-v1/ls-user-logo-20261027.png';
+      const image=origin+sharePreview.image;
       const published=render.exactPublicationDate(report);
-      html=html.replace('</head>',`<title>${title}</title><meta name="description" content="${description}"/><link rel="canonical" href="${url}"/><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"/><meta property="og:type" content="article"/><meta property="og:title" content="${title}"/><meta property="og:description" content="${description}"/><meta property="og:url" content="${url}"/><meta property="og:image" content="${image}"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="${title}"/><meta name="twitter:description" content="${description}"/><meta name="twitter:image" content="${image}"/>${published?`<meta property="article:published_time" content="${xml(published)}"/>`:''}${report.updatedAt?`<meta property="article:modified_time" content="${xml(report.updatedAt)}"/>`:''}<link rel="alternate" type="application/rss+xml" title="LS AX 인사이트" href="${origin}/rss.xml"/><script type="application/ld+json">${schema}</script></head>`);
+      html=html.replace('</head>',`<title>${title}</title><meta name="description" content="${description}"/><link rel="canonical" href="${url}"/><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"/><meta property="og:type" content="article"/><meta property="og:title" content="${title}"/><meta property="og:description" content="${description}"/><meta property="og:url" content="${url}"/><meta property="og:image" content="${image}"/><meta property="og:image:type" content="image/jpeg"/><meta property="og:image:width" content="${sharePreview.width}"/><meta property="og:image:height" content="${sharePreview.height}"/><meta property="og:image:alt" content="${xml(sharePreview.alt)}"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="${title}"/><meta name="twitter:description" content="${description}"/><meta name="twitter:image" content="${image}"/><meta name="twitter:image:alt" content="${xml(sharePreview.alt)}"/>${published?`<meta property="article:published_time" content="${xml(published)}"/>`:''}${report.updatedAt?`<meta property="article:modified_time" content="${xml(report.updatedAt)}"/>`:''}<link rel="alternate" type="application/rss+xml" title="LS AX 인사이트" href="${origin}/rss.xml"/><script type="application/ld+json">${schema}</script></head>`);
       const relatedCss=readFileSync(path.join(root,'src/app/components/reports/related-reports.css'),'utf8');
       html=html.replace('</head>',`<style id="ls-related-styles">${relatedCss}</style></head>`);
       html=html.replace(/<body(\s[^>]*)?>/i,tag=>tag.includes('class=')?tag.replace(/class=(["'])/,'class=$1ax-report-motion '):tag.replace('<body','<body class="ax-report-motion"'));

@@ -1,3 +1,4 @@
+import { sharePreview } from './sharePreview';
 import type { InsightItem } from './insightsData';
 export const publicationOrigin = 'https://www.lsconsulting.co.kr';
 export function exactPublicationDate(report: InsightItem): string | undefined {
@@ -14,7 +15,7 @@ export function publicationSchema(report: InsightItem) {
     mainEntityOfPage:{'@type':'WebPage','@id':url}, inLanguage:'ko-KR', isAccessibleForFree:true,
     author:{'@type':'Organization',name:'LS AX 컨설팅',url:publicationOrigin+'/about'},
     publisher:{'@type':'Organization','@id':publicationOrigin+'/#org',name:'LS AX 컨설팅',url:publicationOrigin},
-    image:[publicationOrigin+'/images/brand-v1/ls-user-logo-20261027.png'],
+    image:[publicationOrigin+sharePreview.image],
     articleSection:report.category,
     ...(date ? {datePublished:date} : {}), ...(report.updatedAt ? {dateModified:report.updatedAt} : {})
   };
