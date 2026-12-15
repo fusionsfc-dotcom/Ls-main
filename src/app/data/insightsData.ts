@@ -23,6 +23,23 @@ export const insightsData: InsightItem[] = [
   "domain": "healthcare",
   "medicalBoard": "hospital-ax",
   "category": "병원·헬스케어 AI·AX",
+  "title": "병원 AI 도입 전, 환자가 도움받는 경로부터 점검하세요",
+  "date": "2026.12.15",
+  "publishedAt": "2026-12-15",
+  "excerpt": "국립암센터의 소아고형암 가족 지원 사이트, 제주 의료질향상학회 사례, 미국 유방암 학회에서 살펴본 환자 안내와 AI 검증 기준입니다.",
+  "readTime": "실무 리포트 · 4분",
+  "highlights": [
+    "국립암센터의 소아고형암 가족 지원",
+    "병원 환자경험과 조제·검수 개선",
+    "AI 적용 전에 확인할 환자 안내 기준"
+  ],
+  "isFeatured": true,
+  "link": "/reports/hospital-ax/ls-ax-hospital-2026-12-15.html"
+},
+{
+  "domain": "healthcare",
+  "medicalBoard": "hospital-ax",
+  "category": "병원·헬스케어 AI·AX",
   "title": "병원 AI, 바뀐 규정과 현장 상태를 어떻게 구분할까",
   "date": "2026.12.14",
   "publishedAt": "2026-12-14",
