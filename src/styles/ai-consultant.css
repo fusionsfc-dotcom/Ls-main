@@ -190,7 +190,12 @@
 @media(prefers-reduced-motion:no-preference){
   .aic-panel .aic-compose,.aic-panel .aic-compose button{transition:box-shadow .2s,color .2s,transform .15s}
 }
-.aic-panel .aic-bubble{max-width:100%;border:0;padding:10px 0;line-height:1.62}
+.aic-panel .aic-bubble{border:0;line-height:1.62}
+.aic-panel .aic-bubble.assistant{
+  max-width:94%;margin-right:auto;padding:12px 16px;
+  background:#f1f4f8;color:#15293b;border-radius:21px 21px 21px 5px;
+  overflow-wrap:anywhere;
+}
 .aic-panel .aic-bubble.user{background:#eaf2ff;color:inherit;max-width:87%;border-radius:21px 21px 5px 21px;padding:10px 16px}
 .aic-panel .aic-chips button{border-radius:30px;color:#1056bf;background:#eff5ff;border:0}
 .aic-panel .aic-lead{margin-top:12px;font-size:14px}
