@@ -37,13 +37,19 @@
 }
 .med-patients label:has(input.sr-only:focus-visible) { outline: 3px solid #3659b8; outline-offset: 3px; }
 .med-header .med-desktop-nav a { min-width: 44px; text-align: center; }
-.med-footer li a, .med-site .med-all-reports li a {
+.med-site .med-all-reports li a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   min-width: 44px;
 }
-.med-footer ul li + li { margin-top: 2px; }
+.med-footer ul { gap: 0; }
+.med-footer li a {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  line-height: 1.4;
+}
 .med-site .demo-label {
   display: inline-block;
   margin-bottom: 18px;
