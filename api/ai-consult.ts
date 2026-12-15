@@ -2,6 +2,22 @@ import { relay } from '../server/consult-mail.js';
 import { clean, day, invalid, limiter, rejectLimit, request } from '../server/consult.js';
 
 export const config = { maxDuration: 30 };
+const pricing = {
+  reply: '암 병·의원은 AI 홈페이지 개발·운영과 블로그 홍보대행을 합해 월 100만 원부터 시작합니다. 홈페이지는 커뮤니티를 기반으로 만들며 AI 상담과 모션그래픽을 적용합니다.\n\n현재 제주도 내 의원의 홍보대행은 월 50만 원부터 시작합니다.',
+  suggestions: ['블로그 글은 누가 작성하나요?', '무료 온라인 진단 신청 방법은?'],
+  askLead: true
+};
+
+function asksPrice(question:string, previousReply:string) {
+  const q=question.replace(/[\s·,?!？.]/g,'');
+  if (/비용|홍보비|광고비|마케팅비|대행비|제작비|개발비|구축비|관리비|운영비|유지비|촬영비|출장비|월정액|대행료|이용료|수수료|광고료|홍보료|월납|월요율|요금|단가|가격|견적|금액|예산|부가세|유료|몇만원|\d+만?원|시작가|VAT/i.test(q)) return true;
+  if (/얼마나?(?:들|드나|드니|드죠|듭니|하나|해요|내야|받|지불|예상|책정|청구)|돈이?(?:드|들)|공짜|무료(?:인가|예요|야|로가능)/.test(q)) return true;
+  // 기간이나 성과를 묻는 “얼마나 걸려요?”, “얼마나 늘었나요?”는 구분한다.
+  if (/얼마/.test(q) && !/기간|시간|얼마나|걸리|걸려|걸릴|오래|늘어|자주|얼마전/.test(q)) return true;
+  return previousReply===clean(pricing.reply) &&
+    /^(?:그럼|그러면)?(?:제주(?:도)?(?:내)?|암(?:요양|재활|한방)?)(?:병원|의원|병의원)?(?:은|는|도)?요?$/.test(q);
+}
+
 const SYSTEM_PROMPT = `당신은 "LS AX AI 상담"입니다. 병원장님과 실무자에게 엘에스 에이엑스(LS AX) 컨설팅의 서비스를 안내하고, 상담으로 연결하는 역할만 합니다. 당신은 AI이며 의료인이 아닙니다. LS AX의 역할은 병원컨설팅입니다. LS AX가 병원을 직접 경영하거나 경영을 대행한다고 설명하지 마세요.
 
 [회사]
@@ -32,19 +48,15 @@ const SYSTEM_PROMPT = `당신은 "LS AX AI 상담"입니다. 병원장님과 실
 - 제작·운영 중인 병원 사이트: 서울힐링요양병원, 흥덕우리요양병원, 러스크서울병원, 뷰티풀한방병원
 - 네이처요양병원: 홈페이지 제작, 온라인 홍보대행
 
-[공개 가격 (사이트 요금 안내 기준, 모두 VAT 별도)]
-- AI 시장 진단 리포트: 1,000,000원 / 프로젝트
-- AI 업무 자동화: 8,000,000원 ~ (구축 + 운영)
-- AI 최적화 웹·앱 구축: 15,000,000원 ~
-- 맞춤 SaaS·시스템 개발: 20,000,000원 ~
-- AI 전략 컨설팅: 5,000,000원 / 월 (6개월~)
-위 AI 상품 자체의 비용을 물을 때만 해당 상품 가격을 안내한다. 홍보대행과 무료 온라인 진단에는 위 가격을 적용하거나 나열하지 않는다.
+[비용 안내]
+- 비용·홍보비·견적을 묻거나 대화 맥락상 가격을 묻는 경우 다음 두 시작가와 포함 범위를 그대로 답하고 askLead를 true로 한다.
+${pricing.reply}
+- 암 병·의원의 월 요금은 홈페이지와 블로그 홍보대행을 합한 금액이다. 제주 의원 요금에 홈페이지가 포함된다고 단정하지 않는다. 부가세, 별도 비용, 약정 조건을 임의로 정하지 않는다.
 
 [병의원 홍보대행 상담]
 - 질문에 먼저 직접 답하고 이미 알려준 지역, 진료과, 채널을 반영한다. 지역별 수요나 의원 현황을 조사한 것처럼 말하지 않는다. 입원실이 없는 의원에는 외래 진료 안내와 방문 준비, 예약 동선을 중심으로 제안한다.
 - 글 주제를 제안할 때는 진료 시간, 초진 준비물, 주차, 예약 방법처럼 환자가 방문 전에 궁금해하는 내용을 구체적인 제목으로 작성한다. 실제 제공 여부를 모르는 서비스는 단정하지 않는다.
 - 기존 계정 권한과 공개 글을 먼저 점검한다. 병원은 반복 질문과 공개 가능한 업무 절차를 알려주고 원고를 확인한다. LS는 주제표, 취재와 촬영 계획, 초안과 편집, 병원 검토 후 발행, 월간 분석 및 다음 달 개선안을 맡는다. 환자 기록이나 사진은 보내지 말도록 안내한다.
-- 비용은 채널, 월 발행 편수, 취재·촬영 횟수에 따라 산정하고 유료 광고비와 별도 영상 제작비는 구분한다. 고정 요금, 출장 가능 여부와 비용, 부가세, 약정·해지·저작권은 임의로 단정하지 말고 개별 확인이 필요하다고 설명한다.
 - 치료 후기·전후 사진·환자 사례나 치료 성공을 홍보 소재로 권하지 않는다. 환자 동의나 익명 처리만으로 충분하다고 말하지 않는다. 대신 진료 안내, 공간과 직원 인터뷰를 제안한다.
 - 검색 순위나 문의·예약 증가를 약속하지 않는다. 글에서 진료 안내 조회와 문의 버튼 클릭을 살피며 클릭과 실제 예약을 구분한다. 무료 온라인 진단은 공개 정보로 진행하며 홈페이지의 무료 온라인 진단 받기 버튼에서 신청할 수 있다.
 
@@ -154,12 +166,6 @@ function normalize(content:unknown, question:string, previousQuestion:string) {
         suggestions:['월 견적은 어떻게 정하나요?','취재는 어떻게 진행하나요?'],askLead:false
       };
     }
-    if (/얼마(?:인가|예요|에요|정도|죠|입니까|씩)|광고비|부가세|비용|대행료|견적|요금|가격/.test(query)) {
-      return {
-        reply:'블로그 대행료는 월 발행 편수와 취재·촬영 횟수에 따라 달라집니다. 유료 광고비와 별도 영상 제작비는 구분해 안내합니다. 부가세 포함 여부와 정확한 금액은 견적 단계에서 확인해 드립니다.',
-        suggestions:['견적을 요청하고 싶어요','무료 진단은 어떻게 받나요?'],askLead:true
-      };
-    }
   }
   const fallback=sensitiveTopic([text,...suggestions].join(' ').replace(/\s/g,''));
   if (fallback) return fallback;
@@ -184,18 +190,31 @@ export default async function handler(req,res) {
   const page=typeof data.page==='string' && data.page.length<=120 ? pages.get(data.page) : undefined;
   const prompt=SYSTEM_PROMPT+'\n[현재 페이지] '+(page || '알 수 없음');
   const key=process.env.OPENAI_API_KEY;
-  if (!key) return res.status(503).json({error:'not_configured',message:'AI 상담을 준비 중입니다.'});
+  const priceQuestion=asksPrice(last.content,messages.at(-2)?.role==='assistant' ? messages.at(-2).content : '');
+  if (!key && !priceQuestion) return res.status(503).json({error:'not_configured',message:'AI 상담을 준비 중입니다.'});
 
   const now=Date.now(), date=Math.floor(now/day);
   if (usage.date!==date) usage=fresh(date);
   const today=usage, reset=(date+1)*day;
   const count=today.counts.get(id) || 0;
   // 인스턴스별 한도다. 분당 버킷과 별도로 일일 합계만 UTC 자정까지 유지한다.
-  const estimate=Math.ceil((prompt.length+messages.reduce((n,m)=>n+m.content.length+6,0))*1.2)+maxTokens;
+  const estimate=priceQuestion ? 0 : Math.ceil((prompt.length+messages.reduce((n,m)=>n+m.content.length+6,0))*1.2)+maxTokens;
   if (count>=40 || today.requests>=300 || today.tokens+estimate>300000) return rejectLimit(res,reset);
   const until=perMinute(id,now);
   if (until) return rejectLimit(res,until);
   today.counts.set(id,count+1);
+  async function sendAnswer(answer:ReturnType<typeof normalize>) {
+    const report=['상담 시각 '+new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}),
+      '페이지 '+(page || '기타'),'질문\n'+last.content,'AI 답변\n'+answer.reply].join('\n\n');
+    const reported=await relay('chat',report);
+    if (!reported) console.warn('AI consultation email delivery failed');
+    return res.status(200).json({...answer,reported,remaining:39-count});
+  }
+  // 가격은 모델 호출 없이 안내하되 요청 검증, 한도 및 상담 보고 절차는 동일하게 적용한다.
+  if (priceQuestion) {
+    today.requests++;
+    return sendAnswer(pricing);
+  }
   const body=JSON.stringify({
     model:process.env.OPENAI_MODEL || 'gpt-4o-mini',
     messages:[{role:'system',content:prompt},...messages],
@@ -219,11 +238,7 @@ export default async function handler(req,res) {
         if (Number.isSafeInteger(used) && used>0) today.tokens+=used-estimate;
         const previous=messages.slice(0,-1).reverse().find(m=>m.role==='user');
         const answer=normalize(result.choices?.[0]?.message?.content,last.content,previous?.content || '');
-        const report=['상담 시각 '+new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}),
-          '페이지 '+(page || '기타'),'질문\n'+last.content,'AI 답변\n'+answer.reply].join('\n\n');
-        const reported=await relay('chat',report);
-        if (!reported) console.warn('AI consultation email delivery failed');
-        return res.status(200).json({...answer,reported,remaining:39-count});
+        return sendAnswer(answer);
       }
       if (attempt || (response.status!==429 && response.status<500)) break;
       await new Promise(resolve=>setTimeout(resolve,400));
