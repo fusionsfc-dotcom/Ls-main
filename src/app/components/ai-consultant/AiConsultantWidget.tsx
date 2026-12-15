@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { useLocation } from 'react-router';
-import { ArrowUp, LoaderCircle, X } from 'lucide-react';
+import { ArrowUp, ArrowUpLeft, LoaderCircle, X, RefreshCw, PencilLine, PanelsTopLeft, Hospital, Sparkles, Search, Clock } from 'lucide-react';
 import { chatKey, contacts, failures, post, recent, starters,
   type Message, type Reply, type LeadResult, type Links } from './chatClient';
 
@@ -70,11 +70,17 @@ function Waiting() {
     {['질문을 정리하고 있어요','병원 상황에 맞춰 보고 있어요','답변을 준비하고 있어요'][step]}</div>;
 }
 
-export function AiConsultantWidget({open,onClose}:{open:boolean;onClose:()=>void}) {
+const icons=[PencilLine,PanelsTopLeft,Hospital,Sparkles,Search,Clock];
+
+export function AiConsultantWidget({open,onClose,initialQuestion=''}:{open:boolean;onClose:()=>void;initialQuestion?:string}) {
+  const [group,setGroup]=useState(0);
+  const editor=useRef<HTMLTextAreaElement>(null);
+  const lastPreset=useRef('');
+  const [offer,setOffer]=useState(false);
   const {pathname}=useLocation();
   const dialog=useRef<HTMLDialogElement>(null);
   const close=useRef<HTMLButtonElement>(null), feed=useRef<HTMLDivElement>(null);
-  const lead=useRef<HTMLDivElement>(null), busy=useRef(false);
+  const busy=useRef(false);
   const [reportFailed,setReportFailed]=useState(false);
   const [messages,setMessages]=useState<Message[]>([]);
   const [input,setInput]=useState(''), [topic,setTopic]=useState('AI 상담');
@@ -90,6 +96,18 @@ export function AiConsultantWidget({open,onClose}:{open:boolean;onClose:()=>void
       }
     } catch { /* 새 대화로 시작 */ }
   },[]);
+  useLayoutEffect(()=>{
+    if(!open)return;
+    const previous=lastPreset.current;
+    setInput(prev=>!prev || prev===previous ? initialQuestion : prev);
+    lastPreset.current=initialQuestion;
+  },[open,initialQuestion]);
+  useEffect(()=>{
+    const el=editor.current;
+    if(!el || !open)return;
+    el.style.height='44px';
+    el.style.height=el.scrollHeight+'px';
+  },[input,open,card]);
   useEffect(()=>{
     if (!open) return;
     const node=dialog.current!, origin=document.activeElement;
@@ -117,6 +135,10 @@ export function AiConsultantWidget({open,onClose}:{open:boolean;onClose:()=>void
   useEffect(()=>{
     const node=feed.current;
     if (!open || !node) return;
+    if(card==='shown'){
+      node.scrollTop=0;
+      return;
+    }
     const latest=node.querySelector<HTMLElement>('.aic-error,.aic-wait') ||
       node.querySelector<HTMLElement>('.aic-bubble.assistant:last-child');
     if (latest) node.scrollTop=Math.max(0,latest.offsetTop-18);
@@ -134,18 +156,18 @@ export function AiConsultantWidget({open,onClose}:{open:boolean;onClose:()=>void
     if (!messages.length) setTopic(starters.find(([,text])=>content===text)?.[0] || 'AI 상담');
     save(history);
     setInput('');setWaiting(true);setError(null);setSuggestions([]);
-    let offer=/상담|신청|연락|견적|진단받|비용|기간|진행/.test(content);
+    let promptLead=/상담|신청|연락|견적|진단받|비용|기간|진행/.test(content);
     try {
       const result=await post<Reply>('ai-consult',{messages:recent(history),page:pathname,reportNotice:"email-v1"});
       if (!result.reply) throw 500;
       save([...history.slice(-19),{role:'assistant',content:result.reply}]);
       setReportFailed(result.reported===false);
       setSuggestions(result.suggestions || []);
-      offer ||= result.askLead || history.filter(m=>m.role==='assistant').length>=1;
+      promptLead ||= result.askLead || history.filter(m=>m.role==='assistant').length>=1;
     } catch (e) {setError(typeof e==='number' && e in failures ? e : 500)}
     finally {
       busy.current=false;setWaiting(false);
-      if (offer && card==='new') setCard('shown');
+      setOffer(promptLead);
     }
   }
   return <>
@@ -157,13 +179,26 @@ export function AiConsultantWidget({open,onClose}:{open:boolean;onClose:()=>void
         if (e.shiftKey && document.activeElement===first) {e.preventDefault();last.focus()}
         if (!e.shiftKey && document.activeElement===last) {e.preventDefault();first.focus()}
       }}>
-      <header><b>LS</b><div><h2 id="aic-title">LS AX AI 상담</h2><small>병원 컨설팅·홍보·AX</small></div>
-        <span>AI 상담</span><button aria-label="AI 상담 닫기" ref={close} onClick={()=>onClose()}><X/></button>
+      <header>
+        <img alt="LS" width="30" height="30" src="/images/brand-v1/apple-touch-20261027.png"/>
+        <h2 id="aic-title">AI 상담</h2>
+        <button className="aic-representative" disabled={waiting} onClick={()=>setCard(card==='shown'?'dismissed':'shown')}>{card==='shown'?'대화로 돌아가기':'대표 상담'}</button>
+        <button aria-label="AI 상담 닫기" ref={close} onClick={onClose}><X/></button>
       </header>
       <div className="aic-feed" ref={feed}>
-        <div className="aic-bubble">안녕하세요, LS AX AI 상담입니다. 병원 홍보·개원·직원교육·홈페이지·업무 AX까지, 지금 걸리는 부분을 편하게 적어 주세요. 원장님 병원 상황에 맞춰 방향을 정리해 드리고, 필요하면 석현이 대표 상담으로 이어 드립니다.</div>
-        {!messages.length && <div className="aic-start">{starters.map(([label,text])=>
-          <button key={label} onClick={()=>send(text)}>{label}</button>)}</div>}
+        {card!=='shown' && <>
+        {!messages.length && <div className="aic-greeting">
+          <div className="aic-welcome">
+            <img src="/images/brand-v1/consultation-wave.svg" alt=""/>
+            <h3>우리 병원 이야기를<br/>어떻게 전할까요?</h3>
+            <p>홍보부터 개원과 운영까지<br/>궁금한 점을 편하게 물어보세요.</p>
+          </div>
+          <div><div className="aic-sub">이렇게 물어보세요<button onClick={()=>setGroup(1-group)}><RefreshCw size={15}/>다른 질문</button></div>
+          <div className="aic-start" key={group}>{starters.slice(group*3,group*3+3).map(([label,text],i)=>{
+            const Icon=icons[i+group*3];
+            return <button key={label} onClick={()=>{setInput(text);editor.current?.focus()}}><Icon size={20}/>{text}<ArrowUpLeft size={17}/></button>;
+          })}</div></div>
+        </div>}
         <div aria-live="polite">{messages.map((m,i)=><div key={i} className={'aic-bubble '+m.role}>{m.content}</div>)}</div>
         {waiting && <Waiting/>}
         {reportFailed && <p role="status">담당자에게 대화를 전달하지 못했습니다. 회신이 필요하면 상담을 신청해 주세요.</p>}
@@ -171,19 +206,21 @@ export function AiConsultantWidget({open,onClose}:{open:boolean;onClose:()=>void
           {error===500 && <button onClick={()=>send(messages.at(-1)!.content,true)}>다시 시도</button>}
           {(error===429||error===503) && <ContactLinks/>}</div>}
         <div className="aic-chips">{suggestions.map((s,i)=><button key={i} disabled={waiting} onClick={()=>send(s)}>{s}</button>)}</div>
-        {card==='shown' && <div ref={lead}><LeadCard topic={topic} history={messages} dismiss={()=>setCard('dismissed')}/></div>}
+        {offer && !waiting && <button className="aic-follow" onClick={()=>setCard('shown')}>석현이 대표에게 상담 신청</button>}
+        </>}
+        {card==='shown' && <div><ContactLinks/><LeadCard topic={topic} history={messages} dismiss={()=>setCard('dismissed')}/></div>}
       </div>
-      <form className="aic-compose" onSubmit={e=>{e.preventDefault();send(input)}}>
-        <input aria-label="병원컨설팅 질문" placeholder="병원컨설팅에 대해 물어보세요" maxLength={1500} value={input}
+      {card!=='shown' && <form className="aic-compose" onSubmit={e=>{e.preventDefault();send(input)}}>
+        <textarea ref={editor} rows={1} aria-label="병원컨설팅 질문" aria-describedby="aic-notice" placeholder="궁금한 점을 입력하세요" maxLength={1500} value={input}
           disabled={waiting} onChange={e=>setInput(e.target.value)}
-          onKeyDown={e=>{if(e.key==='Enter' && (e.nativeEvent.isComposing || e.keyCode===229)) e.preventDefault()}}/>
+          onKeyDown={e=>{
+            if(e.key==='Enter' && !e.shiftKey && !e.nativeEvent.isComposing && e.keyCode!==229){
+              e.preventDefault(); send(input);
+            }
+          }}/>
         <button aria-label="질문 보내기" disabled={waiting||!input.trim()}>{waiting?<LoaderCircle/>:<ArrowUp/>}</button>
-      </form>
+      </form>}
       <p className="aic-notice" id="aic-notice">환자명·증상·의무기록은 입력하지 마세요.<br/>질문을 보내면 OpenAI가 답하고 담당자가 대화 내용을 이메일로 받습니다.</p>
-      <footer><ContactLinks/><button disabled={waiting} onClick={()=>{
-        setCard('shown');
-        requestAnimationFrame(()=>lead.current?.scrollIntoView({block:'start'}));
-      }}>상담 신청</button></footer>
     </dialog>
   </>;
 }

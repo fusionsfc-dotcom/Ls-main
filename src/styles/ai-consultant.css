@@ -114,3 +114,66 @@
   .aic-panel .aic-feed { min-height:155px; }
 }
 .aic-panel .aic-notice { margin:0; padding:4px 16px; color:var(--ls-muted); font-size:12px; line-height:1.5; }
+
+/* Conversational entry and handoff */
+.aic-panel{
+ --gap:24px; width:min(474px,100%);height:min(808px,100dvh - 48px);
+ border-radius:30px;box-shadow:0 18px 95px #19304133;
+ color:#12232f;font:400 16px/1.55 "Apple SD Gothic Neo",sans-serif;
+}
+.aic-panel::backdrop{background:#10294240;backdrop-filter:blur(3px)}
+.aic-panel header{background:white;color:inherit;border-bottom:1px solid #eaf0f3;
+ padding:10px 12px 10px var(--gap);gap:6px}
+.aic-panel header img{width:28px;clip-path:inset(3% 0 round 5px)}
+.aic-panel header h2{font-size:18px}
+.aic-panel .aic-representative,.aic-panel .aic-follow{
+ margin-left:auto;color:#125bda;border-radius:40px;padding:0 14px;font-size:14px;background:#edf5ff}
+.aic-panel .aic-feed{padding:8px var(--gap);background:white;overflow-x:hidden}
+.aic-greeting{display:flex;min-height:100%;flex-direction:column;justify-content:space-evenly;gap:16px}
+.aic-welcome{text-align:center}
+.aic-welcome img{width:calc(100% + 2 * var(--gap));max-width:none;margin:0 calc(-1 * var(--gap));height:clamp(92px,16dvh,160px);object-fit:contain}
+.aic-welcome h3{font-size:30px;font-weight:600;line-height:1.27;letter-spacing:-.05em}
+.aic-welcome p{font-size:15px;line-height:1.5;color:#526578;margin:12px 0 0}
+.aic-sub{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#4b6075;font-weight:600}
+.aic-sub button{gap:6px}
+.aic-panel .aic-start{grid-template-columns:1fr;gap:9px}
+.aic-panel .aic-start button{
+ display:flex;justify-content:flex-start;gap:12px;min-height:56px;font-size:16px;
+ border:0;background:#f4f7fb;color:inherit;border-radius:16px;padding:10px 13px;text-align:left;font-weight:500}
+.aic-panel .aic-start button:hover{background:#eaf2ff}
+.aic-start svg{color:#175cd7;flex:none}
+.aic-start button:nth-child(2) svg:first-child{color:#08786f}
+.aic-start button:nth-child(3) svg:first-child{color:#7656c8}
+.aic-start svg:last-child{margin-left:auto;color:#517099}
+.aic-panel .aic-compose{margin:10px calc(var(--gap) - 4px) 0;border-radius:25px;
+ padding:7px;align-items:flex-end;box-shadow:0 4px 22px #26416e0e;border:1.5px solid #89aeea}
+.aic-panel .aic-compose:focus-within{border-color:#125bda;box-shadow:0 0 0 3px #eaf2ff}
+.aic-panel .aic-compose textarea{border:0;background:white;resize:none;outline:none;
+ font:inherit;line-height:24px;padding:10px 4px 10px 9px;max-height:min(114px,20dvh)}
+.aic-panel .aic-compose button{background:#125bda;color:white}
+.aic-panel .aic-compose button:disabled{color:#536e8c;background:#e4ecf6;opacity:1}
+.aic-panel .aic-notice{color:#536478;font-size:13px;text-align:center;
+ padding:10px var(--gap) max(14px,env(safe-area-inset-bottom))}
+.aic-panel .aic-bubble{max-width:100%;border:0;padding:10px 0;line-height:1.62}
+.aic-panel .aic-bubble.user{background:#eaf2ff;color:inherit;max-width:87%;border-radius:21px 21px 5px 21px;padding:10px 16px}
+.aic-panel .aic-chips button{border-radius:30px;color:#1056bf;background:#eff5ff;border:0}
+.aic-panel .aic-lead{margin-top:12px;font-size:14px}
+@media(max-width:767px){
+ .aic-panel{--gap:20px;inset:0;width:100%;height:100dvh;border-radius:0}
+ .aic-panel header{padding-top:calc(10px + env(safe-area-inset-top))}
+}
+@media(max-width:370px),(max-height:720px){
+ .aic-panel{--gap:14px}
+ .aic-panel .aic-start button{font-size:14px;gap:7px;min-height:46px}
+ .aic-welcome h3{font-size:26px}
+ .aic-welcome img{height:74px}
+ .aic-panel .aic-notice{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .aic-panel[open]{animation:ax-rise .38s cubic-bezier(.17,.8,.3,1)}
+ .aic-panel[open] .aic-welcome img{animation:aic-wave 5s ease-in-out infinite alternate}
+ .aic-panel .aic-start button,.aic-bubble,.aic-panel .aic-lead{animation:ax-rise .36s ease-out backwards}
+ .aic-start button:nth-child(2){animation-delay:.055s}
+ .aic-start button:nth-child(3){animation-delay:.11s}
+}
+@keyframes aic-wave{from{transform:scale(.94) rotate(-2deg)}to{transform:scale(1.06) rotate(2deg)}}

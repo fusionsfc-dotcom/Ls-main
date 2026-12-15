@@ -1,0 +1,976 @@
+/* Same palette and typography in the full page, the menu and its detail sheets. */
+:root {
+  --ax-ink: #12232f;
+  --ax-body: #485c6b;
+  --ax-blue: #125bda;
+  --ax-ice: #edf5ff;
+  --ax-surface: #f0f6fb;
+  --ax-line: #d9e4ed;
+  --ax-font: 'Apple SD Gothic Neo', Pretendard, 'Noto Sans KR', sans-serif;
+  --ax-ease: cubic-bezier(0.18, 0.76, 0.18, 1);
+}
+:is(.med-site, .med-header, .ls-sheet, .med-footer, .med-mobile-tabbar, .fixed-inquiry) {
+  --ls-action: var(--ax-blue);
+  --ls-blue: var(--ax-blue);
+  --ls-violet: #104bb5;
+  --ls-ink: var(--ax-ink);
+  --ls-muted: var(--ax-body);
+  --ls-line: var(--ax-line);
+  --ls-wash: var(--ax-surface);
+  --ls-tint: var(--ax-ice);
+  --ls-radius: 40px;
+  --med-ink: var(--ax-ink);
+  --med-green: var(--ax-blue);
+  --med-muted: var(--ax-body);
+  --med-line: var(--ax-line);
+  --med-paper: var(--ax-surface);
+  font-family: var(--ax-font);
+  color: var(--ax-ink);
+  letter-spacing: -0.025em;
+}
+.med-site.offer {
+  --wash: var(--ax-surface);
+  --accent: var(--ax-blue);
+}
+.med-site :is(h1, h2, h3) {
+  letter-spacing: -0.045em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.med-site
+  :is(.med-section-heading, .med-project, .med-ax-case, .campaign-career, .offer-columns, .ax-hub-case)
+  :is(h2, h3) {
+  color: var(--ax-ink);
+  font-weight: 600;
+  line-height: 1.34;
+}
+.med-site .med-section-heading h2,
+.med-site .med-split > div > h2,
+.med-site .med-contact-band h2,
+.med-site .offer-columns h2,
+.med-site .offer-close h2 {
+  font-size: clamp(26px, 2.75vw, 42px);
+  letter-spacing: -0.05em;
+  line-height: 1.29;
+}
+.med-site :is(p, dd, li) {
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.med-site :is(.med-section-heading, .med-mapped-hero, .contact-form-layout, .patient-guide-entry) .med-lead,
+.med-site .offer-intro h1 + p {
+  font-weight: 400;
+  color: var(--ax-body);
+  font-size: clamp(16px, 1.33vw, 19px);
+  line-height: 1.65;
+  margin-top: 18px !important;
+}
+.med-site .med-section {
+  padding-block: clamp(54px, 6vw, 94px);
+}
+.med-site :is(.med-paper, .offer-example, .med-portfolio-section, .med-credentials, .offer-work, .ax-method) {
+  background: var(--ax-surface);
+}
+.med-site :is(.med-eyebrow, .med-section-heading .med-eyebrow),
+.med-site .offer-intro .med-eyebrow,
+.med-site .med-mapped-hero .med-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ax-blue);
+  letter-spacing: 0.01em;
+  margin: 0 0 16px !important;
+}
+.med-site .med-eyebrow > span,
+.med-site .offer-intro .med-eyebrow > span {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  margin-left: 4px;
+  border-radius: 50%;
+  background: var(--ax-blue);
+  box-shadow: 0 0 0 4px #e4f0ff;
+}
+
+/* Hero and the original PVM visual */
+.med-site .med-mapped-hero,
+.med-site .offer-hero,
+.med-site .med-insights-direct {
+  background: white;
+  color: var(--ax-ink);
+}
+.med-site .med-mapped-hero:before,
+.med-site .med-mapped-hero:after {
+  content: none;
+}
+.med-site .med-mapped-hero .pvm-network-stage {
+  left: auto;
+  right: max(4%, (100% - 1260px)/2);
+  top: 6%;
+  width: min(42%, 562px);
+  height: 88%;
+  background:
+    radial-gradient(ellipse at 86% 13%, #eafcfe, transparent 70%), linear-gradient(135deg, #e7f1ff, #d3e6ff);
+  opacity: 0.95;
+  border-radius: 34px;
+  overflow: hidden;
+  mix-blend-mode: normal;
+}
+.med-site .med-mapped-hero .pvm-network figcaption {
+  right: max(6%, (100% - 1180px)/2);
+  bottom: 10%;
+  border: 1px solid #fff9;
+  border-radius: 18px;
+  backdrop-filter: blur(18px);
+  background: #ffffffd9;
+  padding: 13px 19px;
+}
+.med-site .med-mapped-hero .pvm-network figcaption strong {
+  color: var(--ax-blue);
+}
+.med-site .med-mapped-hero .med-wrap > * {
+  max-width: 52%;
+}
+.med-site .med-mapped-hero .med-lead {
+  max-width: min(50%, 640px);
+}
+.med-site .med-mapped-hero,
+.med-site .offer-hero .med-wrap {
+  padding-block: clamp(54px, 5.6vw, 96px);
+}
+.med-site .med-mapped-hero h1,
+.ls-sheet-body .med-site .med-page-hero h1,
+.med-site .offer-intro h1,
+.med-site .med-insights-direct h1,
+.med-site .contact-form-layout h1,
+.med-site .patient-guide-entry h1 {
+  font-size: clamp(32px, 3.45vw, 54px);
+  font-weight: 600;
+  line-height: 1.23;
+  letter-spacing: -0.054em;
+  color: var(--ax-ink);
+  text-shadow: none;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+.med-site :is(.med-mapped-hero, .offer-intro, .med-insights-direct) h1 > span {
+  color: var(--ax-blue);
+  font-weight: inherit;
+}
+.med-site .med-mapped-technology h1 span {
+  display: inline-block;
+}
+.med-site .med-mapped-hero .med-actions {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.med-site .med-actions .med-button {
+  width: auto;
+  min-width: 0;
+}
+.med-site .med-button,
+.med-site .med-button.med-button-secondary,
+.med-site .offer-estimate,
+.med-site .offer-jump,
+.ls-sheet .ls-sheet-cta > a,
+.med-header.med-mobile-menu .med-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  min-height: 48px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  box-shadow: none;
+  transition:
+    background 0.25s,
+    transform 0.25s,
+    color 0.25s;
+  gap: 8px;
+}
+.med-site .med-button,
+.med-site .offer-estimate,
+.med-site .med-button.med-button-secondary {
+  padding: 11px 20px;
+}
+.med-site .med-button.med-button-secondary,
+.med-site .offer-estimate {
+  background: white;
+  color: var(--ax-blue);
+  border: 1px solid #c9d4dd;
+}
+.med-site .offer-jump,
+.med-site .med-text-link {
+  color: var(--ax-blue);
+  font-weight: 500;
+  min-height: 44px;
+}
+.med-site :is(.med-text-link, .med-button, .offer-case, .offer-estimate, .offer-jump) svg {
+  transition: transform 0.32s var(--ax-ease);
+}
+.med-site .med-text-link:hover svg {
+  transform: translateX(4px);
+}
+.med-site :is(.offer-estimate, .offer-case, .med-button):hover svg {
+  transform: translate(2px, -2px);
+}
+.med-site :is(.med-button, .offer-estimate):active {
+  transform: scale(0.97);
+}
+.med-site :is(.offer-close, .med-contact-band) {
+  background: #e4f3ff;
+  color: var(--ax-ink);
+}
+.med-site .med-contact-band .med-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+  text-align: center;
+}
+.med-site .med-contact-band .med-eyebrow {
+  justify-content: center;
+}
+.med-site .med-contact-band h2 {
+  color: var(--ax-ink);
+}
+.med-site .med-contact-band p:not(.med-eyebrow) {
+  color: var(--ax-body);
+  font-size: 16px;
+  line-height: 1.65;
+  margin-inline: auto;
+  max-width: 620px;
+}
+.med-site :is(.med-filters, .offer-choices, .med-pagination) button {
+  min-height: 44px;
+  border-radius: 30px;
+  font-weight: 500;
+  padding-inline: 15px;
+  border: 1px solid var(--ax-line);
+  color: #344e63;
+  background: white;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.med-site :is(.med-filters, .offer-choices) button[aria-pressed='true'],
+.med-site .med-pagination button[aria-current='page'] {
+  background: var(--ax-blue);
+  border-radius: 30px;
+  color: white;
+  box-shadow: none;
+}
+.med-site :is(.med-pill, .med-mini-tags span, .ax-screen-badge, .ax-hub-status, .demo-label, .scene-role) {
+  color: #1355bd;
+  background: var(--ax-ice);
+  border: 0;
+  border-radius: 30px;
+  font-weight: 500;
+  line-height: 1.55;
+  padding: 5px 12px;
+}
+.med-site .med-faq summary {
+  font-weight: 500;
+  color: var(--ax-ink);
+  font-size: clamp(17px, 1.42vw, 22px);
+}
+.med-site .med-faq details[open] summary,
+.med-site .med-faq svg {
+  color: var(--ax-blue);
+}
+.med-site
+  :is(
+    .med-report-card,
+    .med-inline-banner,
+    .med-project,
+    .ax-hub-case,
+    .med-service-detail,
+    .med-ax-case,
+    .campaign-periods article,
+    .med-faq details
+  ) {
+  border-color: var(--ax-line);
+}
+.med-site
+  :is(
+    .med-project,
+    .med-service-photo,
+    .ed-screen,
+    .ed-hospital-photo,
+    .offer-sample,
+    .inquiry-scenes li,
+    .med-portrait,
+    .hospital-career-photo,
+    .consulting-output,
+    .med-stats > div,
+    .med-contact-card,
+    .offer-case
+  ) {
+  border-radius: 24px;
+  box-shadow: none;
+  overflow: hidden;
+}
+.med-site .med-project {
+  background: white;
+  border: 0;
+}
+.med-site .med-project-content {
+  padding: 24px;
+}
+.med-site .med-project .med-project-content h2,
+.med-site .offer-case strong,
+.med-site .med-report-card h3,
+.med-site .ax-hub-case h3,
+.med-site .campaign-periods h3,
+.med-site .offer-work h3 {
+  font-size: clamp(20px, 1.6vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.38;
+  color: #334456;
+}
+.med-site .med-project .med-project-image {
+  border: 0;
+  overflow: hidden;
+}
+.med-site .offer-work img,
+.med-site .med-service-photo img,
+.med-site .hospital-career-photo img {
+  border-radius: 22px;
+}
+.med-site .consultant-experience dd,
+.med-site .med-credentials .med-stats > div:nth-child(n) .med-stat-value,
+.med-site .work-record dt,
+.med-site .campaign-role,
+.med-site .med-caption,
+.med-site .med-number,
+.med-site .med-ax-nav a[aria-current='page'] {
+  color: var(--ax-blue);
+}
+.med-site .med-credentials .med-stats > div:nth-child(n) {
+  border-radius: 20px;
+}
+.med-site .med-credentials .med-stats h3 {
+  font-weight: 500;
+}
+.med-site .med-credentials .med-stats .med-stat-value {
+  font-weight: 600;
+}
+.med-site .campaign-periods article:before {
+  background: var(--ax-blue);
+}
+.med-site .offer-case {
+  background: var(--ax-surface);
+  border-radius: 28px;
+}
+.med-site .offer-case > div {
+  padding: 20px 24px;
+}
+.med-site .offer-case img {
+  transition: transform 0.62s var(--ax-ease);
+}
+.med-site .offer-case:hover img {
+  transform: scale(1.035);
+}
+.med-site .offer-cost {
+  background: var(--ax-surface);
+  border: none;
+  padding: 16px 20px;
+  border-radius: 19px;
+}
+.med-site .offer-cost h2 {
+  font-weight: 600;
+}
+.med-site .offer-sample h3 {
+  color: var(--ax-ink);
+  background: white;
+  font-weight: 600;
+}
+.med-site .offer-sample h3 span,
+.med-site .offer-sample blockquote strong,
+.med-site .offer-sample dt,
+.med-site .offer-steps span {
+  color: var(--ax-blue);
+}
+.med-site .offer-sample blockquote {
+  background: var(--ax-ice);
+  color: var(--ax-body);
+}
+.med-site .clinic-projects {
+  gap: 16px;
+}
+.med-site .clinic-projects a {
+  background: var(--ax-surface);
+  border-radius: 22px;
+  border: 0;
+  padding: 24px;
+  transition:
+    background 0.32s,
+    transform 0.32s;
+}
+.med-site .clinic-projects a:hover {
+  background: #e1efff;
+  transform: translateY(-3px);
+}
+.med-site .clinic-projects a h3 {
+  font-weight: 500;
+  color: var(--ax-ink);
+  font-size: clamp(19px, 1.55vw, 24px);
+}
+.med-site .inquiry-scenes li {
+  background: var(--ax-surface);
+  border-color: transparent;
+  overflow: visible;
+}
+.med-site .med-ax-nav a,
+.med-site .ax-hub-jumps a,
+.med-site .med-anchor-nav a {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.med-site .med-ax-nav a[aria-current='page'] {
+  border-color: var(--ax-blue);
+}
+.med-site .ls-request :is(input:not([type='checkbox']), textarea, select) {
+  border-radius: 14px;
+  border: 1px solid #b8cfdf;
+  color: var(--ax-ink);
+}
+.med-site .ls-request label {
+  font-weight: 500;
+}
+.med-site :is(a, button, input, textarea, select, summary):focus-visible,
+.ls-sheet :is(a, button):focus-visible {
+  outline: 3px solid #1766dc;
+  outline-offset: 2px;
+}
+
+/* Shared navigation and bottom sheets */
+.med-header .med-desktop-nav a,
+.med-header .med-happylife-link {
+  font-weight: 500;
+  color: var(--ax-ink);
+}
+.med-header .med-header-inner .direct-contact .header-ai,
+.fixed-inquiry .direct-contact .header-ai {
+  color: #114fc0;
+  background: var(--ax-ice);
+  border-radius: 32px;
+  box-shadow: none;
+  font-weight: 600;
+}
+.med-header .med-header-inner .direct-contact a,
+.med-header.med-mobile-menu .direct-contact :is(a, button),
+.fixed-inquiry .direct-contact a,
+.ls-sheet .direct-contact :is(a, button) {
+  border-radius: 30px;
+  color: #125bda;
+  background: white;
+  border: 1px solid #cbdce8;
+}
+.med-header.med-mobile-menu {
+  background: white;
+  padding: 20px max(20px, calc((100vw - 680px) / 2)) 36px;
+}
+.med-header.med-mobile-menu nav {
+  border: 0;
+  margin: 22px 0;
+}
+.med-header.med-mobile-menu nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #334456;
+  letter-spacing: -0.035em;
+  border: 0;
+  border-bottom: 1px solid var(--ax-line);
+  padding: 15px 4px;
+  min-height: 56px;
+  font-size: 19px;
+  font-weight: 500;
+}
+.med-header.med-mobile-menu nav a svg {
+  color: #668098;
+}
+.med-header.med-mobile-menu nav a:is(:hover, [aria-current='page']) {
+  color: var(--ax-blue);
+}
+.med-header.med-mobile-menu .med-menu-button,
+.ls-sheet .ls-sheet-bar button {
+  color: var(--ax-ink);
+  background: var(--ax-surface);
+  border-radius: 50%;
+  border: 0;
+}
+.med-header.med-mobile-menu .med-button {
+  background: var(--ax-blue);
+  color: white;
+}
+.ls-scroll-progress {
+  background: #125bda;
+}
+.ls-sheet {
+  border-radius: 30px 30px 0 0;
+}
+.ls-sheet::backdrop {
+  background: #10294259;
+  backdrop-filter: blur(5px);
+}
+.ls-sheet .ls-sheet-bar {
+  border-color: var(--ax-line);
+}
+.ls-sheet .ls-sheet-bar h2 {
+  color: #334456;
+  font-weight: 500;
+}
+.ls-sheet .ls-sheet-cta {
+  border-color: var(--ax-line);
+  background: #fffffff2;
+  box-shadow: none;
+}
+.ls-sheet .ls-sheet-cta > a:last-child {
+  background: var(--ax-blue);
+  border: 0;
+}
+.ls-sheet .ls-sheet-cta p {
+  font-weight: 400;
+  color: var(--ax-body);
+}
+@media (max-width: 1100px) {
+  .med-site .med-mapped-hero .med-wrap > * {
+    max-width: 55%;
+  }
+  .med-site .med-mapped-hero .pvm-network-stage {
+    width: 38%;
+  }
+  .med-site .med-mapped-hero .med-actions {
+    gap: 8px;
+  }
+  .med-site .med-mapped-hero .med-button {
+    font-size: 15px;
+    padding-inline: 15px;
+  }
+}
+@media (max-width: 850px) {
+  .med-site .med-mapped-hero .med-wrap > * {
+    max-width: 100%;
+  }
+  .med-site .med-mapped-hero .pvm-network-stage {
+    opacity: 0.23;
+    width: 100%;
+    inset: 0;
+    border-radius: 0;
+    height: 100%;
+    mask-image: linear-gradient(135deg, transparent 20%, #000 100%);
+  }
+  .med-site .med-mapped-hero .pvm-network figcaption {
+    display: none;
+  }
+  .med-site .offer-hero .med-wrap,
+  .med-site .med-mapped-hero,
+  .med-site .med-insights-direct,
+  .med-site .contact-form-layout {
+    padding-block: 40px;
+  }
+  .med-site .med-mapped-hero h1,
+  .ls-sheet-body .med-site .med-page-hero h1,
+  .med-site .offer-intro h1,
+  .med-site .med-insights-direct h1,
+  .med-site .contact-form-layout h1,
+  .med-site .patient-guide-entry h1 {
+    font-size: clamp(24px, 7.6vw, 40px);
+    line-height: 1.28;
+  }
+  .med-site .offer-hero .med-wrap {
+    gap: 26px;
+  }
+  .med-site .offer-hero .offer-case {
+    display: block;
+    background: white;
+    border-radius: 0;
+  }
+  .med-site .offer-case img {
+    height: auto;
+    aspect-ratio: 1.86;
+    border-radius: 22px;
+  }
+  .med-site .offer-case > div {
+    padding: 14px 0 0;
+  }
+  .med-site .offer-case strong {
+    margin-top: 4px;
+  }
+  .med-site .offer-cost {
+    padding: 13px 16px;
+  }
+  .med-site .offer-intro .med-actions {
+    gap: 8px 10px;
+  }
+  .med-site .offer-jump {
+    order: 3;
+  }
+  .med-site .offer-intro :is(.med-button, .offer-estimate) {
+    padding: 10px 14px;
+    font-size: 15px;
+    gap: 5px;
+  }
+  .med-site .offer-choices button {
+    font-size: 14px;
+    padding-inline: 7px;
+    white-space: normal;
+  }
+  .med-site .med-project-content {
+    padding: 21px 19px;
+  }
+  .med-site .med-contact-band {
+    padding: 56px 0;
+  }
+  .med-site .med-ax-nav {
+    gap: 6px;
+  }
+  .med-site .med-ax-nav a {
+    font-size: 14px;
+  }
+  .med-site .med-ax-nav a svg {
+    width: 14px;
+  }
+  .med-site .med-filters {
+    gap: 7px;
+  }
+  .med-site .med-filters button {
+    font-size: 14px;
+    padding: 9px 13px;
+  }
+  .med-site .clinic-projects {
+    gap: 12px;
+  }
+  .med-site .clinic-projects a {
+    padding: 18px 20px;
+    border-radius: 18px;
+  }
+  .med-site .med-contact-band .med-wrap {
+    gap: 18px;
+  }
+  .med-site .med-mapped-hero .med-actions {
+    gap: 10px;
+  }
+  .med-site .med-mapped-hero .med-actions .med-button {
+    font-size: 15px;
+    padding: 10px 13px;
+    gap: 5px;
+  }
+  .ls-sheet .ls-sheet-cta > a {
+    min-height: 46px;
+    font-size: clamp(13px, 3.8vw, 16px);
+    padding-inline: 6px;
+    gap: 5px;
+  }
+}
+@media (max-width: 375px) {
+  .med-site .med-mapped-hero .med-actions .med-button {
+    font-size: 14px;
+    padding: 9px;
+  }
+  .med-site .offer-intro :is(.med-button, .offer-estimate) {
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+  .med-site .med-ax-nav a {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .med-header.med-mobile-menu nav a {
+    animation: ax-rise 0.13s var(--ax-ease) backwards;
+  }
+  .med-header.med-mobile-menu nav a:nth-child(2) {
+    animation-delay: 130ms;
+  }
+  .med-header.med-mobile-menu nav a:nth-child(3) {
+    animation-delay: 260ms;
+  }
+  .med-header.med-mobile-menu nav a:nth-child(4) {
+    animation-delay: 390ms;
+  }
+  .med-header.med-mobile-menu nav a:nth-child(5) {
+    animation-delay: 520ms;
+  }
+  .med-header.med-mobile-menu nav a:nth-child(6) {
+    animation-delay: 650ms;
+  }
+  .med-header.med-mobile-menu nav a:nth-child(7) {
+    animation-delay: 780ms;
+  }
+  .med-site details[open] > :not(summary) {
+    animation: ax-rise 0.4s var(--ax-ease);
+  }
+}
+
+/* Scene overlays never receive a pointer event or participate in layout. */
+.ax-home :is(.intro h1, h2, .project b, .blue, .all-work, #founder > .link, .intro .pill, #diagnosis .pill),
+.med-site .med-section-heading h2,
+.med-site
+  :is(
+    .med-mapped-hero h1,
+    .offer-intro h1,
+    .med-service-photo,
+    .hospital-career-photo,
+    .ed-hospital-photo,
+    .med-project-image
+  ) {
+  position: relative;
+}
+.ax-home .project b {
+  width: fit-content;
+  max-width: 100%;
+}
+.ax-home .film-frame :is(.ax-selection, .ax-click, .ax-pointer) {
+  z-index: 6;
+}
+.ax-home .founder-photo .ax-selection {
+  border-radius: 50% 50% 28px 28px;
+}
+.ax-home .project small {
+  display: block;
+}
+@media (prefers-reduced-motion: reduce), print {
+  .ax-effect {
+    display: none !important;
+  }
+}
+
+.ax-home .ax-photo-stage {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border-radius: 24px;
+}
+.ax-home .ax-photo-stage small,
+.ax-home .art .round {
+  z-index: 1;
+}
+.med-site .offer-case > .offer-photo {
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+.med-site .ax-hub-status {
+  width: fit-content;
+}
+.med-site .med-ax-nav a {
+  border-right: 0;
+}
+.ls-sheet .direct-contact :is(a, button),
+.med-header.med-mobile-menu .direct-contact :is(a, button),
+.med-site .contact-form-layout .direct-contact :is(a, button) {
+  flex-direction: row;
+  gap: 6px;
+  min-height: 46px;
+  padding-inline: 12px;
+  font-family: var(--ax-font);
+  font-weight: 500;
+  font-size: 14px;
+  border-radius: 30px;
+  background: #edf5ff;
+  color: var(--ax-blue);
+  border: 0;
+}
+.ls-sheet .direct-contact svg,
+.med-header.med-mobile-menu .direct-contact svg {
+  width: 15px;
+}
+@media (max-width: 767px) {
+  .ls-sheet .ls-sheet-cta {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 7px;
+  }
+  .ls-sheet .ls-sheet-cta .direct-contact a {
+    padding-inline: 10px;
+  }
+  .med-site .med-mapped-hero .med-actions:has(.med-button-secondary) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .med-site .med-mapped-hero .med-actions .med-button {
+    height: 100%;
+    font-size: clamp(13px, 3.85vw, 16px);
+    padding: 10px 4px;
+  }
+  .med-site .med-mapped-hero .med-actions .med-button svg {
+    width: 16px;
+    flex: none;
+  }
+  .med-site .med-mapped-technology h1 {
+    text-wrap: pretty;
+  }
+  .med-site .med-mapped-technology h1 > span {
+    display: block;
+  }
+  .med-site .offer-case > .offer-photo {
+    border-radius: 22px;
+  }
+}
+@media (max-width: 374px) {
+  .ls-sheet .ls-sheet-cta {
+    padding-inline: 8px;
+  }
+  .ls-sheet .ls-sheet-cta .direct-contact :is(a, a span) {
+    font-size: 13px;
+    gap: 3px;
+  }
+  .ls-sheet .ls-sheet-cta .direct-contact a {
+    padding-inline: 7px;
+  }
+  .ls-sheet .ls-sheet-cta > a:last-child {
+    gap: 2px;
+    font-size: 13px;
+  }
+  .ls-sheet .ls-sheet-cta > a:last-child svg {
+    width: 14px;
+  }
+}
+@media (max-width: 350px) {
+  .med-header .med-header-inner {
+    width: calc(100% - 20px);
+    gap: 4px;
+  }
+  .med-header .med-header-inner .ax-brand {
+    --mark: 34px;
+    gap: 4px;
+  }
+  .med-header .med-header-inner .direct-contact {
+    gap: 3px;
+  }
+  .med-header .med-header-inner .direct-contact :is(a, button) {
+    padding-inline: 6px;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ax-home .art.app:hover img:first-of-type {
+    transform: translate3d(-2%, -4%, 0) rotate(-2deg);
+  }
+  .ax-home .art.app:hover img:nth-of-type(2) {
+    transform: translate3d(4%, -5%, 0) rotate(3deg);
+  }
+}
+
+.med-site :is(.med-mapped-hero, .offer-intro) .med-button {
+  position: relative;
+  overflow: visible;
+}
+
+.ax-home .panel {
+  overflow-x: clip;
+}
+
+/* One floating glass surface, kept above the device's home indicator. */
+@media (max-width: 767px) {
+  .med-mobile-tabbar {
+    font-family: var(--ax-font);
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    width: min(calc(100% - 20px), 500px);
+    border: 1px solid #ffffffbd;
+    border-radius: 25px;
+    background: #e8f1ff;
+    box-shadow:
+      inset 0 2px 1px #ffffffb3,
+      inset 0 -1px 2px #bedcff85,
+      0 1px 1px #17345416,
+      0 6px 24px #0d326222,
+      0 0 0 1px #25497614;
+  }
+  .med-mobile-tabbar:before {
+    background:
+      linear-gradient(160deg, #ffffff91, transparent 32%), linear-gradient(350deg, #bdeaff3d, transparent 49%);
+  }
+  .med-mobile-tabbar :is(a, button) {
+    color: #0b2446;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    min-height: 56px;
+    gap: 5px;
+    text-shadow: 0 1px 2px #ffffffad;
+  }
+  .med-mobile-tabbar :is(a[aria-current='page'], button[data-current], button[aria-expanded='true']) {
+    background: linear-gradient(135deg, #ffffffd6, #f7fcff99);
+    color: #0a46ad;
+    text-shadow: none;
+    box-shadow:
+      0 2px 8px #24426412,
+      inset 0 0 0 1px #ffffffbd;
+  }
+  .med-mobile-tabbar :is(a[aria-current='page'], button[data-current]) svg {
+    color: currentColor;
+  }
+  .med-mobile-tabbar :is(a, button):active {
+    background: #ffffffb5;
+  }
+  .med-mobile-tabbar :is(a, button):focus-visible {
+    outline: 2px solid var(--ax-blue);
+    outline-offset: -2px;
+  }
+  .med-mobile-tabbar svg {
+    width: 22px;
+    height: 22px;
+  }
+  .med-mobile-tabbar :is(a, button):active svg {
+    transform: scale(0.9);
+  }
+  .med-mobile-tabbar :is(a, button) svg {
+    transition: transform 0.25s var(--ax-ease);
+  }
+  .ax-home :is(a, button) {
+    scroll-margin-block: 82px calc(94px + env(safe-area-inset-bottom));
+  }
+  .ax-home #diagnosis {
+    padding-bottom: 72px;
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .med-mobile-tabbar {
+      background: linear-gradient(
+        112deg,
+        rgba(235, 246, 255, 0.54),
+        rgba(230, 240, 255, 0.39) 47%,
+        rgba(215, 229, 255, 0.5)
+      );
+      -webkit-backdrop-filter: blur(18px) saturate(155%) contrast(0.7) brightness(1.22);
+      backdrop-filter: blur(18px) saturate(155%) contrast(0.7) brightness(1.22);
+    }
+  }
+}
+@media (max-width: 767px) and (max-height: 791px) and (orientation: portrait) {
+  .ax-home .hero {
+    padding-top: 16px;
+    gap: 18px;
+  }
+  .ax-home .intro h1 {
+    font-size: clamp(29px, 8.7vw, 38px);
+  }
+  .ax-home .intro p {
+    font-size: 15px;
+    margin-block: 10px 15px;
+  }
+  .ax-home .film {
+    aspect-ratio: auto;
+    height: clamp(192px, calc(100svh - 385px - env(safe-area-inset-bottom)), 315px);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .med-mobile-tabbar {
+    background: white;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .med-mobile-tabbar:before {
+    display: none;
+  }
+}

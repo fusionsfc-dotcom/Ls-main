@@ -1,9 +1,40 @@
+import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { Inquiry } from '../components/Inquiry';
 import { DirectContact } from '../components/DirectContact';
 import { Eyebrow, MedicalSEO } from '../components/medical/MedicalUI';
 import { topics } from '../../inquiry';
 import { brand } from '../data/medicalPositioning';
+
+function DiagnosisDraft() {
+  const [hospital,setHospital]=useState('');
+  const [notice,setNotice]=useState('');
+  const name=hospital.trim();
+  const text=name+' 무료 온라인 진단을 요청합니다. 검색 결과와 홈페이지에서 문의나 예약이 어려운 부분을 알려주세요.';
+  async function copy(){
+    try {
+      await navigator.clipboard.writeText(text);
+      setNotice('문의 내용을 복사했습니다. 문자나 메일에 붙여 넣어 보내세요.');
+    } catch {
+      setNotice('아래 문구를 선택해 복사해 주세요.');
+    }
+  }
+  return <div className="ax-draft">
+    <h2>병원명으로 간편 문의</h2>
+    <p>문자나 메일 앱에서 내용을 확인하고 직접 보내 주세요. 환자명·증상·의무기록은 입력하지 마세요.</p>
+    <label>병원명<input maxLength={80} autoComplete="organization" value={hospital}
+      onChange={e=>{setHospital(e.target.value);setNotice('')}} placeholder="예) 우리의원"/></label>
+    {name && <>
+      <p className="ax-draft-preview">{text}</p>
+      <div>
+        <a href={brand.dial.replace('tel:','sms:')+'?body='+encodeURIComponent(text)}>문자 앱 열기</a>
+        <a href={'mailto:'+brand.email+'?subject='+encodeURIComponent('무료 온라인 진단 문의')+'&body='+encodeURIComponent(text)}>메일 앱 열기</a>
+        <button type="button" onClick={copy}>내용 복사</button>
+      </div>
+      <p role="status">{notice}</p>
+    </>}
+  </div>;
+}
 
 export function Contact() {
   const [params] = useSearchParams();
@@ -19,11 +50,16 @@ export function Contact() {
       <div>
         <Eyebrow>LS AX 컨설팅</Eyebrow>
         <h1>{topic === 'free-diagnosis' ? '무료 온라인 진단표 신청' : '병의원 컨설팅 문의'}</h1>
-        <p className="med-lead">확인 후 연락드리겠습니다.</p>
+        <p className="med-lead">{topic==='free-diagnosis'?'공개된 검색 결과와 홈페이지를 살펴보고 먼저 고칠 한 가지를 알려드립니다.':'확인 후 연락드리겠습니다.'}</p>
         <DirectContact/>
         <a className="med-text-link" href={'mailto:'+brand.email}>{brand.email}</a>
       </div>
-      <Inquiry key={topic+preset} preset={preset} initial={topic} fixed={topic === 'free-diagnosis'}/>
+      {topic==='free-diagnosis' ? <div>
+        <DiagnosisDraft/>
+        <details className="ax-detailed"><summary>온라인 신청서로 회신 요청하기</summary>
+          <Inquiry initial={topic} fixed/>
+        </details>
+      </div> : <Inquiry key={topic+preset} preset={preset} initial={topic}/>}
     </section>
     <section className="med-section med-paper">
       <div className="med-wrap med-inline-banner">

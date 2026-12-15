@@ -1,3 +1,4 @@
+import { observeReveals } from './experience/scrollReveal';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type MouseEvent } from 'react';
 import { BrowserRouter, MemoryRouter, useLocation, useNavigate } from 'react-router';
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
@@ -102,6 +103,10 @@ function SheetPage({children,active,entry,open}:{
   const current = new URL(pathname+location.search+hash, window.location.origin);
   const [cta, hint] = offers[entry.topic];
   const standalone = pathname.endsWith('.html');
+  const {paused} = useExperience();
+  useEffect(()=>{
+    if(active && !paused && !standalone && body.current) return observeReveals(body.current);
+  },[active,paused,standalone]);
   const contact = pathname === '/contact';
   const patient = pathname === '/patients';
   // The parent opens the dialog in a layout effect. Measure anchors after it has a layout.

@@ -1,22 +1,31 @@
+import { useConsult } from './ConsultContext';
+import { brand } from '../data/medicalPositioning';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import { Menu, X, ArrowUpRight, HeartPulse, FolderOpen, Megaphone, PanelsTopLeft } from 'lucide-react';
+import { Sparkles, Phone, Menu, X, ArrowUpRight, HeartPulse, FolderOpen, Megaphone, PanelsTopLeft } from 'lucide-react';
 import { DirectContact } from './DirectContact';
 import { mainNavigation } from '../data/siteNavigation';
 const AiConsultantWidget = lazy(() => import('./ai-consultant/AiConsultantWidget').then(m => ({ default: m.AiConsultantWidget })));
 export function BrandLogo({ onClick, lazy }: { onClick?: () => void; lazy?:boolean } = {}) {
-  return <Link to="/" className="med-logo" aria-label="LS AX 컨설팅 홈" onClick={onClick}><span className="med-logo-mark med-logo-image"><img loading={lazy ? "lazy" : "eager"} src="/images/brand-v1/ls-user-logo-20261027.png" width="527" height="478" alt="" aria-hidden="true" /></span><span className="med-logo-text"><strong>LS AX 컨설팅</strong><small aria-hidden="true">HEALTHCARE CONSULTING & AX</small></span></Link>;
+  return <Link to="/" className="med-logo ax-brand" aria-label="LS AX 컨설팅 홈" onClick={onClick}>
+    <img src="/images/brand-v1/apple-touch-20261027.png" loading={lazy?'lazy':'eager'} alt="" width="40" height="40"/>
+    <span className="wordmark"><span>LS AX</span><span>컨설팅</span></span>
+  </Link>;
 }
 export function Header() {
   const location = useLocation();
   const patientGuide = location.pathname === '/patients';
-  const [consultOpen, setConsultOpen] = useState(false);
+  const home=location.pathname==='/';
+  const {open:consultOpen, ask, question, close:closeConsult}=useConsult();
   const canConsult = !patientGuide && !location.pathname.startsWith('/admin');
-  const startConsult = canConsult ? () => setConsultOpen(true) : undefined;
-  useEffect(() => setConsultOpen(false), [location.pathname]);
+  const startConsult = canConsult ? () => ask() : undefined;
+  useEffect(() => closeConsult(), [location.pathname]);
   const [open, setOpen] = useState(false);
-  const trigger = useRef<HTMLButtonElement>(null);
-  const mobileTrigger = useRef<HTMLButtonElement>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
+  const showMenu = (event:React.MouseEvent<HTMLButtonElement>)=>{
+    opener.current=event.currentTarget;
+    setOpen(true);
+  };
   const dialog = useRef<HTMLDivElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   const active = (path: string) => {
@@ -55,7 +64,7 @@ export function Header() {
       document.body.style.overflow = overflow;
       document.removeEventListener('keydown', key);
       window.removeEventListener('resize', resize);
-      (window.innerWidth <= 767 ? mobileTrigger : trigger).current?.focus({preventScroll:true});
+      opener.current?.focus({preventScroll:true});
     };
   }, [open]);
   const shortcuts = [
@@ -69,34 +78,44 @@ export function Header() {
   ));
   return <>
     <a className="med-skip" href="#main-content">본문으로 바로가기</a>
-    <header className="med-header">
+    {home ? <header className="ax-header ax-home">
+      <div className="wrap row">
+        <BrandLogo />
+        <nav aria-label="주 메뉴"><a href="#services">서비스</a><a href="#work">프로젝트</a><Link to="/insights">인사이트</Link><a href="#about">대표 소개</a></nav>
+        <div className="actions">
+          <a className="phone" href={brand.dial} aria-label={'전화 문의 '+brand.phone}><Phone/>{brand.phone}</a>
+          <button className="pill" aria-haspopup="dialog" onClick={startConsult}><Sparkles/>AI 상담</button>
+          <button className="small" aria-label="상단 메뉴 열기" aria-expanded={open} aria-controls="mobile-navigation" onClick={showMenu}><Menu/></button>
+        </div>
+      </div>
+    </header> : <header className="med-header">
       <div className="med-wrap med-header-inner">
         <BrandLogo />
         <nav className="med-desktop-nav" aria-label="주 메뉴">{menuLinks}</nav>
         <a className="med-happylife-link patient-home-link" href="https://happylifecare.kr/" target="_blank" rel="noopener noreferrer" aria-label="해피라이프케어 새 창에서 열기"><span>해피라이프케어</span><ArrowUpRight size={14} aria-hidden="true"/></a>
         <DirectContact onConsult={startConsult} label={patientGuide ? '컨설팅 문의' : '전화 문의'} />
-        <button ref={trigger} className="med-menu-button" aria-label="메뉴 열기" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(true)}><Menu size={25} /></button>
+        <button className="med-menu-button" aria-label="메뉴 열기" aria-expanded={open} aria-controls="mobile-navigation" onClick={showMenu}><Menu size={25} /></button>
       </div>
-    </header>
-    {!open && !location.pathname.startsWith('/admin') && <div className="fixed-inquiry">
+    </header>}
+    {!home && !open && !location.pathname.startsWith('/admin') && <div className="fixed-inquiry">
       <DirectContact onConsult={startConsult} label={patientGuide ? '컨설팅 문의' : '전화 문의'} />
     </div>}
     {canConsult && <Suspense fallback={null}>
-      <AiConsultantWidget open={consultOpen} onClose={() => setConsultOpen(false)} />
+      <AiConsultantWidget open={consultOpen} initialQuestion={question} onClose={closeConsult} />
     </Suspense>}
-    <nav className="med-mobile-tabbar" aria-label="모바일 주 메뉴">
+    {!location.pathname.startsWith('/admin') && <nav className="med-mobile-tabbar" aria-label="모바일 주 메뉴">
       {shortcuts.map(({path,icon:Icon}) => (
         <Link key={path} to={path} aria-current={active(path) ? 'page' : undefined}>
           <Icon size={23} strokeWidth={1.95} aria-hidden="true"/>
           <span>{mainNavigation.find(n => n.path === path)?.label}</span>
         </Link>
       ))}
-      <button ref={mobileTrigger} type="button" aria-label="전체 메뉴 열기" aria-expanded={open}
+      <button type="button" aria-label="전체 메뉴 열기" aria-expanded={open}
         data-current={currentInMenu?.label} aria-description={currentInMenu && '현재 메뉴 ' + currentInMenu.label}
-        aria-controls="mobile-navigation" onClick={() => setOpen(true)}>
+        aria-controls="mobile-navigation" onClick={showMenu}>
         <Menu size={23} aria-hidden="true"/>전체
       </button>
-    </nav>
+    </nav>}
     {open && <div className="med-header med-mobile-menu" id="mobile-navigation" ref={dialog}
       role="dialog" aria-modal="true" aria-label="사이트 메뉴">
       <div className="med-mobile-menu-top">
@@ -104,7 +123,11 @@ export function Header() {
         <button ref={close} className="med-menu-button" aria-label="메뉴 닫기" onClick={() => setOpen(false)}><X size={26} /></button>
       </div>
       <DirectContact />
-      <nav aria-label="전체 메뉴">{menuLinks}</nav>
+      <nav aria-label="전체 메뉴">{mainNavigation.map(({path,label}) => (
+        <Link key={path} to={path} onClick={()=>setOpen(false)} aria-current={active(path)?'page':undefined}>
+          {label}<ArrowUpRight size={19} strokeWidth={1.6} aria-hidden="true" />
+        </Link>
+      ))}</nav>
       <Link to="/contact" className="med-button" onClick={() => setOpen(false)}>병원 컨설팅 상담<ArrowUpRight size={18} /></Link>
       <Link className="patient-menu-link" to="/patients" onClick={() => setOpen(false)}>환자·보호자 안내 · 해피라이프케어<ArrowUpRight size={16}/></Link>
     </div>}

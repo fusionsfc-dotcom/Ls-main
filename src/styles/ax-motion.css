@@ -1,0 +1,110 @@
+/* Prerender and the first React frame must share the same white canvas.
+   If scripting is disabled the real page remains visible, including in print. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @media (scripting: enabled) {
+    #root:has(#main-content):not(:has([data-ax-ready])),
+    .ls-sheet[data-motion='on'] .ls-sheet-body:not(.ls-sheet-document):not([data-ax-ready]),
+    body.ax-report-motion:not([data-ax-ready]) {
+      animation: ax-boot 1.2s step-end;
+    }
+  }
+  [data-ax-wait]:not(:focus-within),
+  [data-ax-shell]:not(:focus-within) {
+    opacity: 0 !important;
+    pointer-events: none;
+    transition: none !important;
+  }
+  .ax-route-curtain {
+    display: none !important;
+  }
+}
+@keyframes ax-boot {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+:where(h1, h2, .med-button, .offer-estimate, .offer-jump):has(> .ax-effect) {
+  position: relative;
+}
+.ax-effect,
+.ax-effect::before,
+.ax-effect::after {
+  box-sizing: border-box;
+}
+.ax-effect {
+  position: absolute;
+  display: block;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.ax-home :is(.intro, .actions) .blue {
+  isolation: isolate;
+  overflow: visible;
+}
+.ax-caret {
+  width: 3px;
+  background: #125bda;
+  border-radius: 3px;
+  box-shadow: 0 0 12px #2d83ff94;
+  z-index: 3;
+}
+.ax-selection {
+  border: 1.5px solid #4487ff;
+  background: #76bfff22;
+  box-shadow: 0 0 0 1px #ffffffad inset;
+  border-radius: 18px;
+  z-index: 2;
+}
+.ax-selection:before,
+.ax-selection:after {
+  position: absolute;
+  width: 9px;
+  aspect-ratio: 1;
+  background: white;
+  content: '';
+  border: 2px solid #125bda;
+  border-radius: 2px;
+}
+.ax-selection:before {
+  left: -4px;
+  top: -4px;
+}
+.ax-selection:after {
+  right: -4px;
+  bottom: -4px;
+}
+.ax-home .blue .ax-selection,
+.med-site .med-button .ax-selection {
+  border-radius: 60px;
+}
+.ax-pointer {
+  width: 29px;
+  height: 34px;
+  z-index: 5;
+  transform-origin: 0 0;
+  filter: drop-shadow(0 3px 6px #003d885c);
+  background: center / contain no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 34'%3E%3Cpath d='M2 2L26 18L15 19L9 30Z' stroke='white' stroke-width='2.5' fill='%23125bda' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.ax-click {
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border: 2px solid #62d8ff;
+  box-shadow:
+    inset 0 0 18px #fff9,
+    0 0 12px #2199ff66;
+  border-radius: 50%;
+  z-index: 4;
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+  .ax-effect {
+    display: none !important;
+  }
+}

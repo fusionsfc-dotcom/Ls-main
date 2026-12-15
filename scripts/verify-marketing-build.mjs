@@ -9,7 +9,14 @@ for (const route of pages) {
   assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, `${route} has one prerendered H1`);
   assert.equal((head.match(/<title(?:\s|>)/g) || []).length, 1, `${route} title is unique`);
   assert.equal((head.match(/<meta[^>]*name="description"[^>]*content="[^"]+"/g) || []).length, 1, route + ' description');
-  if (['/', '/marketing', '/website'].includes(route)) {
+  if (route === '/') {
+    assert(html.includes('300건 이상') && html.includes('대기업·정부기관 홍보 기획'), 'home consulting experience');
+    assert(html.includes('검색되는 병원에서') && html.includes('선택되는 병원으로'), 'home headline');
+    for (const href of ['/contact?topic=free-diagnosis','/contact?topic=diagnosis','/marketing','/website','/healthcare','/ax/medical','/projects#seoul-healing']) {
+      assert(html.includes('href="'+href+'"'), 'home action '+href);
+    }
+  }
+  if (['/marketing', '/website'].includes(route)) {
     assert(html.includes('기업·기관 홍보컨설팅') && html.includes('300<span>건</span>'), route + ' consulting work');
   }
   if (route === '/patients') {

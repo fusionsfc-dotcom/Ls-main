@@ -472,10 +472,11 @@
   .med-mobile-menu nav{margin:22px 0}
   .med-mobile-menu nav a{padding:15px 0;font-size:22px;min-height:56px}
   .med-mobile-menu .med-button{min-height:48px;flex-shrink:0}
-  .med-footer-grid{gap:28px;grid-template-columns:1fr}
-  .med-footer-grid>div:first-child{grid-column:auto}
+  .med-footer-grid{gap:28px clamp(12px,4vw,24px);grid-template-columns:repeat(2,minmax(0,1fr))}
+  .med-footer-grid>div:first-child{grid-column:1/-1}
   .med-footer ul{gap:3px}
-  .med-footer ul a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;overflow-wrap:anywhere}
+  .med-footer ul a{display:inline-flex;align-items:center;min-height:44px;font-size:clamp(14px,4vw,15px);word-break:keep-all;overflow-wrap:anywhere}
+  .med-footer ul a[href^="mailto:"]{letter-spacing:-.03em}
   .med-footer h2{font-size:12px;margin-bottom:12px}
   .med-footer-bottom{font-size:12px}
   .med-network-hero .med-eyebrow,.med-mapped-hero .med-eyebrow,.med-network-hero h1,.med-mapped-hero h1,.med-network-hero .med-lead,.med-mapped-hero .med-lead,.med-network-hero .med-actions,.med-mapped-hero .med-actions{animation-duration:.45s;animation-delay:0s}

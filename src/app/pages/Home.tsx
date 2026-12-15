@@ -1,163 +1,414 @@
-import { DiagnosisActions } from '../components/Inquiry';
-import { ConsultingCover } from '../components/medical/ConsultingCover';
-import { useState } from 'react';
-import { caseScreens } from '../components/medical/CaseScreenshot';
-import { CampaignHighlights } from '../components/medical/CampaignHighlights';
-import { ServicePhoto } from '../components/medical/ServicePhoto';
-import { ArrowUpRight, Plus } from 'lucide-react';
-import { Link } from 'react-router';
-import { Credentials, Eyebrow, MedicalSEO, SectionHeading, TextLink } from '../components/medical/MedicalUI';
-import { brand, medicalServices } from '../data/medicalPositioning';
-import { featuredProjects, hospitalProjects } from '../data/hospitalProjects';
+import { observeReveals } from '../components/experience/scrollReveal';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Phone, Plus } from 'lucide-react';
+import { Link, useLocation } from 'react-router';
+import { MedicalSEO } from '../components/medical/MedicalUI';
+import { brand } from '../data/medicalPositioning';
+import { hospitalProjects } from '../data/hospitalProjects';
+import { useConsult } from '../components/ConsultContext';
 
-function ConsultantStrengths() {
-  const hospital = featuredProjects.find(project => project.id === 'seoul-healing')!;
-  const office = caseScreens['happy-care'];
-  const app = caseScreens['happy-life-routine'];
+const banners = [
+  [
+    'opening',
+    '대형병원 컨설팅부터',
+    '로컬의원 홍보대행까지',
+    '대형병원과 로컬의원은 어떤 컨설팅을 받을 수 있나요?',
+  ],
+  [
+    'communication',
+    '커뮤니티 기반 홈페이지와',
+    'SNS 브랜드 마케팅',
+    '커뮤니티 홈페이지와 SNS를 함께 운영할 수 있나요?',
+  ],
+  ['digital', '병원 업무의 AI 전환', 'AI 상담과 AI 오피스', 'AI 상담과 AI 오피스는 어떻게 쓰나요?'],
+];
+const projects = [
+  ['seoul-healing', '개원 기획 · 홍보 · 경영지원'],
+  ['happy', '의료 AX · 환자용 웹과 앱'],
+  ['beautiful', 'AI 최적화 홈페이지 구축'],
+  ['nature', '홈페이지 제작 · 온라인 홍보대행'],
+  ['rusk-seoul', '암병동 유치 · 직원 교육'],
+];
+const services = [
+  [
+    '병의원 홍보대행',
+    '직원이 매일 하는 일 중 환자가 궁금해하는 이야기를 찾아 블로그와 짧은 영상으로 전합니다.',
+    'communication',
+    '/marketing',
+  ],
+  [
+    'AI 최적화 홈페이지',
+    '보호자가 자주 찾는 준비물과 입원 절차를 질문별로 정리합니다. 답을 읽은 자리에서 바로 문의할 수 있도록 설계합니다.',
+    'digital',
+    '/website',
+  ],
+  [
+    '암특화병원 개원·운영',
+    '첫 전화에서 자주 받는 질문을 모아 누가 답할지 정합니다. 상담 담당자와 병동이 함께 쓸 안내 기준을 만듭니다.',
+    'consultation',
+    '/healthcare',
+  ],
+  [
+    '병원 업무 AX',
+    '입원 문의 예시를 바탕으로 AI가 정리할 내용과 직원이 직접 확인할 항목을 나눕니다.',
+    'training',
+    '/ax/medical',
+  ],
+];
+const diagnosis = '/contact?topic=free-diagnosis';
+
+function Photo({
+  name,
+  active,
+  hero = false,
+  first = false,
+}: {
+  name: string;
+  active: boolean;
+  hero?: boolean;
+  first?: boolean;
+}) {
+  const path = '/images/service-photos-v1/' + name;
   return (
-    <section className="med-section home-strengths" id="hospital-marketing" aria-labelledby="strengths-title">
-      <div className="med-wrap">
-        <header>
-          <Eyebrow>석현이 대표 컨설턴트</Eyebrow>
-          <h2 id="strengths-title">광고 기획과 병원컨설팅을 맡았습니다.<br />
-            <span>이제 병원의 AI를 직접 개발합니다.</span>
-          </h2>
-        </header>
-        <div className="strength-list">
-          <Link to="/about#campaign-career" className="strength">
-            <div className="strength-media strength-portrait">
-              <img src="/images/optimized-v1/consultant-480.webp" width="480" height="646"
-                alt="석현이 대표 컨설턴트" loading="lazy" />
-              <span aria-hidden="true">보건복지부<br/>대국민 캠페인<b>손씻기,<br/>30초의 기적</b></span>
-            </div>
-            <div className="strength-body">
-              <h3>광고 기획</h3>
-              <p><strong>300건</strong> 기업·기관 홍보컨설팅</p>
-              <p className="strength-description">보건복지부 ‘손씻기, 30초의 기적’ 총괄 기획</p>
-              <span className="strength-link">캠페인 기획 이력<ArrowUpRight size={17} aria-hidden="true"/></span>
-            </div>
-          </Link>
-          <Link to="/report/cancer-journey-execution-manual" className="strength">
-            <div className="strength-media strength-hospital">
-              <img {...hospital.image!} sizes="(max-width: 767px) 32vw, 390px"
-                width="1280" height="744" loading="lazy" />
-              <span>{hospital.name} · 개원 기획 및 경영지원</span>
-            </div>
-            <div className="strength-body">
-              <h3>병원컨설팅</h3>
-              <p><strong>1,000명 이상</strong> 암환자 직접 상담</p>
-              <p className="strength-description">암요양·암한방병원 총관리와 기획</p>
-              <span className="strength-link">환자 여정 실행 매뉴얼<ArrowUpRight size={17} aria-hidden="true"/></span>
-            </div>
-          </Link>
-          <Link to="/ax/medical#happy-care" className="strength">
-            <div className="strength-media strength-software">
-              <img src={office.base+'-900.webp'} width={office.width} height={office.height} alt={office.alt} loading="lazy"/>
-              <img src={app.base+'-480.webp'} width={app.width} height={app.height} alt={app.alt} loading="lazy"/>
-            </div>
-            <div className="strength-body">
-              <h3>AI 솔루션 개발</h3>
-              <p><strong>자체 개발</strong> PVM · 해피라이프케어</p>
-              <p className="strength-description">환자 질문 분석 · 환자 앱 · 병원 프로그램</p>
-              <span className="strength-link">해피케어 화면 보기<ArrowUpRight size={17} aria-hidden="true"/></span>
-            </div>
-          </Link>
+    <img
+      alt=""
+      className={active ? 'show' : ''}
+      src={path + '-1200.webp'}
+      srcSet={[480, 768, 1200].map((w) => path + '-' + w + '.webp ' + w + 'w').join(', ')}
+      sizes={'(max-width:850px) 92vw, ' + (hero ? '56vw' : '47vw')}
+      {...{ fetchpriority: first ? 'high' : 'low' }}
+      loading={hero ? 'eager' : 'lazy'}
+    />
+  );
+}
+
+function HeroFilm({ ready }: { ready: boolean }) {
+  const { ask, open } = useConsult();
+  const location = useLocation();
+  const film = useRef<HTMLElement>(null);
+  const start = useRef<number[] | null>(null);
+  const [index, setIndex] = useState(0);
+  const [manual, setManual] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const auto = ready && visible && !manual && !paused && !open && !location.state?.lsDetail;
+  useEffect(() => {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let inView = true;
+    const sync = () => setVisible(inView && !document.hidden && !reduced.matches);
+    if (!('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(film.current!);
+    reduced.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+    sync();
+    return () => {
+      observer.disconnect();
+      reduced.removeEventListener('change', sync);
+      document.removeEventListener('visibilitychange', sync);
+    };
+  }, []);
+  useEffect(() => {
+    if (!auto) return;
+    const timer = window.setInterval(() => setIndex((i) => (i + 1) % banners.length), 3000);
+    return () => window.clearInterval(timer);
+  }, [auto]);
+  function select(i: number) {
+    setManual(true);
+    setIndex((i + banners.length) % banners.length);
+  }
+  const [, title, subtitle, question] = banners[index];
+  return (
+    <figure
+      className={'film' + (auto ? '' : ' paused')}
+      ref={film}
+      aria-label="LS AX의 세 가지 서비스"
+      aria-roledescription="롤링 배너"
+      onFocus={() => setPaused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false);
+      }}
+      onKeyDown={(e) => {
+        if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+        e.preventDefault();
+        const next = (index + (e.key === 'ArrowLeft' ? -1 : 1) + banners.length) % banners.length;
+        select(next);
+        film.current?.querySelectorAll('figcaption button')[next].focus({ preventScroll: true });
+      }}
+      onTouchStart={(e) => {
+        start.current = [e.touches[0].clientX, e.touches[0].clientY];
+      }}
+      onTouchEnd={(e) => {
+        if (!start.current) return;
+        const [x, y] = start.current;
+        start.current = null;
+        const dx = e.changedTouches[0].clientX - x;
+        if (Math.abs(dx) > 45 && Math.abs(e.changedTouches[0].clientY - y) < 45)
+          select(index + (dx < 0 ? 1 : -1));
+      }}
+    >
+      {banners.map(([name], i) => (
+        <Photo name={name} key={name} active={index === i} hero first={i === 0} />
+      ))}
+      <button id="heroTalk" onClick={() => ask(question)}>
+        <span id="caption" key={index}>
+          {title}
+          <br />
+          {subtitle}
+        </span>
+        <span className="talklink">
+          AI와 대화하기 <ArrowUpRight />
+        </span>
+      </button>
+      <figcaption className="dots" role="group" aria-label="배너 선택">
+        {banners.map(([name, a, b], i) => (
+          <button key={name} aria-current={i === index} aria-label={a + ' ' + b} onClick={() => select(i)} />
+        ))}
+      </figcaption>
+    </figure>
+  );
+}
+
+function Work() {
+  const rail = useRef<HTMLDivElement>(null);
+  function slide(direction: number) {
+    const el = rail.current!;
+    const max = el.scrollWidth - el.clientWidth,
+      x = el.scrollLeft;
+    const step = el.children[1].getBoundingClientRect().left - el.children[0].getBoundingClientRect().left;
+    el.scrollTo({
+      left: direction > 0 && x >= max - 2 ? 0 : direction < 0 && x < 2 ? max : x + direction * step,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+  }
+  return (
+    <section className="wrap work" id="work">
+      <div className="row sectionhead">
+        <h2>함께한 프로젝트</h2>
+        <div className="actions">
+          <button className="round" aria-label="이전 프로젝트" onClick={() => slide(-1)}>
+            <ChevronLeft />
+          </button>
+          <button className="round" aria-label="다음 프로젝트" onClick={() => slide(1)}>
+            <ChevronRight />
+          </button>
         </div>
-        <nav className="strength-services" aria-label="병의원 홍보와 홈페이지 제작">
-          <TextLink to="/marketing">병의원 홍보대행</TextLink>
-          <TextLink to="/website">AI 최적화 홈페이지 제작</TextLink>
-        </nav>
+      </div>
+      <div className="rail" ref={rail}>
+        {projects.map(([id, detail]) => {
+          const product = id === 'happy';
+          const project = hospitalProjects.find((p) => p.id === id);
+          const img = project?.image;
+          return (
+            <Link className="project" to={product ? '/ax/medical' : '/projects#' + id} key={id}>
+              <span className={'art' + (product ? ' app' : '')}>
+                {product ? (
+                  <>
+                    <img src="/images/editorial-v1/happylife-960.webp" alt="병원 정보 웹" loading="lazy" />
+                    <img
+                      src="/images/happylife-app-v1/home-480.webp"
+                      alt="해피라이프 앱 예시"
+                      loading="lazy"
+                    />
+                  </>
+                ) : (
+                  img && (
+                    <img
+                      {...img}
+                      sizes="(max-width:570px) 80vw,(max-width:1100px) 52vw, 30vw"
+                      loading="lazy"
+                    />
+                  )
+                )}
+                <span className="round">
+                  <ArrowUpRight />
+                </span>
+              </span>
+              <b>{product ? '해피라이프케어' : project?.name}</b>
+              <small>{detail}</small>
+            </Link>
+          );
+        })}
+      </div>
+      <Link className="link all-work" to="/projects">
+        전체 수행 사례 보기 <ArrowRight />
+      </Link>
+    </section>
+  );
+}
+
+function Services() {
+  const [selected, setSelected] = useState(0);
+  const [expanded, setExpanded] = useState(true);
+  const stage = useRef<HTMLElement>(null);
+  const previousPhoto = useRef(selected);
+  useEffect(() => {
+    if (!stage.current || selected === previousPhoto.current) return;
+    previousPhoto.current = selected;
+    const rect = stage.current.getBoundingClientRect();
+    if (rect.bottom > 75 && rect.top < innerHeight - 96)
+      stage.current.dispatchEvent(new Event('ax:photo', { bubbles: true }));
+  }, [selected]);
+  return (
+    <section className="panel" id="services">
+      <div className="wrap duo" id="hospital-marketing">
+        <figure ref={stage}>
+          <div className="ax-photo-stage">
+            {services.map(([, , name], i) => (
+              <Photo key={name} name={name} active={selected === i} />
+            ))}
+            <small>작업 과정 예시</small>
+          </div>
+        </figure>
+        <div>
+          <div className="over">LS의 일하는 방식</div>
+          <h2>
+            병원에서는 매일 하는 일,
+            <br />
+            환자에게는 첫 경험입니다.
+          </h2>
+          {services.map(([title, body, , path], i) => (
+            <div key={path} className="choice">
+              <button
+                aria-expanded={expanded && selected === i}
+                aria-controls={'service-' + i}
+                onClick={() => {
+                  setExpanded(i !== selected || !expanded);
+                  setSelected(i);
+                }}
+              >
+                {title}
+                <Plus />
+              </button>
+              <div id={'service-' + i} aria-hidden={!expanded || selected !== i}>
+                <div>
+                  <p>{body}</p>
+                  <Link
+                    to={path}
+                    tabIndex={expanded && selected === i ? 0 : -1}
+                    className="link"
+                    aria-label={title + ' 자세히 보기'}
+                  >
+                    자세히 보기 <ArrowRight />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
-function ServiceGuide() {
-  const [selected, setSelected] = useState(medicalServices[0].id);
-  return <section className="med-section consultation-guide">
-    <div className="med-wrap">
-      <SectionHeading eyebrow="Consulting services" title="병원 과제별 컨설팅">
-        <TextLink to="/healthcare">컨설팅 자세히 보기</TextLink>
-      </SectionHeading>
-      <div className="guide-grid">
-        <div className="guide-visual" aria-hidden="true">
-          <img key={selected} src={'/images/service-photos-v1/'+selected+'-1200.webp'}
-            alt="" loading="lazy" width="1200" height="675"/>
+function Founder() {
+  return (
+    <section className="wrap person" id="about">
+      <div id="founder">
+        <div className="over">석현이 · 대표 컨설턴트</div>
+        <h2>
+          <span>병원 컨설팅과 대기업 홍보기획 경험에</span>
+          <span>에이전트 AI의 실행력을 더했습니다.</span>
+        </h2>
+        <p>
+          <strong>1,000명이 넘는 환자</strong>를 직접 상담하며 병원이 선택되는 이유를 현장에서 배웠습니다.
+          100병상 이상 병원 컨설팅 <strong>5건</strong>과 병의원 브랜드 마케팅(홍보 등){' '}
+          <strong>20여 건</strong>을 수행했습니다.
+        </p>
+        <p>
+          국내외 대기업과 정부기관의 홍보 프로젝트를 <strong>300건 이상</strong> 기획했습니다. 이 경험과 자체{' '}
+          <span>웹·AI</span> 개발 역량을 바탕으로 로컬의원부터 대형 암병원까지 <span>AI 에이전트</span>{' '}
+          홈페이지와 <span>운영 시스템</span>, 환자가 먼저 찾는 마케팅 구조를 만듭니다.
+        </p>
+        <div className="nums">
+          <div>
+            <b>1,000명+</b>
+            <small>환자 직접 상담</small>
+          </div>
+          <div>
+            <b>5건</b>
+            <small>100병상 이상 병원 컨설팅</small>
+          </div>
+          <div>
+            <b>20여 건</b>
+            <small>병의원 브랜드 마케팅</small>
+          </div>
+          <div>
+            <b>300건 이상</b>
+            <small>대기업·정부기관 홍보 기획</small>
+          </div>
         </div>
-        <div>
-          {medicalServices.map(service => (
-            <details key={service.id} name="ls-consulting-services" open={selected === service.id} onToggle={event => {
-              if (event.currentTarget.open) setSelected(service.id);
-            }}>
-              <summary><span>{service.number}</span>
-                {service.id === 'communication' ? '홍보대행·AI 최적화 홈페이지' : service.title}
-                <Plus aria-hidden="true" size={20}/>
-              </summary>
-              <div className="guide-mobile-photo"><ServicePhoto kind={service.id}/></div>
-              <p>{service.description}</p>
-              <p><b>산출물 예시</b> {service.output}</p>
-              <TextLink to={'/healthcare#'+service.id}>{service.title} 자세히 보기</TextLink>
-            </details>
-          ))}
-        </div>
+        <Link className="link" to="/about#campaign-career">
+          대표 이력 보기 <ArrowRight />
+        </Link>
       </div>
-    </div>
-  </section>;
+      <div className="founder-photo">
+        <img src="/images/optimized-v1/consultant-768.webp" loading="lazy" alt="석현이 대표" />
+      </div>
+    </section>
+  );
 }
 
+const useBeforePaint = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
 export function Home() {
-  return <div className="med-site ls-home">
-    <MedicalSEO title="병의원·암병원 컨설팅과 의료 AX" description={brand.description} path="/" />
-    <ConsultingCover />
-    <section className="med-section">
-      <div className="med-wrap">
-        <SectionHeading eyebrow="SELECTED WORK" title="함께해 온 병원 프로젝트"/>
-        <div className="home-portfolio">
-          {[
-            ['seoul-healing', '서울힐링 암요양병원', '개원 기획 · 홍보 · 경영지원'],
-            ['rusk-seoul', '러스크서울(재활/암)병원', '암병동 유치 컨설팅 · 직원 교육'],
-            ['nature', '네이처요양병원', '홈페이지 제작 · 온라인 홍보대행'],
-            ['amina', '아미나 암요양병원', '암특화 병원 개원 컨설팅']
-          ].map(([id, name, scope]) => {
-            const { image } = hospitalProjects.find(item => item.id === id)!;
-            return <Link key={id} to={`/projects#${id}`}>
-              {image && <img src={image.src} srcSet={image.srcSet} sizes="(max-width: 599px) 34vw, (max-width: 1099px) 46vw, 300px" alt={image.alt} loading="lazy" decoding="async" />}
-              <div><h3>{name}</h3><p>{scope}</p></div>
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </Link>;
-          })}
+  const root = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
+  useBeforePaint(() => observeReveals(root.current!, () => setReady(true)), []);
+  return (
+    <div ref={root} className="ax-home">
+      <MedicalSEO title="병의원·암병원 컨설팅과 의료 AX" description={brand.description} path="/" />
+      <section className="hero wrap">
+        <div className="intro">
+          <h1>
+            검색되는 병원에서
+            <br />
+            <span>선택되는 병원으로</span>
+          </h1>
+          <p>
+            개원·운영 경험에 AI 전환(AX)을 더해, <span>병/의원의</span> 홍보와 상담·예약까지 직접 만듭니다.
+          </p>
+          <div className="actions">
+            <Link className="pill blue" to={diagnosis}>
+              무료 온라인 진단 <ArrowRight />
+            </Link>
+            <Link className="pill" to="/contact?topic=diagnosis">
+              개원·운영 상담
+            </Link>
+          </div>
         </div>
-        <TextLink to="/about#hospital-career">전체 프로젝트 {hospitalProjects.length}개 보기</TextLink>
-      </div>
-    </section>
-    <ConsultantStrengths />
-    <ServiceGuide />
-    <section className="med-section med-paper founder-career" id="founder" aria-labelledby="founder-title">
-      <div className="med-wrap">
-        <div className="med-founder med-home-founder">
-          <figure className="med-portrait">
-            <img src="/images/optimized-v1/consultant-960.webp" srcSet="/images/optimized-v1/consultant-480.webp 480w, /images/optimized-v1/consultant-768.webp 768w, /images/optimized-v1/consultant-960.webp 960w, /images/optimized-v1/consultant-1292.webp 1292w" sizes="(max-width: 767px) 128px, 189px" decoding="async" fetchPriority="low" alt="석현이 LS AX 컨설팅 대표 컨설턴트" loading="lazy" width="380" height="437" />
-            <figcaption>석현이 · 대표 컨설턴트</figcaption>
-          </figure>
-          <header>
-            <Eyebrow>대표 주요 이력</Eyebrow>
-            <h2 id="founder-title">광고 기획부터<br />병원컨설팅까지</h2>
-            <p className="med-lead">삼성·LG 신제품 발표회 자료를 기획하고 보건복지부의 대국민 캠페인 ‘손씻기, 30초의 기적’을 총괄 기획했습니다. 암요양·암한방병원에서는 총관리와 기획을 맡았습니다.</p>
-          </header>
+        <div className="film-frame">
+          <HeroFilm ready={ready} />
         </div>
-        <p className="founder-approach">병원 분야에 진출하기 전 <strong>기업·기관 홍보컨설팅 300건</strong>을 맡으며 복잡한 내용을 쉽게 전달하는 법을 익혔습니다. 암환자 1,000명 이상을 직접 상담하며 <strong>환자가 병원을 선택하기 전에 무엇을 묻는지</strong> 배웠습니다. 그래서 병동에 가면 이렇게 묻습니다. “처음 오신 분이 내일 일정을 걱정하실 때는 어떻게 도와드리세요?” 그 답에 담긴 병원만의 이야기를 환자와 보호자가 이해하기 쉬운 글과 영상으로 전합니다.</p>
-        <CampaignHighlights />
-        <TextLink to="/about">대표 이력과 일하는 방식</TextLink>
-      </div>
-    </section>
-    <Credentials />
-    <section className="med-contact-band"><div className="med-wrap">
-      <div><Eyebrow>병의원 홍보 상담</Eyebrow><h2>우리 병원은 검색에서 어떻게 보일까요?</h2></div>
-      <DiagnosisActions/>
-    </div></section>
-    <nav className="med-wrap secondary-paths" aria-label="지역 및 산업별 서비스">
-      <TextLink to="/clinic">병의원 무료 온라인 진단</TextLink>
-      <TextLink to="/ax/cases">산업별 AX 사례</TextLink>
-    </nav>
-  </div>;
+      </section>
+      <Work />
+      <Services />
+      <Founder />
+      <section id="diagnosis">
+        <div className="wrap">
+          <h2>
+            환자가 우리 병원을 찾은 뒤,
+            <br />
+            문의까지 쉽게 할 수 있을까요?
+          </h2>
+          <p>
+            병원명만 알려주세요. 환자와 보호자가 보는 검색 결과와 홈페이지를 살펴보고, 문의나 예약이
+            어려워지는 지점과 먼저 고칠 한 가지를 알려드립니다.
+          </p>
+          <div className="actions">
+            <Link className="pill blue" to={diagnosis}>
+              무료 온라인 진단
+            </Link>
+            <a className="pill" href={brand.dial}>
+              <Phone />
+              전화 문의
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 }

@@ -27,3 +27,23 @@
 @media print { .ls-related-reports { display:none; } }
 @media(prefers-reduced-motion:reduce) { .ls-related-reports a { transition:none; } }
 #ls-related-heading { scroll-margin-top:120px; }
+
+/* Shared by embedded articles and pre-rendered HTML. Preserve data and print styling. */
+@media screen {
+  .ls-related-reports {background:#f0f6fb;color:#12232f;border-color:#d9e4ed;font-family:'Apple SD Gothic Neo',sans-serif}
+  .ls-related-reports .ls-related-heading p,.ls-related-reports .ls-related-category,.ls-related-reports .ls-related-all {color:#125bda}
+  .ls-related-reports .ls-related-list a:hover {color:#125bda}
+  .ls-report-document :is(h1,h2),body>main :is(.headline,.reportblock,.hero) :is(h1,h2){
+    font-family:'Apple SD Gothic Neo','Noto Sans KR',sans-serif;letter-spacing:-.045em;line-height:1.35;
+    font-weight:600;word-break:keep-all;text-wrap:balance
+  }
+  body>main>article .headline{background:#edf5ff;padding:clamp(20px,4vw,48px);border-radius:25px}
+  body>main>article .headline h1{color:#12232f}
+  body>main>article .headline .tag,body>main>article .reportblock h2{color:#125bda}
+  body.report-daily{--paper:white;--navy:#123a6e;--ink:#12232f;--muted:#485c6b;--teal:#125bda;--line:#d9e4ed}
+  body.report-daily main>.hero{border-radius:26px;background:linear-gradient(112deg,#0a429f,#125bda)}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  body>main :is(.headline,.hero) h1{animation:report-heading .68s cubic-bezier(.2,.75,.2,1)}
+  @keyframes report-heading{from{opacity:.1;transform:translateY(26px)}}
+}

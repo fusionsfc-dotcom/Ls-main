@@ -11,7 +11,7 @@ export function Ax() {
     search
   } = useLocation();
   if (hash === '#cases') return <Navigate replace to={'/ax/cases' + search} />;
-  return <div className="med-site med-ax-hub"><MedicalSEO title="의료와 산업의 AX 개발 사례" description="환자 앱과 병원 프로그램, 웹사이트, 공간 관리·건설·보험설계·제조업 플랫폼의 개발 경험을 소개합니다." path="/ax" /><PageHero eyebrow="AX CASES" title="입원 상담부터 살펴보는 의료 AX" text="환자·보호자 앱과 병원 임직원 앱에서 하나의 문의를 어떻게 주고받는지 확인해 보세요.">
+  return <div className="med-site med-ax-hub"><MedicalSEO title="의료와 산업의 AX 개발 사례" description="환자 앱과 병원 프로그램, 웹사이트, 공간 관리·건설·보험설계·제조업 플랫폼의 개발 경험을 소개합니다." path="/ax" /><PageHero eyebrow="AX CASES" title={<>입원 상담부터 <span>살펴보는 의료 AX</span></>} text="환자·보호자 앱과 병원 임직원 앱에서 하나의 문의를 어떻게 주고받는지 확인해 보세요.">
       <div className="med-actions"><TextLink to="/ax/medical">의료 AX 시연 보기</TextLink><TextLink to="/ax/cases">산업별 AX 사례</TextLink></div>
     </PageHero><AxNavigation />
     <div className="med-wrap ax-hub-jumps"><a href="#medical-ax-cases">의료 AX · {medicalAxCases.length}개 사례</a><a href="#industry-ax-cases">기업 AX · {industryAxCases.length}개 사례</a></div>

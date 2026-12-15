@@ -8,7 +8,7 @@ import { hospitalProjects } from '../data/hospitalProjects';
 const services = {
   marketing: {
     name: '병의원 홍보대행',
-    title: <>늘 해 오신 일에<br />병원만의 이야기가 있습니다</>,
+    title: <>늘 해 오신 일에<br /><span>병원만의 이야기가 있습니다</span></>,
     description: '“입원 첫날 저녁엔 환자분과 어떤 얘기를 나누세요?” 편안한 대화 속에서 환자에게 도움이 되는 이야기를 찾아 블로그 글과 영상에 담습니다.',
     estimate: '월 발행 편수와 취재·촬영 횟수로 대행료를 산정합니다. 유료 광고비는 따로 안내합니다.',
     intent: 'estimate',
@@ -35,7 +35,7 @@ const services = {
   },
   website: {
     name: 'AI 최적화 홈페이지 제작',
-    title: <>환자가 궁금해하는 일을<br />사진과 문답으로 보여줍니다</>,
+    title: <>환자가 궁금해하는 일을<br /><span>사진과 문답으로 보여줍니다</span></>,
     description: '의료진과 직원이 들려준 이야기를 바탕으로 진료와 돌봄 과정을 소개합니다. 검색엔진과 AI도 읽을 수 있게 구성하고 진료 안내에서 바로 상담으로 연결합니다.',
     estimate: '페이지 수와 촬영·예약 연동 범위에 따라 제작비가 달라집니다. 유지관리비는 별도로 안내합니다.',
     intent: 'renewal',
@@ -138,7 +138,7 @@ function ServicePage({kind}: {kind:Service}) {
           </div>
         </div>
         <Link className="offer-case" to={'/projects#'+featured.id}>
-          <img {...featured.image!} sizes="(max-width: 850px) 100vw, 48vw" width="720" height="480" fetchPriority="high"/>
+          <div className="offer-photo"><img {...featured.image!} sizes="(max-width: 850px) 100vw, 48vw" width="720" height="480" fetchPriority="high"/></div>
           <div>
             <span>수행 사례 · {featured.records[0].year}</span>
             <strong>{featured.name}<ArrowUpRight size={21} aria-hidden="true"/></strong>

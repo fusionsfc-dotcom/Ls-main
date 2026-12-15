@@ -32,7 +32,7 @@ const scenes = [
 export function AxMedical() {
   return <div className="med-site">
     <MedicalSEO title="병원 업무 AI 전환(AX)과 의료 플랫폼" description="해피라이프케어, 해피라이프 앱, 해피케어와 병원 오피스 개발 사례를 통해 병원 업무를 AI로 전환하는 과정을 소개합니다." path="/ax/medical" />
-    <PageHero eyebrow="의료 AX" title="병원 업무 AI 전환(AX)과 의료 플랫폼"
+    <PageHero eyebrow="의료 AX" title={<>병원 업무 AI 전환(AX)과 <span>의료 플랫폼</span></>}
       text="LS AX 컨설팅이 기획·개발하고, 해피라이프케어는 공개 정보 플랫폼, 해피라이프는 환자·보호자 앱, 해피케어는 병원용 프로그램입니다.">
       <div className="med-actions">
         <ActionLink to="/contact?topic=happycare">해피케어 시연 문의</ActionLink>

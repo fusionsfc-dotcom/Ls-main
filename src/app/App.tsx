@@ -1,3 +1,4 @@
+import { ConsultProvider } from './components/ConsultContext';
 import { MedicalMotion } from './components/medical/MedicalMotion';
 import { SiteExperience } from './components/experience/SiteExperience';
 import { ExperienceProvider } from './components/experience/ExperienceProvider';
@@ -173,7 +174,7 @@ function AppContent() {
   const legacyExperience = !medicalMarketingPaths.includes(pathname) && !["/services", "/business", "/consultation"].includes(pathname);
   return <div className="min-h-screen bg-white flex flex-col">
       <Header />
-      <MedicalMotion />
+      {pathname !== '/' && <MedicalMotion />}
       {legacyExperience && <SiteExperience />}
       {(pathname.startsWith("/admin") || isReportPathRequiringPassword(pathname)) && <SEO title="제한된 페이지 | LS AX 컨설팅" robots="noindex, nofollow" />}
       <main id="main-content" className="flex-1" tabIndex={-1}>
@@ -187,7 +188,7 @@ export default function App() {
     <ExperienceProvider>
       <DetailNavigation page={<PageRoutes />}>
         <ScrollToTop />
-        <AppContent />
+        <ConsultProvider><AppContent /></ConsultProvider>
       </DetailNavigation>
     </ExperienceProvider>
   </HelmetProvider>;

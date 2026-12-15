@@ -68,6 +68,15 @@ export async function prerenderMarketingPages(root: string) {
     writeFileSync(path.join(dist,'app.html'),template.replace('index, follow, max-image-preview:large, max-snippet:-1','noindex, follow'));
     for(const page of all){const html=template.replace(/<!--page-head-start-->[\s\S]*?<!--page-head-end-->/,()=>`<!--page-head-start-->${page.head}<!--page-head-end-->`).replace('<div id="root"></div>',()=>`<div id="root">${page.body}</div>`);const target=path.join(dist,page.path==='/'?'index.html':page.path.slice(1)+'/index.html');mkdirSync(path.dirname(target),{recursive:true});writeFileSync(target,html);}
     const publications=render.insightsData;
+    // Static reports run outside React, including when displayed inside the detail iframe.
+    const animationCss=readFileSync(path.join(root,'src/styles/ax-motion.css'),'utf8');
+    const reportMotion=await build({
+      stdin:{contents:"import {observeReveals} from './src/app/components/experience/scrollReveal'; observeReveals(document.body);",resolveDir:root},
+      bundle:true,write:false,platform:'browser',format:'iife',target:'es2020',minify:true
+    });
+    const animationJs=reportMotion.outputFiles[0].text;
+    const animationFile='report-motion-'+createHash('sha256').update(animationJs).digest('hex').slice(0,10)+'.js';
+    writeFileSync(path.join(dist,'assets',animationFile),animationJs);
     for(const report of publications.filter((r:any)=>r.link.endsWith('.html'))){
       const target=path.join(dist,report.link.slice(1));let html=readFileSync(target,'utf8');
       if((html.match(/<meta\b[^>]*>/gi)||[]).some(tag=>/name=["']robots["']/i.test(tag)&&/content=["'][^"']*noindex/i.test(tag)))throw new Error('Refusing to index an explicitly noindexed report: '+report.link);
@@ -85,6 +94,8 @@ export async function prerenderMarketingPages(root: string) {
       html=html.replace('</head>',`<title>${title}</title><meta name="description" content="${description}"/><link rel="canonical" href="${url}"/><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"/><meta property="og:type" content="article"/><meta property="og:title" content="${title}"/><meta property="og:description" content="${description}"/><meta property="og:url" content="${url}"/><meta property="og:image" content="${image}"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="${title}"/><meta name="twitter:description" content="${description}"/><meta name="twitter:image" content="${image}"/>${published?`<meta property="article:published_time" content="${xml(published)}"/>`:''}${report.updatedAt?`<meta property="article:modified_time" content="${xml(report.updatedAt)}"/>`:''}<link rel="alternate" type="application/rss+xml" title="LS AX 인사이트" href="${origin}/rss.xml"/><script type="application/ld+json">${schema}</script></head>`);
       const relatedCss=readFileSync(path.join(root,'src/app/components/reports/related-reports.css'),'utf8');
       html=html.replace('</head>',`<style id="ls-related-styles">${relatedCss}</style></head>`);
+      html=html.replace(/<body(\s[^>]*)?>/i,tag=>tag.includes('class=')?tag.replace(/class=(["'])/,'class=$1ax-report-motion '):tag.replace('<body','<body class="ax-report-motion"'));
+      html=html.replace('</head>',`<style id="ls-page-motion">${animationCss}</style><script defer src="/assets/${animationFile}"></script></head>`);
       html=html.replace('</main>',`</main>${render.renderRelatedReports(report.link)}`);
       writeFileSync(target,html);
     }

@@ -21,12 +21,12 @@ export function track(name:EventName, props:Record<string,string> = {}) {
 export function trackAction(event:MouseEvent) {
   const link = event.target instanceof Element && event.target.closest('a');
   if (!link) return;
-  const location = link.closest('.cover-stage') ? 'home_hero'
+  const location = (link.closest('.cover-stage') || link.closest('.ax-home .hero')) ? 'home_hero'
     : link.closest('.clinic-audiences') ? 'audience'
-    : link.closest('.med-contact-band') ? 'bottom'
+    : link.closest('.med-contact-band,.ax-home #diagnosis') ? 'bottom'
     : link.closest('.clinic-service .med-page-hero') ? 'clinic_hero'
     : link.closest('.clinic-service') ? 'clinic_body'
-    : link.closest('.med-header,.fixed-inquiry') ? 'header' : 'content';
+    : link.closest('.med-header,.fixed-inquiry,.ax-header') ? 'header' : 'content';
   const href = link.getAttribute('href') || '';
   const destination = href === '#diagnosis' || href === '/contact?topic=free-diagnosis' ? 'free_diagnosis'
     : href.startsWith('tel:') ? 'phone' : href.startsWith('sms:') ? 'sms'
