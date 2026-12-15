@@ -21,10 +21,14 @@ export function Inquiry({initial = 'free-diagnosis', fixed = false, preset = ''}
   const [state,setState] = useState('idle');
   const [error,setError] = useState('');
   function remember(event:FormEvent<HTMLFormElement>) {
-    if (!cache || free) return;
-    const input = event.target as HTMLInputElement;
-    if (input.name === 'task') cache.current.tasks[topic] = input.value;
-    if (input.name === 'contact' || input.name === 'organization') cache.current[input.name] = input.value;
+    if (!cache) return;
+    // Leave the DOM in charge during IME composition. Only seed a field again
+    // when it is mounted, never write back to the active input or its caret.
+    const { name, value } = event.target as HTMLInputElement | HTMLTextAreaElement;
+    const draft = cache.current;
+    if (name === 'task') cache.current = {...draft, tasks:{...draft.tasks, [topic]:value}};
+    if (name === 'contact') cache.current = {...draft, [free ? 'mobile' : 'contact']:value};
+    if (name === 'organization' || name === 'manager' || name === 'email') cache.current = {...draft, [name]:value};
   }
   async function submit(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -33,6 +37,7 @@ export function Inquiry({initial = 'free-diagnosis', fixed = false, preset = ''}
     const problem = validate(body);
     setError(problem);
     if (problem) return;
+    const submitted = cache?.current;
     setState('sending');
     try {
       const response = await fetch('/api/contact', {
@@ -40,7 +45,8 @@ export function Inquiry({initial = 'free-diagnosis', fixed = false, preset = ''}
       });
       if (response.ok && (await response.json()).success) {
         track(free ? 'free_diagnosis_submit_success' : 'contact_submit_success');
-        if (cache) cache.current = {organization:'', contact:'', tasks:{}};
+        // A reopened sheet may already contain a newer draft.
+        if (cache && cache.current === submitted) cache.current = {tasks:{}};
         setState('done');
         return;
       }
@@ -54,25 +60,32 @@ export function Inquiry({initial = 'free-diagnosis', fixed = false, preset = ''}
       {!free && <p>환자명·증상·의무기록은 받지 않습니다.</p>}
       <input hidden name="websiteUrl" autoComplete="off" tabIndex={-1} />
       {!fixed && <label>상담 주제 (필수)
-        <select name="topic" required value={topic} onChange={e=>{setTopic(e.target.value);setError('')}}>
+        <select name="topic" required value={topic} onChange={e=>{
+          const next = e.target.value;
+          if (cache && !topic && next && next !== 'free-diagnosis' && cache.current.tasks[''] !== undefined) {
+            cache.current.tasks[next] ??= cache.current.tasks[''];
+          }
+          setTopic(next);
+          setError('');
+        }}>
           <option value="">선택해 주세요</option>
           {Object.entries(topics).map(([key,label])=><option key={key} value={key}>{String(label)}</option>)}
         </select>
       </label>}
       {free ? <>
         <label>병원명
-          <input name="organization" autoComplete="organization" required maxLength={80} placeholder="예) 우리의원"/>
+          <input name="organization" defaultValue={cache?.current.organization} autoComplete="organization" required maxLength={80} placeholder="예) 우리의원"/>
         </label>
         <label>휴대폰 번호
-          <input name="contact" type="tel" autoComplete="tel" required maxLength={20} placeholder="010-1234-5678"/>
+          <input name="contact" defaultValue={cache?.current.mobile} type="tel" autoComplete="tel" required maxLength={20} placeholder="010-1234-5678"/>
         </label>
         <label>이메일 주소
-          <input name="email" type="email" autoComplete="email" required maxLength={120} placeholder="name@example.com"/>
+          <input name="email" defaultValue={cache?.current.email} type="email" autoComplete="email" required maxLength={120} placeholder="name@example.com"/>
         </label>
       </> : <>
         <div className="request-pair">
           <label>기관명<input name="organization" defaultValue={cache?.current.organization} autoComplete="organization" maxLength={80}/></label>
-          <label>담당자 이름<input name="manager" autoComplete="name" maxLength={80}/></label>
+          <label>담당자 이름<input name="manager" defaultValue={cache?.current.manager} autoComplete="name" maxLength={80}/></label>
           <label>담당자 연락처 (필수)<input name="contact" defaultValue={cache?.current.contact} required maxLength={120} placeholder="전화번호 또는 이메일"/></label>
         </div>
         <label>현재 과제 (500자 이내)

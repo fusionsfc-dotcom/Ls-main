@@ -368,7 +368,7 @@ export function Patients() {
 
       if (response.ok && result.success) {
         alert('질문이 접수되었습니다. 검토 후 이메일로 답변드리겠습니다.');
-        setQuestionForm({
+        setQuestionForm(current => current === questionForm ? {
           role: '',
           cancerType: '',
           stage: '',
@@ -377,7 +377,7 @@ export function Patients() {
           phone: '',
           email: '',
           consent: false
-        });
+        } : current);
       } else {
         alert(result.message || '질문 제출 중 오류가 발생했습니다.');
       }

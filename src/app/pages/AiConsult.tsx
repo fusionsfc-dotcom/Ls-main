@@ -185,7 +185,7 @@ export function AiConsult() {
     const question = text || input.trim();
     if (!question || isTyping) return;
     setShowWelcome(false);
-    setInput('');
+    if (!text) setInput('');
     setMessages(prev => [...prev, { role: 'user', content: question }]);
     setIsTyping(true);
     const aiResponse = await sendToAI(question);
@@ -338,7 +338,7 @@ export function AiConsult() {
             <div className="med-ai-input bg-white border-t py-3 px-4 shrink-0" style={{ borderColor: 'var(--navy-100)' }}>
               <div className="flex gap-2 items-center">
                 <input type="text" value={input} onChange={e => setInput(e.target.value)}
-                  onKeyDown={e => e.key === 'Enter' && !e.nativeEvent.isComposing && handleSend()}
+                  onKeyDown={e => e.key === 'Enter' && !e.nativeEvent.isComposing && e.keyCode !== 229 && handleSend()}
                   placeholder="암 치료에 대해 무엇이든 물어보세요..." disabled={isTyping}
                   className="flex-1 px-5 py-3 rounded-full text-sm outline-none transition-colors disabled:opacity-50"
                   style={{ backgroundColor: 'var(--navy-50)', border: '1.5px solid var(--navy-200)', color: 'var(--navy-900)' }} />

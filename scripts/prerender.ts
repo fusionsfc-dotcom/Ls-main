@@ -67,7 +67,19 @@ export async function prerenderMarketingPages(root: string) {
     for(const report of reports)report.head+=reportCss;
     const all=[...marketing,...reports];
     writeFileSync(path.join(dist,'app.html'),template.replace('index, follow, max-image-preview:large, max-snippet:-1','noindex, follow'));
-    for(const page of all){const html=template.replace(/<!--page-head-start-->[\s\S]*?<!--page-head-end-->/,()=>`<!--page-head-start-->${page.head}<!--page-head-end-->`).replace('<div id="root"></div>',()=>`<div id="root">${page.body}</div>`);const target=path.join(dist,page.path==='/'?'index.html':page.path.slice(1)+'/index.html');mkdirSync(path.dirname(target),{recursive:true});writeFileSync(target,html);}
+    for (const page of all) {
+      // createRoot replaces this static snapshot, including forms. Only the live
+      // controls may accept edits or autofill, even if the JS bundle loads late.
+      const snapshot = page.body
+        .replace(/<form(?=[\s>])/g, '<form inert')
+        .replace(/<(input|textarea|select)(?=[\s>])/g, '<$1 disabled');
+      const html = template
+        .replace(/<!--page-head-start-->[\s\S]*?<!--page-head-end-->/, () => `<!--page-head-start-->${page.head}<!--page-head-end-->`)
+        .replace('<div id="root"></div>', () => `<div id="root">${snapshot}</div>`);
+      const target = path.join(dist, page.path === '/' ? 'index.html' : page.path.slice(1) + '/index.html');
+      mkdirSync(path.dirname(target), {recursive:true});
+      writeFileSync(target, html);
+    }
     const publications=render.insightsData;
     // Static reports run outside React, including when displayed inside the detail iframe.
     const animationCss=readFileSync(path.join(root,'src/styles/ax-motion.css'),'utf8');

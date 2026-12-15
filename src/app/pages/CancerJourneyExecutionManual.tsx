@@ -41,7 +41,7 @@ export function CancerJourneyExecutionManual() {
       if (result.success) {
         setSubmitMessage(result.message);
         setSubmitSuccess(true);
-        setEmail('');
+        setEmail(current => current === email ? '' : current);
       } else {
         setSubmitMessage(result.message || '구독 처리 중 오류가 발생했습니다.');
         setSubmitSuccess(false);

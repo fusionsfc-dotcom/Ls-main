@@ -33,8 +33,9 @@ export function Newsletter() {
         setSubmitMessage(result.message);
         track('newsletter_submit');
         setSubmitSuccess(true);
-        setEmail('');
-        form.reset();
+        setEmail(current => current === email ? '' : current);
+        const consent = form.querySelector<HTMLInputElement>('[name="consent"]');
+        if (consent) consent.checked = false;
       } else {
         setSubmitMessage(result.message || '구독 처리 중 오류가 발생했습니다.');
         setSubmitSuccess(false);

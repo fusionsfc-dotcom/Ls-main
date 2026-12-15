@@ -14,7 +14,13 @@ function ContactLinks({links=contacts}:{links?:Links}) {
   </div>;
 }
 
-function LeadCard({topic,history,dismiss}:{topic:string;history:Message[];dismiss:()=>void}) {
+type LeadDraft = {current:Partial<Record<'hospital'|'name'|'phone'|'topic'|'message',string>>};
+
+function LeadCard({topic,history,dismiss,draft}:{topic:string;history:Message[];dismiss:()=>void;draft:LeadDraft}) {
+  function remember(event:FormEvent<HTMLFormElement>) {
+    const {name,value} = event.target as HTMLInputElement | HTMLTextAreaElement;
+    if (name && name !== 'consent') draft.current = {...draft.current,[name]:value};
+  }
   const [errors,setErrors]=useState<Record<string,string>>({});
   const [status,setStatus]=useState<'idle'|'sending'|'email'|'fallback'>('idle');
   const [links,setLinks]=useState(contacts);
@@ -33,11 +39,16 @@ function LeadCard({topic,history,dismiss}:{topic:string;history:Message[];dismis
     if (!consent) issues.consent='신청하려면 개인정보 수집·이용에 동의해 주세요.';
     setErrors(issues);
     if (Object.keys(issues).length) return;
+    const submitted = draft.current;
     setStatus('sending');
     try {
       const result=await post<LeadResult>('lead',{hospital,name,phone,consent,topic:field('topic'),
         message:field('message'),transcript:history.slice(-10).map(m=>({role:m.role,content:m.content.slice(0,500)}))});
-      if (result.ok && result.delivered==='email') { setStatus('email'); return; }
+      if (result.ok && result.delivered==='email') {
+        if (draft.current === submitted) draft.current = {};
+        setStatus('email');
+        return;
+      }
       if (result.fallback) setLinks(result.fallback);
     } catch { /* 직접 연락 방법을 표시한다. */ }
     setStatus('fallback');
@@ -48,13 +59,13 @@ function LeadCard({topic,history,dismiss}:{topic:string;history:Message[];dismis
     <button type="button" onClick={()=>setStatus('idle')}>다시 작성하기</button>
   </div>;
   const fields=[['hospital','병원명',60],['name','담당자 또는 원장님 성함',40],['phone','연락처',40],['topic','관심 주제',120]] as const;
-  return <form className="aic-lead" noValidate onSubmit={submit} method="post">
+  return <form className="aic-lead" onInput={remember} noValidate onSubmit={submit} method="post">
     <h3>무료 진단·상담 신청</h3>
     {fields.map(([key,label,max])=><label key={key}>{label}{key!=='topic' && ' (필수)'}
       <input name={key} type={key==='phone'?'tel':'text'} maxLength={max} required={key!=='topic'}
-        aria-invalid={!!errors[key]} defaultValue={key==='topic'?topic:undefined}/>
+        aria-invalid={!!errors[key]} readOnly={status==='sending'} defaultValue={draft.current[key] ?? (key==='topic'?topic:undefined)}/>
       <span aria-live="polite">{errors[key]}</span></label>)}
-    <label>문의 내용 (선택)<textarea name="message" maxLength={1000} rows={3} defaultValue={latest.slice(0,1000)}/></label>
+    <label>문의 내용 (선택)<textarea name="message" maxLength={1000} rows={3} readOnly={status==='sending'} defaultValue={draft.current.message ?? latest.slice(0,1000)}/></label>
     <p>환자분 개인정보(환자명·증상·주민번호·의무기록)는 적지 마세요. 입력하신 내용은 상담 목적으로만 사용됩니다.</p>
     <label className="aic-consent"><input type="checkbox" name="consent" required/>
       상담을 위해 신청 정보와 최근 대화 최대 10건을 상담 담당자에게 전달하는 데 동의합니다. (필수)</label>
@@ -104,6 +115,7 @@ export function AiConsultantWidget({onClose,initialQuestion=''}:{onClose:()=>voi
   const [input,setInput]=useState(''), [topic,setTopic]=useState('AI 상담');
   const [suggestions,setSuggestions]=useState<string[]>([]);
   const [waiting,setWaiting]=useState(false), [error,setError]=useState<number|null>(null);
+  const leadDraft = useRef<LeadDraft['current']>({});
   const [card,setCard]=useState<'new'|'shown'|'dismissed'>('new');
   useEffect(()=>{
     const current=new ChatReport();
@@ -178,7 +190,8 @@ export function AiConsultantWidget({onClose,initialQuestion=''}:{onClose:()=>voi
     const history:Message[]=retry?messages:[...messages.slice(-19),{role:'user',content}];
     if (!messages.length) setTopic(starters.find(([,text])=>content===text)?.[0] || 'AI 상담');
     setMessages(history);
-    setInput('');setWaiting(true);setError(null);setSuggestions([]);
+    if (!retry && value === input) setInput('');
+    setWaiting(true);setError(null);setSuggestions([]);
     let promptLead=/상담|신청|연락|견적|진단받|비용|기간|진행/.test(content);
     try {
       const result=await post<Reply>('ai-consult',{messages:recent(history),page:pathname,reportNotice,session:current.session});
@@ -237,7 +250,7 @@ export function AiConsultantWidget({onClose,initialQuestion=''}:{onClose:()=>voi
         <div className="aic-chips">{suggestions.map((s,i)=><button key={i} disabled={waiting} onClick={()=>send(s)}>{s}</button>)}</div>
         {offer && !waiting && <button className="aic-follow" onClick={()=>setCard('shown')}>석현이 대표에게 상담 신청</button>}
         </>}
-        {card==='shown' && <div><ContactLinks/><LeadCard topic={topic} history={messages} dismiss={()=>setCard('dismissed')}/></div>}
+        {card==='shown' && <div><ContactLinks/><LeadCard draft={leadDraft} topic={topic} history={messages} dismiss={()=>setCard('dismissed')}/></div>}
       </div>
       {card!=='shown' && <form className="aic-compose"
         onClick={e=>{if(e.target===e.currentTarget)editor.current?.focus()}}

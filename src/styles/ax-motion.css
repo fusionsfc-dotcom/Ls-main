@@ -1,3 +1,7 @@
+/* Static previews are replaced on boot. Avoid showing editable-looking fields. */
+#root form[inert] { opacity: .5; }
+#root form[inert] :is(input, textarea, select, button) { pointer-events: none; }
+
 /* Prerender and the first React frame must share the same white canvas.
    If scripting is disabled the real page remains visible, including in print. */
 @media screen and (prefers-reduced-motion: no-preference) {

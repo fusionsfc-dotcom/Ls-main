@@ -75,7 +75,7 @@ function Base({children, display}: {children:ReactNode; display:(entry:Entry|nul
 
 export function DetailNavigation({children, page}: {children:ReactNode; page:ReactNode}) {
   const [entry, display] = useState<Entry|null>(null);
-  const draft = useRef<InquiryDraft>({organization:'',contact:'',tasks:{}});
+  const draft = useRef<InquiryDraft>({tasks:{}});
   return <DraftCache.Provider value={draft}>
     <BrowserRouter><Base display={display}>{children}</Base></BrowserRouter>
     {entry && <InDetailSheet.Provider value={true}>
