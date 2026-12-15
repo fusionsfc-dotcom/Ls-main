@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import path from 'path'
+import { bodyLimit, reportLimit } from './server/consult.js'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { prerenderMarketingPages } from './scripts/prerender'
@@ -34,13 +35,13 @@ function devApiRoutes(env:Record<string,string>): Plugin {
       }
       server.middlewares.use(async (req,res,next)=>{
         const route = req.url?.split('?')[0]
-        if (route !== '/api/ai-consult' && route !== '/api/lead') return next()
+        if (route !== '/api/ai-consult' && route !== '/api/ai-consult-close' && route !== '/api/lead') return next()
         try {
           const chunks:Buffer[] = []
           let size = 0
           for await (const chunk of req) {
             size += chunk.length
-            if (size > 32768) {
+            if (size > (route==='/api/ai-consult-close' ? reportLimit : bodyLimit)) {
               res.writeHead(400,{'Content-Type':'application/json'})
               res.end(JSON.stringify({error:'invalid_input',message:'요청 본문이 너무 깁니다.'}))
               return

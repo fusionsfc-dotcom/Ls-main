@@ -1,9 +1,11 @@
 // Run under Node 22.18+ with native TypeScript support. No external requests.
 import assert from 'node:assert/strict';
 import chat from '../api/ai-consult.ts';
+import closeChat from '../api/ai-consult-close.ts';
+import { ChatReport, reportNotice } from '../src/app/components/ai-consultant/chatReport.ts';
 import lead from '../api/lead.ts';
 const question={role:'user',content:'병원 홍보 문의'};
-const body={reportNotice:'email-v1',messages:[question],page:'/marketing'};
+const body={reportNotice,messages:[question],page:'/marketing'};
 async function run(fn,data,status=200,headers={},method='POST'){
   let result;
   const res={status(n){assert.equal(n,status);return res},json(v){result=v}};
@@ -48,9 +50,9 @@ global.fetch=async(url,options)=>{
 const answer=await run(chat,{...body,messages:Array(12).fill(question)});
 assert.equal(answer.reply,'일반 답변');
 assert.equal(answer.remaining,39);
-assert.equal(answer.reported,true);
-assert.equal(reports.length,1);
-assert(reports[0].text.includes(question.content) && reports[0].text.includes(answer.reply));
+assert.equal(answer.turn.question,question.content);
+assert.equal(answer.turn.reply,answer.reply);
+assert.equal(reports.length,0);
 delete process.env.LS_CONSULT_MAIL_SECRET;
 for(let i=0;i<5;i++){
   const result=await run(chat,body);
@@ -96,7 +98,7 @@ for (const [questionText, unsafe, expected, previous] of [
   ['블로그 발행 빈도는요?', '월 4~8편입니다.', /편수를 협의/],
   ['블로그 대행료는 얼마인가요?', '부가세는 별도입니다.', /월 50만 원부터/]
 ]) {
-  let mailed;
+  let mailed=false;
   global.fetch=async(url,opts)=>{
     if(url.endsWith('/ls-consult-mail')) {
       mailed=JSON.parse(opts.body).text;
@@ -107,9 +109,10 @@ for (const [questionText, unsafe, expected, previous] of [
   const answer=await run(chat,{...body,messages:[...(previous?[{role:'user',content:previous},{role:'assistant',content:'궁금한 점을 알려주세요.'}]:[]),{role:'user',content:questionText}]},200,{'x-real-ip':'marketing-test-'+questionText});
   assert.match(answer.reply,expected);
   assert(!answer.reply.includes(unsafe));
-  assert(mailed.includes(answer.reply));
+  assert(!mailed);
+  assert.equal(answer.turn.reply,answer.reply);
 }
-console.log('PASS marketing response and email content checks');
+console.log('PASS marketing responses without per-question email');
 
 // The approved quote must not rely on an LLM response, even outside the marketing page.
 const questions=[
@@ -120,25 +123,80 @@ const questions=[
   '월 요금', '방문 촬영비는 얼마예요?', '블로그 단가가 궁금합니다'
 ];
 let quoted='';
-let reportText='';
-global.fetch=async(url,options)=>{
-  assert(url.endsWith('/ls-consult-mail'));
-  reportText=JSON.parse(options.body).text;
-  return Response.json({ok:true});
-};
+global.fetch=async()=>assert.fail('Quotes must not call OpenAI or send mail');
+const turns=[];
 delete process.env.OPENAI_API_KEY;
 for (const [i,content] of [...questions,'그럼 제주도는요?', '암 병·의원은요?'].entries()) {
   const history=i<questions.length?[]:[{role:'user',content:'비용은요?'},{role:'assistant',content:quoted}];
-  const data={...body,page:i%2?'/':'/ax/medical/jeju',messages:[...history,{role:'user',content}]};
+  const data={...body,session:turns[0]?.session,page:i%2?'/':'/ax/medical/jeju',messages:[...history,{role:'user',content}]};
   const result=await run(chat,data,200,{'x-real-ip':'pricing-test-'+i});
   assert.match(result.reply,/암 병·의원.*AI 홈페이지 개발·운영.*블로그 홍보대행.*월 100만 원부터/);
   assert.match(result.reply,/커뮤니티.*AI 상담.*모션그래픽/);
   assert.match(result.reply,/현재 제주도 내 의원.*월 50만 원부터/);
   if (quoted) assert.equal(result.reply,quoted);
   quoted=result.reply;
-  assert(result.askLead && result.reported && reportText.includes(content) && reportText.includes(quoted));
+  assert(result.askLead && result.turn.question===content && result.turn.reply===quoted);
+  turns.push(result.turn);
 }
 for(const content of ['블로그 제작에 얼마나 걸려요?', '상담 기간은 얼마인가요?', '무료 온라인 진단 신청 방법은?', '블로그는 월 몇 편인가요?']) {
   await run(chat,{...body,messages:[{role:'user',content}]},503);
 }
 console.log('PASS consultation pricing, follow-ups and non-price questions');
+
+const summary={reportNotice,turns};
+global.fetch=async(url,options)=>{
+  assert(url.endsWith('/ls-consult-mail'));
+  reports.push(JSON.parse(options.body));
+  return Response.json({ok:true});
+};
+await run(closeChat,{...summary,reportNotice:undefined},400);
+await run(closeChat,summary,403,{origin:'https://example.invalid'});
+for (const invalid of [[],[null],[turns[0],turns[0]],[turns[0],answer.turn],
+    [{...turns[0],reply:'다른 답변'}],[{...turns[0],question:'수정한 질문'}]]) {
+  await run(closeChat,{reportNotice,turns:invalid},400);
+}
+assert.equal(reports.length,0);
+const submitted=await Promise.all([run(closeChat,summary),run(closeChat,summary)]);
+assert(submitted.every(r=>r.reported));
+assert.equal(reports.length,1);
+assert.equal(reports[0].kind,'chat');
+assert.equal(reports[0].session,turns[0].session);
+let cursor=0;
+for(const [index,turn] of turns.entries()) {
+  const start=reports[0].text.indexOf((index+1)+'. 질문\n'+turn.question+'\n\nAI 답변\n'+turn.reply,cursor);
+  assert(start>=cursor);
+  cursor=start+1;
+}
+await run(closeChat,{reportNotice,turns:[answer.turn]});
+assert.equal(reports.length,2);
+assert(!reports[1].text.includes(quoted));
+
+// Exceed both the 20-message UI history and the former 32 KB API / 12,000-character mail limits.
+const long=[];
+for(let i=0;i<40;i++){
+  const {turn}=await run(chat,{...body,session:long[0]?.session,messages:[{role:'user',content:'비용 '+i+'가'.repeat(1400)}]},200,{'x-real-ip':'long-'+i});
+  long.push(turn);
+}
+assert.equal(reports.length,2);
+await run(closeChat,{reportNotice,turns:long});
+assert.equal(reports.length,3);
+assert(reports[2].text.includes('40. 질문\n비용 39') && reports[2].text.length>12000);
+
+const outgoing=[];
+global.fetch=async(url,options)=>{
+  assert.equal(url,'/api/ai-consult-close');
+  outgoing.push(JSON.parse(options.body));
+  return Response.json({reported:true});
+};
+const first=new ChatReport();
+first.begin();first.finish(turns[0]);
+first.begin();first.close();
+const empty=new ChatReport();
+empty.close();
+assert.equal(outgoing.length,0);
+first.finish(turns[1]);first.close();first.close(true);
+assert.deepEqual(outgoing,[{reportNotice,turns:turns.slice(0,2)}]);
+const next=new ChatReport();
+next.begin();next.finish(answer.turn);next.close();
+assert.deepEqual(outgoing[1],{reportNotice,turns:[answer.turn]});
+console.log('PASS signed transcripts, long sessions, duplicate closes, pending reply, empty chat and reopening');

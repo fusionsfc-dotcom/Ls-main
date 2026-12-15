@@ -100,8 +100,8 @@ export function Header() {
     {!home && !open && !location.pathname.startsWith('/admin') && <div className="fixed-inquiry">
       <DirectContact onConsult={startConsult} label={patientGuide ? '컨설팅 문의' : '전화 문의'} />
     </div>}
-    {canConsult && <Suspense fallback={null}>
-      <AiConsultantWidget open={consultOpen} initialQuestion={question} onClose={closeConsult} />
+    {canConsult && consultOpen && <Suspense fallback={null}>
+      <AiConsultantWidget initialQuestion={question} onClose={closeConsult} />
     </Suspense>}
     {!location.pathname.startsWith('/admin') && <nav className="med-mobile-tabbar" aria-label="모바일 주 메뉴">
       {shortcuts.map(({path,icon:Icon}) => (

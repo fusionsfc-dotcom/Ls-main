@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { useLocation } from 'react-router';
 import { ArrowUp, ArrowUpLeft, LoaderCircle, X, RefreshCw, PencilLine, PanelsTopLeft, Hospital, Sparkles, Search, Clock } from 'lucide-react';
-import { chatKey, contacts, failures, post, recent, starters,
+import { ChatReport, reportNotice, type Turn } from './chatReport';
+import { contacts, failures, post, recent, starters,
   type Message, type Reply, type LeadResult, type Links } from './chatClient';
 
 function ContactLinks({links=contacts}:{links?:Links}) {
@@ -72,9 +73,10 @@ function Waiting() {
 
 const icons=[PencilLine,PanelsTopLeft,Hospital,Sparkles,Search,Clock];
 
-export function AiConsultantWidget({open,onClose,initialQuestion=''}:{open:boolean;onClose:()=>void;initialQuestion?:string}) {
+export function AiConsultantWidget({onClose,initialQuestion=''}:{onClose:()=>void;initialQuestion?:string}) {
   const [group,setGroup]=useState(0);
   const editor=useRef<HTMLTextAreaElement>(null);
+  const report=useRef<ChatReport | null>(null);
   const lastPreset=useRef('');
   const [offer,setOffer]=useState(false);
   const {pathname}=useLocation();
@@ -88,28 +90,27 @@ export function AiConsultantWidget({open,onClose,initialQuestion=''}:{open:boole
   const [waiting,setWaiting]=useState(false), [error,setError]=useState<number|null>(null);
   const [card,setCard]=useState<'new'|'shown'|'dismissed'>('new');
   useEffect(()=>{
-    try {
-      const saved=JSON.parse(sessionStorage.getItem(chatKey)||'[]');
-      if (Array.isArray(saved) && saved.every(m=>['user','assistant'].includes(m?.role)&&typeof m.content==='string')) {
-        setMessages(saved.slice(-20));
-        setTopic(starters.find(([,q])=>q===saved[0]?.content)?.[0] || 'AI 상담');
-      }
-    } catch { /* 새 대화로 시작 */ }
+    const current=new ChatReport();
+    report.current=current;
+    const leave=()=>{current.close(true);onClose()};
+    window.addEventListener('pagehide',leave);
+    return ()=>{
+      window.removeEventListener('pagehide',leave);
+      current.close();
+    };
   },[]);
   useLayoutEffect(()=>{
-    if(!open)return;
     const previous=lastPreset.current;
     setInput(prev=>!prev || prev===previous ? initialQuestion : prev);
     lastPreset.current=initialQuestion;
-  },[open,initialQuestion]);
+  },[initialQuestion]);
   useEffect(()=>{
     const el=editor.current;
-    if(!el || !open)return;
+    if(!el)return;
     el.style.height='44px';
     el.style.height=el.scrollHeight+'px';
-  },[input,open,card]);
+  },[input,card]);
   useEffect(()=>{
-    if (!open) return;
     const node=dialog.current!, origin=document.activeElement;
     const before=document.body.style.overflow;
     document.body.style.overflow='hidden';
@@ -131,10 +132,10 @@ export function AiConsultantWidget({open,onClose,initialQuestion=''}:{open:boole
       document.body.style.overflow=before;
       if (origin instanceof HTMLElement) origin.focus({preventScroll:true});
     };
-  },[open]);
+  },[]);
   useEffect(()=>{
     const node=feed.current;
-    if (!open || !node) return;
+    if (!node) return;
     if(card==='shown'){
       node.scrollTop=0;
       return;
@@ -143,29 +144,30 @@ export function AiConsultantWidget({open,onClose,initialQuestion=''}:{open:boole
       node.querySelector<HTMLElement>('.aic-bubble.assistant:last-child');
     if (latest) node.scrollTop=Math.max(0,latest.offsetTop-18);
     else node.scrollTop=messages.length?node.scrollHeight:0;
-  },[open,messages,card,error,waiting]);
-  function save(list:Message[]) {
-    setMessages(list);
-    try {sessionStorage.setItem(chatKey,JSON.stringify(list))} catch { /* 메모리에서만 유지 */ }
-  }
+  },[messages,card,error,waiting]);
   async function send(value:string,retry=false) {
     const content=value.trim();
-    if (!content || busy.current) return;
+    const current=report.current;
+    if (!content || busy.current || !current) return;
+    let turn:Turn|null|undefined;
+    current.begin();
     busy.current=true;
     const history:Message[]=retry?messages:[...messages.slice(-19),{role:'user',content}];
     if (!messages.length) setTopic(starters.find(([,text])=>content===text)?.[0] || 'AI 상담');
-    save(history);
+    setMessages(history);
     setInput('');setWaiting(true);setError(null);setSuggestions([]);
     let promptLead=/상담|신청|연락|견적|진단받|비용|기간|진행/.test(content);
     try {
-      const result=await post<Reply>('ai-consult',{messages:recent(history),page:pathname,reportNotice:"email-v1"});
+      const result=await post<Reply>('ai-consult',{messages:recent(history),page:pathname,reportNotice,session:current.session});
       if (!result.reply) throw 500;
-      save([...history.slice(-19),{role:'assistant',content:result.reply}]);
-      setReportFailed(result.reported===false);
+      turn=result.turn;
+      setMessages([...history.slice(-19),{role:'assistant',content:result.reply}]);
+      setReportFailed(!turn);
       setSuggestions(result.suggestions || []);
       promptLead ||= result.askLead || history.filter(m=>m.role==='assistant').length>=1;
     } catch (e) {setError(typeof e==='number' && e in failures ? e : 500)}
     finally {
+      current.finish(turn);
       busy.current=false;setWaiting(false);
       setOffer(promptLead);
     }
@@ -220,7 +222,7 @@ export function AiConsultantWidget({open,onClose,initialQuestion=''}:{open:boole
           }}/>
         <button aria-label="질문 보내기" disabled={waiting||!input.trim()}>{waiting?<LoaderCircle/>:<ArrowUp/>}</button>
       </form>}
-      <p className="aic-notice" id="aic-notice">환자명·증상·의무기록은 입력하지 마세요.<br/>질문을 보내면 OpenAI가 답하고 담당자가 대화 내용을 이메일로 받습니다.</p>
+      <p className="aic-notice" id="aic-notice">환자명·증상·의무기록은 입력하지 마세요.<br/>OpenAI가 답변을 생성합니다. 상담창을 닫으면 질문과 답변을 한 통의 이메일로 담당자에게 보냅니다.</p>
     </dialog>
   </>;
 }

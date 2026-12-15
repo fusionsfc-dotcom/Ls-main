@@ -11,3 +11,7 @@ verify_jwt = false
 
 [functions.generate-report]
 verify_jwt = false
+
+# 서버에서 보낸 전용 인증 키를 함수에서 검증한다.
+[functions.ls-consult-mail]
+verify_jwt = false

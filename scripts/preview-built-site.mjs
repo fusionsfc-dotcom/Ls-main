@@ -1,4 +1,5 @@
 // Local-only production preview. Replays the project's explicit Vercel routes without deploying.
+import { bodyLimit, reportLimit } from '../server/consult.js';
 import contact from '../api/contact.js';
 import http from 'node:http';
 import path from 'node:path';
@@ -31,10 +32,10 @@ http.createServer((req, res) => {
     res.end('Bad path');
     return;
   }
-  if (pathname === '/api/ai-consult' || pathname === '/api/lead') {
+  if (pathname === '/api/ai-consult' || pathname === '/api/ai-consult-close' || pathname === '/api/lead') {
     let body = '';
     req.setEncoding('utf8');
-    req.on('data',part=>{if (body.length <= 32768) body+=part});
+    req.on('data',part=>{if (body.length <= (pathname==='/api/ai-consult-close' ? reportLimit : bodyLimit)) body+=part});
     req.on('end',async()=>{
       res.setHeader('Content-Type','application/json; charset=utf-8');
       try {

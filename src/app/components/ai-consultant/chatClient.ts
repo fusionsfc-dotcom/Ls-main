@@ -1,7 +1,8 @@
+import type { Turn } from './chatReport';
 import { brand } from '../../data/medicalPositioning';
 
 export type Message = {role:'assistant'|'user';content:string};
-export type Reply = {reply:string;reported:boolean;suggestions:string[];askLead:boolean;remaining:number};
+export type Reply = {reply:string;turn?:Turn|null;suggestions:string[];askLead:boolean;remaining:number};
 export type Links = {tel:string;sms:string;mailto:string};
 export type LeadResult = {ok:boolean;delivered:'email'|'failed';fallback:Links};
 export const contacts:Links={tel:brand.dial,sms:brand.dial.replace('tel:','sms:'),mailto:'mailto:'+brand.email};
@@ -20,7 +21,6 @@ export const failures:Record<number,string> = {
   503:'AI 상담을 준비 중입니다. 급하시면 전화·문자로 문의해 주세요.',
   500:'지금 답변을 받지 못했습니다. 다시 한 번 보내 주시거나 전화로 문의해 주세요.'
 };
-export const chatKey='ls-ai-consult-chat';
 export function recent(messages:Message[]) {
   const result:Message[]=[];
   let left=4000;

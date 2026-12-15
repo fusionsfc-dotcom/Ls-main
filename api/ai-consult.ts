@@ -1,4 +1,4 @@
-import { relay } from '../server/consult-mail.js';
+import { recordTurn } from '../server/consult-report.js';
 import { clean, day, invalid, limiter, rejectLimit, request } from '../server/consult.js';
 
 export const config = { maxDuration: 30 };
@@ -185,7 +185,7 @@ export default async function handler(req,res) {
   if (last.role!=='user' || !last.content || last.content.length>1500 ||
       messages.reduce((n,m)=>n+m.content.length,0)>4000) return invalid(res,'messages');
   // Older clients explicitly opt in. Current clients show the notice beside the send control.
-  if (data.reportConsent !== true && !(data.reportConsent === undefined && data.reportNotice === 'email-v1'))
+  if (data.reportConsent !== true && !(data.reportConsent === undefined && ['email-v1','email-v2'].includes(data.reportNotice)))
     return invalid(res,'reportNotice');
   const page=typeof data.page==='string' && data.page.length<=120 ? pages.get(data.page) : undefined;
   const prompt=SYSTEM_PROMPT+'\n[현재 페이지] '+(page || '알 수 없음');
@@ -203,12 +203,10 @@ export default async function handler(req,res) {
   const until=perMinute(id,now);
   if (until) return rejectLimit(res,until);
   today.counts.set(id,count+1);
-  async function sendAnswer(answer:ReturnType<typeof normalize>) {
-    const report=['상담 시각 '+new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}),
-      '페이지 '+(page || '기타'),'질문\n'+last.content,'AI 답변\n'+answer.reply].join('\n\n');
-    const reported=await relay('chat',report);
-    if (!reported) console.warn('AI consultation email delivery failed');
-    return res.status(200).json({...answer,reported,remaining:39-count});
+  function sendAnswer(answer:ReturnType<typeof normalize>) {
+    const turn=data.reportNotice==='email-v2'
+      ? recordTurn(data.session,page || '기타',last.content,answer.reply) : undefined;
+    return res.status(200).json({...answer,turn,remaining:39-count});
   }
   // 가격은 모델 호출 없이 안내하되 요청 검증, 한도 및 상담 보고 절차는 동일하게 적용한다.
   if (priceQuestion) {

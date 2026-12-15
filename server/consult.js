@@ -4,12 +4,13 @@ const defaults = ['https://www.lsconsulting.co.kr','https://lsconsulting.co.kr',
   'http://localhost:5173','http://localhost:5174','http://127.0.0.1:5173','http://127.0.0.1:5174'];
 if (!process.env.VERCEL) defaults.push('http://127.0.0.1:5187','http://localhost:5187');
 export const bodyLimit = 32768;
+export const reportLimit = 512 * 1024; // Up to 40 signed question and answer pairs.
 export const clean = value => value.replace(/[\x00-\x1f\x7f-\x9f\s]+/g,' ').trim();
 export const invalid = (res,field) => res.status(400).json({
   error:'invalid_input',field,message:'입력 형식과 글자 수를 확인해 주세요.'
 });
 
-export function request(req,res) {
+export function request(req,res,limit=bodyLimit) {
   res.setHeader?.('Cache-Control','no-store');
   if (req.method !== 'POST') {
     res.status(405).json({error:'method_not_allowed'});
@@ -25,7 +26,7 @@ export function request(req,res) {
   try {
     const body = req.body;
     const raw = typeof body === 'string' || Buffer.isBuffer(body) ? body.toString() : JSON.stringify(body);
-    if (Number(req.headers['content-length']) > bodyLimit || Buffer.byteLength(raw) > bodyLimit) throw Error();
+    if (Number(req.headers['content-length']) > limit || Buffer.byteLength(raw) > limit) throw Error();
     const data = JSON.parse(raw);
     if (!data || typeof data !== 'object' || Array.isArray(data)) throw Error();
     const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()
