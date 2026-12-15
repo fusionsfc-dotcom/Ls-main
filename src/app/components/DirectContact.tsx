@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Copy, MessageSquare, Phone, Sparkles } from 'lucide-react';
+import { Copy, MessageSquare, Phone } from 'lucide-react';
 import { brand } from '../data/medicalPositioning';
+
+export function ConsultButtonLabel() {
+  return <><img className="consult-symbol" src="/images/brand-v1/ls-symbol-20261027.svg?v=2" width="18" height="18" alt="" />AI 상담</>;
+}
 
 export function DirectContact({ label = '전화 문의', onConsult }: {label?:string; onConsult?:()=>void} = {}) {
   const [notice, setNotice] = useState('');
@@ -21,7 +25,7 @@ export function DirectContact({ label = '전화 문의', onConsult }: {label?:st
 
   return <div className="direct-contact" role="group" aria-label="석현이 대표에게 컨설팅 문의">
     {onConsult && <button type="button" className="header-ai" aria-haspopup="dialog" onClick={onConsult}>
-      <Sparkles size={15} aria-hidden="true"/>AI 상담
+      <ConsultButtonLabel />
     </button>}
     <a className="direct-call" href={brand.dial} aria-label={label + ' 석현이 대표에게 전화하기'}>
       <span><Phone size={13} aria-hidden="true"/>{label}</span>

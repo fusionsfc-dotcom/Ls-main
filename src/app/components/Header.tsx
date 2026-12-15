@@ -2,8 +2,8 @@ import { useConsult } from './ConsultContext';
 import { brand } from '../data/medicalPositioning';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import { Sparkles, Phone, Menu, X, ArrowUpRight, HeartPulse, FolderOpen, Megaphone, PanelsTopLeft } from 'lucide-react';
-import { DirectContact } from './DirectContact';
+import { Phone, Menu, X, ArrowUpRight, HeartPulse, FolderOpen, Megaphone, PanelsTopLeft } from 'lucide-react';
+import { ConsultButtonLabel, DirectContact } from './DirectContact';
 import { mainNavigation } from '../data/siteNavigation';
 const AiConsultantWidget = lazy(() => import('./ai-consultant/AiConsultantWidget').then(m => ({ default: m.AiConsultantWidget })));
 export function BrandLogo({ onClick, lazy }: { onClick?: () => void; lazy?:boolean } = {}) {
@@ -84,7 +84,7 @@ export function Header() {
         <nav aria-label="주 메뉴"><a href="#services">서비스</a><a href="#work">프로젝트</a><Link to="/insights">인사이트</Link><a href="#about">대표 소개</a></nav>
         <div className="actions">
           <a className="phone" href={brand.dial} aria-label={'전화 문의 '+brand.phone}><Phone/>{brand.phone}</a>
-          <button className="pill" aria-haspopup="dialog" onClick={startConsult}><Sparkles/>AI 상담</button>
+          <button className="pill" aria-haspopup="dialog" onClick={startConsult}><ConsultButtonLabel /></button>
           <button className="small" aria-label="상단 메뉴 열기" aria-expanded={open} aria-controls="mobile-navigation" onClick={showMenu}><Menu/></button>
         </div>
       </div>

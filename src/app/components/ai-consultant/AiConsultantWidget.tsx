@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { useLocation } from 'react-router';
 import { ArrowUp, ArrowUpLeft, LoaderCircle, X, RefreshCw, PencilLine, PanelsTopLeft, Hospital, Sparkles, Search, Clock } from 'lucide-react';
+import { ConsultWave } from './ConsultWave';
 import { ChatReport, reportNotice, type Turn } from './chatReport';
 import { contacts, failures, post, recent, starters,
   type Message, type Reply, type LeadResult, type Links } from './chatClient';
@@ -173,7 +174,7 @@ export function AiConsultantWidget({onClose,initialQuestion=''}:{onClose:()=>voi
     }
   }
   return <>
-    <dialog ref={dialog} className="aic-panel" role="dialog" aria-modal="true" aria-labelledby="aic-title" aria-describedby="aic-notice"
+    <dialog ref={dialog} className="aic-panel" role="dialog" aria-modal="true" aria-labelledby="aic-title"
       onCancel={e=>{e.preventDefault();onClose()}} onKeyDown={e=>{
         if (e.key!=='Tab') return;
         const items=Array.from(e.currentTarget.querySelectorAll<HTMLElement>('button:enabled,a[href],input:enabled,textarea:enabled'));
@@ -191,9 +192,9 @@ export function AiConsultantWidget({onClose,initialQuestion=''}:{onClose:()=>voi
         {card!=='shown' && <>
         {!messages.length && <div className="aic-greeting">
           <div className="aic-welcome">
-            <img src="/images/brand-v1/consultation-wave.svg" alt=""/>
-            <h3>우리 병원 이야기를<br/>어떻게 전할까요?</h3>
-            <p>홍보부터 개원과 운영까지<br/>궁금한 점을 편하게 물어보세요.</p>
+            <ConsultWave />
+            <h3>우리 병의원, 환자가 먼저<br/><span>선택하게 만들려면?</span></h3>
+            <p>병원명만 알려주시면 검색 노출부터<br/>홈페이지·AI 전환까지 바로 짚어드립니다.</p>
           </div>
           <div><div className="aic-sub">이렇게 물어보세요<button onClick={()=>setGroup(1-group)}><RefreshCw size={15}/>다른 질문</button></div>
           <div className="aic-start" key={group}>{starters.slice(group*3,group*3+3).map(([label,text],i)=>{
@@ -212,8 +213,11 @@ export function AiConsultantWidget({onClose,initialQuestion=''}:{onClose:()=>voi
         </>}
         {card==='shown' && <div><ContactLinks/><LeadCard topic={topic} history={messages} dismiss={()=>setCard('dismissed')}/></div>}
       </div>
-      {card!=='shown' && <form className="aic-compose" onSubmit={e=>{e.preventDefault();send(input)}}>
-        <textarea ref={editor} rows={1} aria-label="병원컨설팅 질문" aria-describedby="aic-notice" placeholder="궁금한 점을 입력하세요" maxLength={1500} value={input}
+      {card!=='shown' && <form className="aic-compose"
+        onClick={e=>{if(e.target===e.currentTarget)editor.current?.focus()}}
+        onSubmit={e=>{e.preventDefault();send(input)}}>
+        <textarea ref={editor} rows={1} aria-label="병원명 또는 상담 질문"
+          placeholder={messages.length ? '이어서 질문해 주세요' : '병원명이나 질문을 입력하세요'} maxLength={1500} value={input}
           disabled={waiting} onChange={e=>setInput(e.target.value)}
           onKeyDown={e=>{
             if(e.key==='Enter' && !e.shiftKey && !e.nativeEvent.isComposing && e.keyCode!==229){
@@ -222,7 +226,6 @@ export function AiConsultantWidget({onClose,initialQuestion=''}:{onClose:()=>voi
           }}/>
         <button aria-label="질문 보내기" disabled={waiting||!input.trim()}>{waiting?<LoaderCircle/>:<ArrowUp/>}</button>
       </form>}
-      <p className="aic-notice" id="aic-notice">환자명·증상·의무기록은 입력하지 마세요.<br/>OpenAI가 답변을 생성합니다. 상담창을 닫으면 질문과 답변을 한 통의 이메일로 담당자에게 보냅니다.</p>
     </dialog>
   </>;
 }
