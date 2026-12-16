@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router';
 import { ArrowUp, ArrowUpLeft, LoaderCircle, X, RefreshCw, PencilLine, PanelsTopLeft, Hospital, Sparkles, Search, Clock } from 'lucide-react';
 import { BrandSymbol } from '../BrandSymbol';
@@ -138,27 +139,29 @@ export function AiConsultantWidget({onClose,initialQuestion=''}:{onClose:()=>voi
     el.style.height='44px';
     el.style.height=el.scrollHeight+'px';
   },[input,card]);
-  useEffect(()=>{
+  useLayoutEffect(()=>{
     const node=dialog.current!, origin=document.activeElement;
-    const before=document.body.style.overflow;
-    document.body.style.overflow='hidden';
-    node.showModal();
-    close.current?.focus({preventScroll:true});
+    const page=document.documentElement;
     const viewport=window.visualViewport;
     const resize=()=>{
-      const mobile=window.innerWidth<768 && viewport;
-      node.style.height=mobile?mobile.height+'px':'';
-      node.style.top=mobile?mobile.offsetTop+'px':'';
+      // The white dialog stays full size. Only its contents track the keyboard.
+      node.style.setProperty('--aic-height', (viewport?.height || window.innerHeight)+'px');
+      node.style.setProperty('--aic-top', (viewport?.offsetTop ?? 0)+'px');
     };
     resize();
+    node.showModal();
+    page.setAttribute('data-aic-open','');
+    close.current?.focus({preventScroll:true});
+    window.addEventListener('resize',resize);
     viewport?.addEventListener('resize',resize);
     viewport?.addEventListener('scroll',resize);
     return ()=>{
+      window.removeEventListener('resize',resize);
       viewport?.removeEventListener('resize',resize);
       viewport?.removeEventListener('scroll',resize);
+      page.removeAttribute('data-aic-open');
       node.close();
-      document.body.style.overflow=before;
-      if (origin instanceof HTMLElement) origin.focus({preventScroll:true});
+      if (origin instanceof HTMLElement && origin.isConnected) origin.focus({preventScroll:true});
     };
   },[]);
   useEffect(()=>{
@@ -208,7 +211,7 @@ export function AiConsultantWidget({onClose,initialQuestion=''}:{onClose:()=>voi
       setOffer(promptLead);
     }
   }
-  return <>
+  return createPortal(
     <dialog ref={dialog} className="aic-panel" role="dialog" aria-modal="true" aria-labelledby="aic-title"
       onCancel={e=>{e.preventDefault();onClose()}} onKeyDown={e=>{
         if (e.key!=='Tab') return;
@@ -217,54 +220,57 @@ export function AiConsultantWidget({onClose,initialQuestion=''}:{onClose:()=>voi
         if (e.shiftKey && document.activeElement===first) {e.preventDefault();last.focus()}
         if (!e.shiftKey && document.activeElement===last) {e.preventDefault();first.focus()}
       }}>
-      <header>
-        <BrandSymbol alt="LS" size={28} />
-        <h2 id="aic-title">AI 상담</h2>
-        <button className="aic-representative" disabled={waiting} onClick={()=>setCard(card==='shown'?'dismissed':'shown')}>{card==='shown'?'대화로 돌아가기':'대표 상담'}</button>
-        <button aria-label="AI 상담 닫기" ref={close} onClick={onClose}><X/></button>
-      </header>
-      <div className="aic-feed" ref={feed}>
-        {card!=='shown' && <>
-        {!messages.length && <div className="aic-greeting">
-          <div className="aic-welcome">
-            <ConsultWave />
-            <h3>우리 병의원, 환자가 먼저<br/><span>선택하게 만들려면?</span></h3>
-            <p>병원명만 알려주시면 검색 노출부터<br/>홈페이지·AI 전환까지 바로 짚어드립니다.</p>
-          </div>
-          <div><div className="aic-sub">이렇게 물어보세요<button onClick={()=>setGroup(1-group)}><RefreshCw size={15}/>다른 질문</button></div>
-          <div className="aic-start" key={group}>{starters.slice(group*3,group*3+3).map(([label,text],i)=>{
-            const Icon=icons[i+group*3];
-            return <button key={label} onClick={()=>{setInput(text);editor.current?.focus()}}><Icon size={20}/>{text}<ArrowUpLeft size={17}/></button>;
-          })}</div></div>
-        </div>}
-        <div aria-live="polite">{messages.map((m,i)=>
-          <div key={i} className={'aic-bubble '+m.role}>
-            {m.role==='assistant' ? <AssistantReply text={m.content}/> : m.content}
-          </div>
-        )}</div>
-        {waiting && <Waiting/>}
-        {reportFailed && <p role="status">담당자에게 대화를 전달하지 못했습니다. 회신이 필요하면 상담을 신청해 주세요.</p>}
-        {error!==null && <div role="alert" className="aic-error">{failures[error]}
-          {error===500 && <button onClick={()=>send(messages.at(-1)!.content,true)}>다시 시도</button>}
-          {(error===429||error===503) && <ContactLinks/>}</div>}
-        <div className="aic-chips">{suggestions.map((s,i)=><button key={i} disabled={waiting} onClick={()=>send(s)}>{s}</button>)}</div>
-        {offer && !waiting && <button className="aic-follow" onClick={()=>setCard('shown')}>석현이 대표에게 상담 신청</button>}
-        </>}
-        {card==='shown' && <div><ContactLinks/><LeadCard draft={leadDraft} topic={topic} history={messages} dismiss={()=>setCard('dismissed')}/></div>}
+      <div className="aic-viewport">
+        <header>
+          <BrandSymbol alt="LS" size={28} />
+          <h2 id="aic-title">AI 상담</h2>
+          <button className="aic-representative" disabled={waiting} onClick={()=>setCard(card==='shown'?'dismissed':'shown')}>{card==='shown'?'대화로 돌아가기':'대표 상담'}</button>
+          <button aria-label="AI 상담 닫기" ref={close} onClick={onClose}><X/></button>
+        </header>
+        <div className="aic-feed" ref={feed}>
+          {card!=='shown' && <>
+          {!messages.length && <div className="aic-greeting">
+            <div className="aic-welcome">
+              <ConsultWave />
+              <h3>우리 병의원, 환자가 먼저<br/><span>선택하게 만들려면?</span></h3>
+              <p>병원명만 알려주시면 검색 노출부터<br/>홈페이지·AI 전환까지 바로 짚어드립니다.</p>
+            </div>
+            <div><div className="aic-sub">이렇게 물어보세요<button onClick={()=>setGroup(1-group)}><RefreshCw size={15}/>다른 질문</button></div>
+            <div className="aic-start" key={group}>{starters.slice(group*3,group*3+3).map(([label,text],i)=>{
+              const Icon=icons[i+group*3];
+              return <button key={label} onClick={()=>{setInput(text);editor.current?.focus()}}><Icon size={20}/>{text}<ArrowUpLeft size={17}/></button>;
+            })}</div></div>
+          </div>}
+          <div aria-live="polite">{messages.map((m,i)=>
+            <div key={i} className={'aic-bubble '+m.role}>
+              {m.role==='assistant' ? <AssistantReply text={m.content}/> : m.content}
+            </div>
+          )}</div>
+          {waiting && <Waiting/>}
+          {reportFailed && <p role="status">담당자에게 대화를 전달하지 못했습니다. 회신이 필요하면 상담을 신청해 주세요.</p>}
+          {error!==null && <div role="alert" className="aic-error">{failures[error]}
+            {error===500 && <button onClick={()=>send(messages.at(-1)!.content,true)}>다시 시도</button>}
+            {(error===429||error===503) && <ContactLinks/>}</div>}
+          <div className="aic-chips">{suggestions.map((s,i)=><button key={i} disabled={waiting} onClick={()=>send(s)}>{s}</button>)}</div>
+          {offer && !waiting && <button className="aic-follow" onClick={()=>setCard('shown')}>석현이 대표에게 상담 신청</button>}
+          </>}
+          {card==='shown' && <div><ContactLinks/><LeadCard draft={leadDraft} topic={topic} history={messages} dismiss={()=>setCard('dismissed')}/></div>}
+        </div>
+        {card!=='shown' && <form className="aic-compose"
+          onClick={e=>{if(e.target===e.currentTarget)editor.current?.focus()}}
+          onSubmit={e=>{e.preventDefault();send(input)}}>
+          <textarea ref={editor} rows={1} aria-label="병원명 또는 상담 질문"
+            placeholder={messages.length ? '이어서 질문해 주세요' : '병원명이나 질문을 입력하세요'} maxLength={1500} value={input}
+            disabled={waiting} onChange={e=>setInput(e.target.value)}
+            onKeyDown={e=>{
+              if(e.key==='Enter' && !e.shiftKey && !e.nativeEvent.isComposing && e.keyCode!==229){
+                e.preventDefault(); send(input);
+              }
+            }}/>
+          <button aria-label="질문 보내기" disabled={waiting||!input.trim()}>{waiting?<LoaderCircle/>:<ArrowUp/>}</button>
+        </form>}
       </div>
-      {card!=='shown' && <form className="aic-compose"
-        onClick={e=>{if(e.target===e.currentTarget)editor.current?.focus()}}
-        onSubmit={e=>{e.preventDefault();send(input)}}>
-        <textarea ref={editor} rows={1} aria-label="병원명 또는 상담 질문"
-          placeholder={messages.length ? '이어서 질문해 주세요' : '병원명이나 질문을 입력하세요'} maxLength={1500} value={input}
-          disabled={waiting} onChange={e=>setInput(e.target.value)}
-          onKeyDown={e=>{
-            if(e.key==='Enter' && !e.shiftKey && !e.nativeEvent.isComposing && e.keyCode!==229){
-              e.preventDefault(); send(input);
-            }
-          }}/>
-        <button aria-label="질문 보내기" disabled={waiting||!input.trim()}>{waiting?<LoaderCircle/>:<ArrowUp/>}</button>
-      </form>}
-    </dialog>
-  </>;
+    </dialog>,
+    document.body
+  );
 }

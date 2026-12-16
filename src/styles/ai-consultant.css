@@ -9,7 +9,9 @@
 }
 .aic-panel::backdrop { background:#0a162832; }
 .aic-panel[open] { display:flex; flex-direction:column; }
-.aic-panel > * { flex:none; }
+.aic-viewport { display:flex; flex-direction:column; flex:1; min-height:0; }
+.aic-viewport > * { flex:none; }
+html[data-aic-open] body { overflow:hidden; }
 .aic-panel :is(button,a) {
   min-width:44px; min-height:44px; display:inline-flex; align-items:center; justify-content:center;
   color:inherit; text-decoration:none; font:inherit; font-weight:600; cursor:pointer; border-radius:12px;
@@ -73,7 +75,6 @@
 @keyframes aic-dot { to { opacity:.2; transform:translateY(-4px); } }
 @keyframes aic-spin { to { transform:rotate(360deg); } }
 @media(max-width:767px) {
-  .aic-panel { inset:0; height:100dvh; width:100%; border-radius:0; }
   .aic-panel header { padding-top:calc(10px + env(safe-area-inset-top)); }
   .aic-start { grid-template-columns:1fr; }
   .aic-panel header span { font-size:11px; }
@@ -206,11 +207,47 @@
 .aic-panel .aic-chips button{border-radius:30px;color:#1056bf;background:#eff5ff;border:0}
 .aic-panel .aic-lead{margin-top:12px;font-size:14px}
 .aic-panel .aic-feed:last-child{padding-bottom:max(18px,env(safe-area-inset-bottom))}
-@media(max-width:767px){
- /* iOS can show the area outside the resized dialog under the keyboard toolbar. */
- .aic-panel::backdrop{background:white;-webkit-backdrop-filter:none;backdrop-filter:none}
- .aic-panel{--gap:20px;inset:0;width:100%;height:100dvh;border-radius:0;box-shadow:none}
- .aic-panel header{padding-top:calc(10px + env(safe-area-inset-top))}
+@media (max-width:767px), (max-width:1023px) and (orientation:landscape) and (pointer:coarse) {
+  /* iOS Chrome can composite the page itself below the visual viewport.
+     Hide the page without unmounting it or changing its scroll geometry. */
+  html[data-aic-open], html[data-aic-open] body {
+    background:white;
+    overflow:hidden;
+    overscroll-behavior:none;
+  }
+  html[data-aic-open] body > #root {
+    visibility:hidden;
+    opacity:0;
+    pointer-events:none;
+  }
+  .aic-panel::backdrop { background:white; -webkit-backdrop-filter:none; backdrop-filter:none; }
+  .aic-panel[open] {
+    --gap:20px;
+    inset:0;
+    width:100%;
+    height:100%;
+    min-height:100lvh;
+    background:white;
+    border-radius:0;
+    box-shadow:none;
+    overflow:hidden;
+  }
+  .aic-viewport {
+    position:absolute;
+    inset:var(--aic-top,0px) 0 auto;
+    height:var(--aic-height,100dvh);
+    background:white;
+    overflow:auto;
+    overscroll-behavior:contain;
+    container:aic-chat / size;
+  }
+  .aic-panel header { padding-top:calc(10px + env(safe-area-inset-top)); }
+  @container aic-chat (max-height:500px) {
+    .aic-panel .aic-compose { margin-block:6px 12px; }
+    .aic-panel .aic-wave { height:clamp(40px,14cqh,70px); }
+    .aic-panel .aic-welcome h3 { font-size:22px; }
+    .aic-panel .aic-welcome p { margin-top:5px; font-size:14px; }
+  }
 }
 @media(max-width:370px),(max-height:720px){
  .aic-panel{--gap:14px}
@@ -226,7 +263,7 @@
   .aic-panel .aic-start button{min-height:44px}
 }
 @media(prefers-reduced-motion:no-preference){
- .aic-panel[open]{animation:ax-rise .38s cubic-bezier(.17,.8,.3,1)}
+ .aic-panel[open] .aic-viewport{animation:ax-rise .38s cubic-bezier(.17,.8,.3,1)}
  .aic-panel .aic-start button,.aic-bubble,.aic-panel .aic-lead{animation:ax-rise .36s ease-out backwards}
  .aic-start button:nth-child(2){animation-delay:.055s}
  .aic-start button:nth-child(3){animation-delay:.11s}
