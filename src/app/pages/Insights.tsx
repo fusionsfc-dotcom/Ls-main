@@ -5,7 +5,7 @@ import { ReportArchive } from '../components/medical/ReportArchive';
 import { insightsData } from '../data/insightsData';
 import { brand } from '../data/medicalPositioning';
 const recommended = [
-  '/reports/hospital-ax/ls-ax-hospital-2026-12-15.html',
+  '/reports/hospital-ax/ls-ax-hospital-2026-12-16.html',
   '/reports/weekly/hospital-strategy-2026-06-w4',
   '/report/cancer-journey-execution-manual'
 ].map(link => insightsData.find(report=>report.link === link)!);

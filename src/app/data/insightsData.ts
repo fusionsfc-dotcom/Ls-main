@@ -23,6 +23,23 @@ export const insightsData: InsightItem[] = [
   "domain": "healthcare",
   "medicalBoard": "hospital-ax",
   "category": "병원·헬스케어 AI·AX",
+  "title": "병원 AI의 성능표에 ‘답하지 못한 건수’도 넣으세요",
+  "date": "2026.12.16",
+  "publishedAt": "2026-12-16",
+  "excerpt": "다나파버의 백혈병 분류 연구와 국내 원격중환자실 협력 사례를 바탕으로, AI가 답을 내는 범위와 답을 내지 못할 때의 업무 절차를 나눠 점검합니다.",
+  "readTime": "실무 리포트 · 4분",
+  "highlights": [
+    "백혈병 AI의 분석 가능 범위와 판단 보류",
+    "원격중환자실의 협력 운영",
+    "담당자 확인과 수신 실패를 기록하는 방법"
+  ],
+  "isFeatured": true,
+  "link": "/reports/hospital-ax/ls-ax-hospital-2026-12-16.html"
+},
+{
+  "domain": "healthcare",
+  "medicalBoard": "hospital-ax",
+  "category": "병원·헬스케어 AI·AX",
   "title": "병원 AI 도입 전, 환자가 도움받는 경로부터 점검하세요",
   "date": "2026.12.15",
   "publishedAt": "2026-12-15",
