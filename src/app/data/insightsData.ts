@@ -23,6 +23,23 @@ export const insightsData: InsightItem[] = [
   "domain": "healthcare",
   "medicalBoard": "hospital-ax",
   "category": "병원·헬스케어 AI·AX",
+  "title": "AI가 읽는 급여기준, 병원은 적용 날짜부터 확인하세요",
+  "date": "2026.12.17",
+  "publishedAt": "2026-12-17",
+  "excerpt": "심평원이 일부 급여기준을 읽기 쉬운 데이터로 공개했습니다. 원무팀이 출처와 적용 날짜를 확인하고, 확인이 끝나기 전까지 환자에게 확정 답변을 하지 않는 절차를 제안합니다.",
+  "readTime": "실무 리포트 · 4분",
+  "highlights": [
+    "심평원 급여기준 17개 항목 공개",
+    "원문과 실제 적용일 확인",
+    "원무 담당자의 가상 사례 검증"
+  ],
+  "isFeatured": true,
+  "link": "/reports/hospital-ax/ls-ax-hospital-2026-12-17.html"
+},
+{
+  "domain": "healthcare",
+  "medicalBoard": "hospital-ax",
+  "category": "병원·헬스케어 AI·AX",
   "title": "병원 AI의 성능표에 ‘답하지 못한 건수’도 넣으세요",
   "date": "2026.12.16",
   "publishedAt": "2026-12-16",
