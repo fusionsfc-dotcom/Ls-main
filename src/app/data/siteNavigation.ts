@@ -11,7 +11,7 @@ export const mainNavigation = [{
   label: '프로젝트',
   path: '/projects'
 }, {
-  label: '암 리포트',
+  label: '의료트렌드 리포트',
   path: '/insights'
 }, {
   label: 'AX',

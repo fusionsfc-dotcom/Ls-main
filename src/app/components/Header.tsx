@@ -82,7 +82,7 @@ export function Header() {
     {home ? <header className="ax-header ax-home">
       <div className="wrap row">
         <BrandLogo />
-        <nav aria-label="주 메뉴"><a href="#services">서비스</a><a href="#work">프로젝트</a><Link to="/insights">인사이트</Link><a href="#about">대표 소개</a></nav>
+        <nav aria-label="주 메뉴"><a href="#services">서비스</a><a href="#work">프로젝트</a><Link to="/insights">{mainNavigation.find(n => n.path === '/insights')?.label}</Link><a href="#about">대표 소개</a></nav>
         <div className="actions">
           <a className="phone" href={brand.dial} aria-label={'전화 문의 '+brand.phone}><Phone/>{brand.phone}</a>
           <button className="pill" aria-haspopup="dialog" onClick={startConsult}><ConsultButtonLabel /></button>

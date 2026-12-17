@@ -10,7 +10,7 @@ import { DraftCache, InDetailSheet, type InquiryDraft } from './SheetContext';
 const sectionNames: Record<string,string> = {
   '/marketing':'병의원 홍보대행', '/website':'AI 최적화 홈페이지 제작', '/healthcare':'병원 컨설팅',
   '/projects':'병원 프로젝트', '/about':'대표 소개', '/contact':'상담 문의', '/patients':'환자·보호자 안내',
-  '/insights':'암 리포트', '/ax':'AX 개발 사례', '/ax/medical':'의료 AX', '/ax/cases':'산업별 AX',
+  '/insights':'의료트렌드 리포트', '/ax':'AX 개발 사례', '/ax/medical':'의료 AX', '/ax/cases':'산업별 AX',
   '/clinic':'병의원 무료 온라인 진단', '/':'LS AX 컨설팅'
 };
 const offers = {
