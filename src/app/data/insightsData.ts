@@ -23,6 +23,23 @@ export const insightsData: InsightItem[] = [
   "domain": "healthcare",
   "medicalBoard": "hospital-ax",
   "category": "병원·헬스케어 AI·AX",
+  "title": "병원 AI 일일 동향 | 진료기록·상담전화·병원 간 협력",
+  "date": "2026.12.18",
+  "publishedAt": "2026-12-18",
+  "excerpt": "국내외 병원이 AI를 의무기록 초안, 상담전화 분류, 병원 간 전원 협력에 활용한 사례를 살펴봅니다. 실제 운영과 시범 결과, 향후 확대 계획을 구분했습니다.",
+  "readTime": "일일 동향 · 6분",
+  "highlights": [
+    "국내 의료기관의 의무기록·예약·전원 사례",
+    "Duke 암센터 상담전화 분류 시범",
+    "해외 기록 보조 성과와 정책·시장 동향"
+  ],
+  "isFeatured": true,
+  "link": "/reports/hospital-ax/ls-ax-hospital-2026-12-18.html"
+},
+{
+  "domain": "healthcare",
+  "medicalBoard": "hospital-ax",
+  "category": "병원·헬스케어 AI·AX",
   "title": "AI가 읽는 급여기준, 병원은 적용 날짜부터 확인하세요",
   "date": "2026.12.17",
   "publishedAt": "2026-12-17",
