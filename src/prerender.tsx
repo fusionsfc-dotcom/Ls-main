@@ -14,6 +14,7 @@ import { AxMedical } from './app/pages/AxMedical';
 import { AxCases } from './app/pages/AxCases';
 import { Patients } from './app/pages/Patients';
 import { Contact } from './app/pages/Contact';
+import { FreeDiagnosis } from './app/pages/FreeDiagnosis';
 import { ClinicDiagnosis } from './app/pages/ClinicDiagnosis';
 
 // Deliberately allowlist public marketing pages. Never import report bodies or gates here.
@@ -30,7 +31,8 @@ const pages = {
   '/ax/cases': AxCases,
   '/clinic': ClinicDiagnosis,
   '/patients': Patients,
-  '/contact': Contact
+  '/contact': Contact,
+  '/free-diagnosis': FreeDiagnosis
 };
 export function renderPublicMarketingPages() {
   return Object.entries(pages).map(([path, Page]) => {

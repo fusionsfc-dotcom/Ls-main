@@ -1,5 +1,6 @@
 import { sharePreview } from '../src/app/data/sharePreview';
 import { build } from 'esbuild';
+import { legacyPublicHospitalSource, redactPublicHospitalNames } from './free-diagnosis-guard.mjs';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -53,7 +54,16 @@ export async function prerenderMarketingPages(root: string) {
       });}
     `;
     const input=path.join(temporary,'entry.tsx'),output=path.join(temporary,'render.cjs');writeFileSync(input,entry);
-    await build({entryPoints:[input],outfile:output,bundle:true,platform:'node',format:'cjs',packages:'external',jsx:'automatic',alias:{'@':path.join(root,'src')},plugins:[{name:'root-utils',setup(build){build.onResolve({filter:/^\/utils\//},args=>({path:path.join(root,args.path+'.tsx')}));}}],loader:{'.css':'empty'}});
+    await build({entryPoints:[input],outfile:output,bundle:true,platform:'node',format:'cjs',packages:'external',jsx:'automatic',alias:{'@':path.join(root,'src')},plugins:[{
+      name: 'hospital-public-copy-guard',
+      setup(build) {
+        build.onLoad({filter: legacyPublicHospitalSource}, ({path: source}) => ({
+          contents: redactPublicHospitalNames(readFileSync(source, 'utf8')),
+          loader: source.endsWith('.tsx') ? 'tsx' : 'ts',
+          resolveDir: path.dirname(source),
+        }));
+      },
+    }, {name:'root-utils',setup(build){build.onResolve({filter:/^\/utils\//},args=>({path:path.join(root,args.path+'.tsx')}));}}],loader:{'.css':'empty'}});
     const render=createRequire(import.meta.url)(output);
     const seen=new Set<string>();
     for(const report of render.insightsData){

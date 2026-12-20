@@ -24,6 +24,7 @@ import { Ax } from './pages/Ax';
 import { AxMedical } from './pages/AxMedical';
 import { AxCases } from './pages/AxCases';
 import { Contact } from './pages/Contact';
+import { FreeDiagnosis } from './pages/FreeDiagnosis';
 import { ClinicDiagnosis } from './pages/ClinicDiagnosis';
 import { medicalMarketingPaths } from './data/siteNavigation';
 import { SEO } from './components/SEO';
@@ -129,6 +130,7 @@ function PageRoutes() {
             <Route path="/ax/cases" element={<AxCases />} />
             <Route path="/clinic" element={<ClinicDiagnosis />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/free-diagnosis" element={<FreeDiagnosis />} />
             <Route path="/consultation" element={<LegacyRedirect kind="consultation" />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/research" element={<Research />} />

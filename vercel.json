@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "codex/cdx-05-free-diagnosis": false
+    }
+  },
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
@@ -83,6 +88,10 @@
     {
       "source": "/contact",
       "destination": "/contact/index.html"
+    },
+    {
+      "source": "/free-diagnosis",
+      "destination": "/free-diagnosis/index.html"
     },
     {
       "source": "/report/:slug",

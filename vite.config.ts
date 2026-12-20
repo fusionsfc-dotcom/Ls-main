@@ -4,6 +4,7 @@ import { bodyLimit, reportLimit } from './server/consult.js'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { prerenderMarketingPages } from './scripts/prerender'
+import { createLocalDiagnosisMiddleware, legacyPublicHospitalSource, redactPublicHospitalNames } from './scripts/free-diagnosis-guard.mjs'
 
 const SITE_URL = 'https://www.lsconsulting.co.kr'
 
@@ -74,6 +75,21 @@ export default defineConfig(({ mode }) => {
     plugins: [
       devApiRoutes(env),
       figmaAssetFallback(),
+      {
+        name: 'free-diagnosis-guard',
+        enforce: 'pre',
+        transform(source, id) {
+          if (!legacyPublicHospitalSource.test(id.split('?')[0])) return
+          const safe = redactPublicHospitalNames(source)
+          return safe === source ? undefined : { code: safe, map: null }
+        },
+        configureServer(server) {
+          server.middlewares.use(createLocalDiagnosisMiddleware())
+        },
+        configurePreviewServer(server) {
+          server.middlewares.use(createLocalDiagnosisMiddleware())
+        },
+      },
       { name: 'prerender-medical-marketing', apply: 'build', writeBundle: { sequential: true, order: 'post', handler: () => prerenderMarketingPages(__dirname) } },
       // The React and Tailwind plugins are both required for Make, even if
       // Tailwind is not being actively used – do not remove them
@@ -91,6 +107,7 @@ export default defineConfig(({ mode }) => {
     assetsInclude: ['**/*.svg', '**/*.csv'],
 
     server: {
+      fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/scripts/free-diagnosis-guard.mjs'] },
       port: 5174,
       proxy: {
         '/api/claude': {

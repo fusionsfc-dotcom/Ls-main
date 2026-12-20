@@ -31,7 +31,7 @@ export function Healthcare() {
           <h2>입원 상담 흐름 진단</h2>
           <p className="med-lead">보호자가 홈페이지를 읽고도 같은 질문으로 다시 전화한다면, 웹 안내와 직원의 답변을 함께 살펴봅니다. 누가 언제 회신하는지도 확인합니다.</p>
           <p className="med-note">AI나 별도 프로그램을 도입하지 않아도 진단을 받을 수 있습니다.</p>
-          <div className="med-actions"><ActionLink to="/contact?topic=diagnosis">병원컨설팅 문의</ActionLink></div>
+          <div className="med-actions"><ActionLink to="/contact?topic=diagnosis">병원컨설팅 문의</ActionLink><ActionLink to="/free-diagnosis" secondary>무료 진단과 상품 가격</ActionLink></div>
         </div>
         <div className="consulting-output">
           <h3>진단 산출물 예시</h3>
