@@ -2,7 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": {
     "deploymentEnabled": {
-      "codex/cdx-05-free-diagnosis": false
+      "codex/cdx-05-free-diagnosis": false,
+      "release/2026-12-21-cdx-batch": false
     }
   },
   "buildCommand": "npm run build",
