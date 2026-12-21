@@ -4,10 +4,7 @@ import { RelatedReports } from '../components/RelatedReports';
 import { usePdfDownload } from '../hooks/usePdfDownload';
 
 export function HospitalSwitchResearch() {
-  const handleDownloadPDF = usePdfDownload(
-    'LS AX 컨설팅_암환자는언제병원을바꾸는가.pdf',
-    '암 환자는 언제 병원을 바꾸는가 - 치료가 아니라 관리 경험에서 결정이 갈린다'
-  );
+  const handleDownloadPDF = usePdfDownload('LS AX 컨설팅_암환자는언제병원을바꾸는가.pdf');
 
   return (
     <div id="report-content" className="min-h-screen bg-white pt-20">

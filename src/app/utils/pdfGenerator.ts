@@ -1,7 +1,48 @@
 export interface PDFOptions {
   filename: string;
   elementId?: string;
+  element?: HTMLElement | null;
   excludeSelectors?: string[];
+}
+
+const canvasColorProperties = [
+  'color', 'background-color', 'background-image',
+  'border-top-color', 'border-right-color', 'border-bottom-color', 'border-left-color',
+  'box-shadow', 'text-decoration-color', 'text-shadow', '-webkit-text-stroke-color',
+];
+const modernColor = /\b(?:oklch|oklab|lch|lab|color)\([^()]*\)/gi;
+
+function prepareCaptureColors(documentClone: Document, report: HTMLElement) {
+  const view = documentClone.defaultView;
+  const pixel = documentClone.createElement('canvas');
+  pixel.width = pixel.height = 1;
+  const context = pixel.getContext('2d', { willReadFrequently: true });
+  if (!view || !context) return;
+
+  const convertedColors = new Map<string, string>();
+  const toRgba = (color: string) => {
+    const cached = convertedColors.get(color);
+    if (cached) return cached;
+    context.clearRect(0, 0, 1, 1);
+    context.fillStyle = color;
+    context.fillRect(0, 0, 1, 1);
+    const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data;
+    const rgba = 'rgba(' + red + ', ' + green + ', ' + blue + ', ' + alpha / 255 + ')';
+    convertedColors.set(color, rgba);
+    return rgba;
+  };
+
+  // html2canvas cannot parse modern computed colors. Only the capture clone uses RGBA.
+  const nodes = [documentClone.documentElement, documentClone.body, report,
+    ...report.querySelectorAll<HTMLElement | SVGElement>('*')];
+  for (const node of nodes) {
+    const computed = view.getComputedStyle(node);
+    for (const property of canvasColorProperties) {
+      const value = computed.getPropertyValue(property);
+      const converted = value.replace(modernColor, toRgba);
+      if (converted !== value) node.style.setProperty(property, converted, 'important');
+    }
+  }
 }
 
 export async function generatePDF(options: PDFOptions): Promise<void> {
@@ -9,7 +50,7 @@ export async function generatePDF(options: PDFOptions): Promise<void> {
 
   try {
     // 다운로드 시작 표시
-    const element = document.getElementById(elementId);
+    const element = options.element === undefined ? document.getElementById(elementId) : options.element;
     if (!element) {
       console.error(`Element with id "${elementId}" not found`);
       alert('PDF 생성 대상 요소를 찾을 수 없습니다.');
@@ -49,16 +90,15 @@ export async function generatePDF(options: PDFOptions): Promise<void> {
       logging: false,
       backgroundColor: '#ffffff',
       windowWidth: element.scrollWidth,
-      windowHeight: element.scrollHeight
+      windowHeight: element.scrollHeight,
+      onclone: prepareCaptureColors,
+    }).finally(() => {
+      // 캡처에 실패하더라도 현재 화면을 복구합니다.
+      excludedElements.forEach(({ element, originalDisplay }) => {
+        element.style.display = originalDisplay;
+      });
+      window.scrollTo(0, originalScrollPosition);
     });
-
-    // 제외했던 요소들 다시 표시
-    excludedElements.forEach(({ element, originalDisplay }) => {
-      element.style.display = originalDisplay;
-    });
-
-    // 스크롤 위치 복원
-    window.scrollTo(0, originalScrollPosition);
 
     // 캔버스를 이미지로 변환
     const imgData = canvas.toDataURL('image/png');

@@ -2,21 +2,14 @@ import { Download, ArrowRight, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router';
 import { useState } from 'react';
 import { RelatedReports } from '../components/RelatedReports';
-import { generatePDF } from '../utils/pdfGenerator';
+import { usePdfDownload } from '../hooks/usePdfDownload';
 
 export function PatientPersonaExecution() {
   const [openAccordion, setOpenAccordion] = useState<string | null>(null);
+  const handleDownloadPDF = usePdfDownload('LS AX 컨설팅_암환자질문유형기반병원컨설팅실행보고서.pdf');
 
   const toggleAccordion = (id: string) => {
     setOpenAccordion(openAccordion === id ? null : id);
-  };
-
-  const handleDownloadPDF = () => {
-    generatePDF('report-content', {
-      filename: 'LS AX 컨설팅_암환자질문유형기반병원컨설팅실행보고서.pdf',
-      title: '암환자 및 보호자 질문 유형 기반 병원컨설팅 실행 보고서',
-      excludeSelectors: ['header', 'footer', '.no-pdf']
-    });
   };
 
   // 6대 페르소나 데이터
