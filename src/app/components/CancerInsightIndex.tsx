@@ -135,13 +135,13 @@ export function CancerInsightIndex() {
           className="mb-12"
         >
           <div className="text-blue-400 text-xs font-semibold tracking-widest uppercase mb-3">
-            WEEKLY PVM INDEX
+            주간 환자 인사이트
           </div>
           <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">
             이번 주 암 환자 체감지수
           </h2>
           <p className="text-gray-400 text-lg">
-            PVM™ 환자 니즈 분석 DB 기반 주간 인사이트 요약
+            환자 니즈 분석 자료 기반 주간 인사이트 요약
           </p>
         </motion.div>
 

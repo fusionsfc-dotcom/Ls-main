@@ -268,7 +268,7 @@ export function BreastCancerStageCareStrategyReport() {
   return (
     <div className="min-h-screen bg-white">
       <SEO
-        title="유방암 환자 니즈 기반 치료 단계별 케어 전략 리포트 – PVM 데이터 기반 병원컨설팅 가이드 –"
+        title="유방암 환자 니즈 기반 치료 단계별 케어 전략 리포트 – 환자 경험 자료 기반 병원컨설팅 가이드 –"
         description="2026년 3월 620건의 데이터 분석 결과. 환자는 치료보다 “치료를 버티는 방법”을 더 많이 묻고 있습니다. 병원의 실제 운영 전략을 재정의합니다."
         url="https://www.lsconsulting.co.kr/report/breast-cancer-stage-care-strategy"
       />
@@ -294,7 +294,7 @@ export function BreastCancerStageCareStrategyReport() {
         <section className="pt-32 pb-20 px-8 lg:px-16" style={{ background: 'linear-gradient(135deg, #0E1B3D 0%, #0F2B46 100%)' }}>
           <div className="max-w-[1200px] mx-auto">
             <div className="inline-block px-4 py-2 rounded-full text-sm mb-6 border" style={{ borderColor: BLUE, color: BLUE }}>
-              PVM INSIGHT REPORT
+              환자 경험 리포트
             </div>
             <h1 className="text-4xl lg:text-6xl font-bold mb-6 leading-tight text-white">
               유방암 환자 니즈 기반
@@ -838,7 +838,7 @@ export function BreastCancerStageCareStrategyReport() {
                 className="inline-flex items-center justify-center px-8 py-4 rounded-lg font-semibold transition-all hover:bg-[#0F2B46] hover:text-white border-2"
                 style={{ borderColor: NAVY_900, color: NAVY_900 }}
               >
-                PVM 기반 컨설팅 문의
+                환자 경험 자료 기반 컨설팅 문의
               </Link>
             </div>
           </div>

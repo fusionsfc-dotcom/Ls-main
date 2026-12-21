@@ -23,7 +23,7 @@ export function HospitalSwitchResearch() {
         </p>
         
         <div className="flex flex-wrap gap-4 text-sm pb-8 border-b" style={{ color: '#666666' }}>
-          <span>PVM 데이터 기반 전략 연구</span>
+          <span>환자 경험 자료 기반 전략 연구</span>
           <span>•</span>
           <span>2026년 2월 분석</span>
           <span>•</span>
@@ -40,7 +40,7 @@ export function HospitalSwitchResearch() {
         <div className="grid md:grid-cols-3 gap-6">
           <div className="p-6 rounded-lg report-editorial-panel" style={{ backgroundColor: '#F7F7F7' }}>
             <div className="text-sm mb-2" style={{ color: '#666666' }}>분석 데이터</div>
-            <div className="text-2xl font-bold" style={{ color: '#0F2B46' }}>2026년 2월 PVM 531건</div>
+            <div className="text-2xl font-bold" style={{ color: '#0F2B46' }}>2026년 2월 환자 경험 자료 531건</div>
           </div>
           
           <div className="p-6 rounded-lg report-editorial-panel" style={{ backgroundColor: '#F7F7F7' }}>

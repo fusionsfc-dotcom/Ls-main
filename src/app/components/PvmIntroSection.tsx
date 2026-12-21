@@ -92,7 +92,7 @@ export function PvmIntroSection() {
             </div>
             
             <h1 className="text-5xl lg:text-6xl font-bold mb-4 tracking-tight" style={{ color: '#0E1B3D' }}>
-              PVM™
+              환자 경험 자료
             </h1>
             
             <h2 className="text-3xl lg:text-4xl mb-4" style={{ color: '#3A6FF8' }}>
@@ -110,7 +110,7 @@ export function PvmIntroSection() {
               </p>
               
               <p className="font-bold">
-                PVM™은 단순 설문조사가 아닌<br />
+                환자 경험 분석은 단순 설문조사가 아닌<br />
                 질환별·치료단계별·증상별·감정패턴별로 매핑된 국내 최대 규모의 암 환자 니즈 분석 DB입니다.
               </p>
             </div>
@@ -189,7 +189,7 @@ export function PvmIntroSection() {
         </div>
       </section>
 
-      {/* 3️⃣ PVM 작동 구조 설명 영역 */}
+      {/* 3️⃣ 환자 경험 자료 작동 구조 설명 영역 */}
       <section className="py-20 px-8 lg:px-16 bg-gray-50">
         <div className="max-w-[1400px] mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-start">
@@ -201,7 +201,7 @@ export function PvmIntroSection() {
               transition={{ duration: 0.6 }}
             >
               <h2 className="text-3xl lg:text-4xl font-bold mb-8" style={{ color: '#0E1B3D' }}>
-                PVM은 어떻게 작동하는가
+                환자 경험을 어떻게 분석할까요?
               </h2>
               
               <div className="space-y-6">
@@ -284,11 +284,11 @@ export function PvmIntroSection() {
         </div>
       </section>
 
-      {/* 4️⃣ 왜 PVM이 병원에 중요한가 */}
+      {/* 4️⃣ 환자 경험은 왜 병원에 중요할까요? */}
       <section className="py-20 px-8 lg:px-16 bg-white">
         <div className="max-w-[1400px] mx-auto">
           <h2 className="text-3xl lg:text-4xl font-bold mb-12 text-center" style={{ color: '#0E1B3D' }}>
-            왜 PVM이 병원에 중요한가
+            환자 경험은 왜 병원에 중요할까요?
           </h2>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -448,7 +448,7 @@ export function PvmIntroSection() {
           >
             <p className="text-3xl lg:text-4xl leading-relaxed text-white font-bold">
               "환자 니즈를 모르면<br className="md:hidden" /> 의료서비스는 완성될 수 없습니다.<br />
-              <span style={{ color: '#3A6FF8' }}>PVM™은 병원의 전략을<br className="md:hidden" /> 환자의 언어로 재설계합니다.</span>"
+              <span style={{ color: '#3A6FF8' }}>환자 경험 분석은 병원의 전략을<br className="md:hidden" /> 환자의 언어로 재설계합니다.</span>"
             </p>
           </motion.div>
         </div>

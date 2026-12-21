@@ -61,7 +61,7 @@ export function PvmReport() {
     const cancerLabel =
       CANCER_TYPES.find((c) => c.value === cancerType)?.label ?? '전체';
 
-    return `당신은 의료 데이터 분석 전문가입니다. 아래는 ${cancerLabel} 환자 PVM(Patient Voice Mining) 데이터입니다 (총 ${data.length}건, 샘플 50건 표시).
+    return `당신은 의료 데이터 분석 전문가입니다. 아래는 ${cancerLabel} 환자 경험 자료(Patient Voice Mining) 데이터입니다 (총 ${data.length}건, 샘플 50건 표시).
 
 데이터:
 ${summary}
@@ -139,8 +139,8 @@ ${summary}
           <span className="inline-block px-4 py-1.5 rounded-full text-white text-sm font-medium mb-4" style={{ backgroundColor: '#0F2B46' }}>
             AI 리포트
           </span>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">PVM 데이터 분석 리포트</h1>
-          <p className="text-gray-500">Supabase에서 실시간 PVM 데이터를 조회하고 Claude AI로 분석합니다.</p>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">환자 경험 자료 분석 리포트</h1>
+          <p className="text-gray-500">Supabase에서 실시간 환자 경험 자료를 조회하고 Claude AI로 분석합니다.</p>
         </div>
 
         {/* Controls */}

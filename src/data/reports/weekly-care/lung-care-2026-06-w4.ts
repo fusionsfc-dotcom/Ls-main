@@ -6,8 +6,8 @@ export const report: WeeklyCareReportData = {
     "title": "폐암 환자 케어 리포트",
     "subtitle": "수술 후 · 항암 중 · 방사선 치료 중 · 면역재활 단계별 현장 정보",
     "issue": "제4호  ·  2026-06-13",
-    "dataBasis": "폐암 PVM(환자 실제 목소리) 456건 기반 — 수술후 231건 · 항암중 154건 · 방사선중 34건 · 면역재활 37건 (출처: LS컨설팅 PVM 데이터셋 / 01_PVM)",
-    "intro": "본 리포트는 환자 실제 목소리(PVM)를 단계별로 정리한 정보 자료입니다. LS컨설팅 · 암환자 케어 콘텐츠 / lsconsulting.co.kr",
+    "dataBasis": "폐암 환자 목소리 자료 456건 기반 — 수술후 231건 · 항암중 154건 · 방사선중 34건 · 면역재활 37건 (출처: LS컨설팅 환자 경험 자료)",
+    "intro": "본 리포트는 환자의 실제 목소리를 단계별로 정리한 정보 자료입니다. LS컨설팅 · 암환자 케어 콘텐츠 / lsconsulting.co.kr",
     "totalCases": 456
   },
   "sections": [

@@ -32,10 +32,10 @@ export function PvmPractice() {
   return <section id="pvm-practice" className="med-section pvm-practice">
     <div className="med-wrap">
       <div className="med-section-heading pvm-practice-heading">
-        <div><Eyebrow>암병원 상담 사례 · PVM</Eyebrow><h2>환자가 묻기 전에 안내합니다</h2></div>
+        <div><Eyebrow>암병원 상담 사례</Eyebrow><h2>환자가 묻기 전에 안내합니다</h2></div>
         <p>환자의 질문과 경험을 분석해 병원 안내에서 빠진 내용을 찾습니다.</p>
       </div>
-      <div className="pvm-practice-tabs" role="tablist" aria-label="PVM 서비스 설계 사례">{scenarios.map((s,i)=><button key={s.label} ref={el=>{tabs.current[i]=el;}} type="button" role="tab" id={`${id}-tab-${i}`} aria-selected={active===i} aria-controls={`${id}-panel`} tabIndex={active===i?0:-1} onClick={()=>setActive(i)} onKeyDown={e=>{
+      <div className="pvm-practice-tabs" role="tablist" aria-label="환자 경험을 반영한 서비스 설계 사례">{scenarios.map((s,i)=><button key={s.label} ref={el=>{tabs.current[i]=el;}} type="button" role="tab" id={`${id}-tab-${i}`} aria-selected={active===i} aria-controls={`${id}-panel`} tabIndex={active===i?0:-1} onClick={()=>setActive(i)} onKeyDown={e=>{
         let next=i;
         if(e.key==='ArrowRight')next=(i+1)%scenarios.length;
         else if(e.key==='ArrowLeft')next=(i+scenarios.length-1)%scenarios.length;
@@ -67,7 +67,7 @@ export function PvmPractice() {
             {evidence.asOf.replaceAll('-', '.')} 집계 · 축적된 자료 문서 {evidence.documents.toLocaleString('ko-KR')}건 중 환자 목소리 자료 {evidence.patientVoiceDocuments.toLocaleString('ko-KR')}건 · 문서 사이의 연결 {evidence.resolvedConnections.toLocaleString('ko-KR')}개
           </p>
         </details>
-        <Link to="/insights#medical-reports">PVM 보고서 살펴보기<ArrowUpRight size={17}/></Link></div>
+        <Link to="/insights#medical-reports">환자 경험 리포트 살펴보기<ArrowUpRight size={17}/></Link></div>
     </div>
   </section>;
 }

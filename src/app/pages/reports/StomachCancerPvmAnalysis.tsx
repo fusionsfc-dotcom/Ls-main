@@ -90,7 +90,7 @@ export function StomachCancerPvmAnalysis() {
           </p>
 
           <p className="text-lg lg:text-xl mb-8 leading-relaxed" style={{ color: '#0E1B3D', opacity: 0.7 }}>
-            최근 1개월 PVM 분석 결과,<br />
+            최근 1개월 환자 경험 분석 결과,<br />
             위암 환자의 질문은 치료 자체보다<br />
             회복 과정의 불확실성에서 집중되었습니다.
           </p>

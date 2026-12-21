@@ -18,7 +18,7 @@ export function WeeklyCareReportRoute() {
     <WeeklyCareReportPage
       data={data}
       canonicalPath={`/reports/weekly/${slug}`}
-      voicesLabel={isHospitalStrategy ? '환자 니즈 신호' : '현장의 목소리 (환자 PVM)'}
+      voicesLabel={isHospitalStrategy ? '환자 니즈 신호' : '환자의 목소리'}
       deptLabel={isHospitalStrategy ? '원장님 병원이 준비해볼 수 있는 것' : '부서별 케어 연결 정보'}
     />
   );

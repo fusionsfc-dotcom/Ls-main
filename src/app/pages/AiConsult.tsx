@@ -246,7 +246,7 @@ export function AiConsult() {
                     </div>
                   </div>
                   <div className="flex justify-center gap-2 flex-wrap mb-6">
-                    {['PVM 환자 데이터 기반', '10년 현장 경험', '건강보험 실무 반영'].map(badge => (
+                    {['환자 경험 자료 기반', '10년 현장 경험', '건강보험 실무 반영'].map(badge => (
                       <span key={badge} className="text-xs font-medium px-3 py-1 rounded-full"
                             style={{ backgroundColor: 'var(--navy-100)', color: 'var(--navy-700)' }}>{badge}</span>
                     ))}

@@ -34,7 +34,7 @@ export function BreastCancerReport() {
     <div className="min-h-screen bg-white py-32 px-8 lg:px-16">
       <Helmet>
         <title>유방암 환자 니즈 분석 리포트 | LS AX Consulting</title>
-        <meta name="description" content="2026년 2월 유방암 환자 140건 PVM 데이터 기반 니즈 분석. 호르몬 치료 장기 관리, 회복 프로그램 전략 인사이트 제공." />
+        <meta name="description" content="2026년 2월 유방암 환자 경험 자료 140건을 바탕으로 환자의 필요를 분석합니다. 호르몬 치료 장기 관리, 회복 프로그램 전략 인사이트 제공." />
         
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="article" />
@@ -66,7 +66,7 @@ export function BreastCancerReport() {
         </h1>
         
         <p className="text-xl mb-8" style={{ color: '#666666' }}>
-          PVM 데이터 140건 기반 전략 인사이트
+          환자 경험 자료 140건 기반 전략 인사이트
         </p>
         
         <div className="flex flex-wrap gap-4 text-sm pb-8 border-b" style={{ color: '#666666' }}>

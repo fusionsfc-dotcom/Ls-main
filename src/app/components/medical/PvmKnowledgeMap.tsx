@@ -12,14 +12,14 @@ const topics = [
 
 /** Topic-level editorial map. It does not label individual private source records. */
 export function PvmKnowledgeMap() {
-  return <aside className="pvm-knowledge" aria-label="PVM 서버의 자료와 주제 연결">
-    <p className="pvm-knowledge-kicker"><span />PVM SERVER · CONNECTED KNOWLEDGE</p>
+  return <aside className="pvm-knowledge" aria-label="환자 경험 자료의 주제 연결">
+    <p className="pvm-knowledge-kicker"><span />환자 경험 자료 · 주제 연결</p>
     <h2>암을 이해하는 정보,<br /><em>환자를 이해하는 연결.</em></h2>
     <p className="pvm-hope-line">경험을 지식으로, 연결을 더 나은 내일로.</p>
     <div className="pvm-constellation" aria-label="암 정보와 환자 경험이 연결되는 여섯 가지 주제">
       {topics.map(t=><div key={t.title} className={`pvm-constellation-topic pvm-map-${t.color}`} style={{left:`${t.x}%`,top:`${t.y}%`}}><i className="pvm-constellation-anchor" aria-hidden="true"/><strong>{t.title}</strong><span>{t.detail}</span></div>)}
     </div>
-    <div className="pvm-evidence" aria-label="PVM 자료 규모">
+    <div className="pvm-evidence" aria-label="환자 경험 자료 규모">
       <div><strong>{evidence.documents.toLocaleString('en-US')}</strong><span>축적된 자료 문서</span></div>
       <div><strong>{evidence.resolvedConnections.toLocaleString('en-US')}</strong><span>문서 사이의 연결</span></div>
       <div><strong>{evidence.patientVoiceDocuments.toLocaleString('en-US')}</strong><span>환자 목소리 자료</span></div>

@@ -112,7 +112,7 @@ export function ReportDetail() {
         </p>
         
         <div className="flex flex-wrap gap-4 text-sm pb-8 border-b" style={{ color: '#666666' }}>
-          <span>PVM 데이터 기반</span>
+          <span>환자 경험 자료 기반</span>
           <span>•</span>
           <span>2026년 2월 분석</span>
           <span>•</span>

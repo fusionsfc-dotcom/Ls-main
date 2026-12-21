@@ -40,7 +40,7 @@ export function WeeklyCareReportPage({
   data,
   canonicalPath,
   deptLabel = '부서별 케어 연결 정보',
-  voicesLabel = '현장의 목소리 (환자 PVM)',
+  voicesLabel = '환자의 목소리',
 }: WeeklyCareReportPageProps) {
   const { meta, sections } = data;
   const canonical = `https://www.lsconsulting.co.kr${canonicalPath}`;
@@ -140,13 +140,13 @@ export function WeeklyCareReportPage({
           <section className="mt-14">
             <ReportSectionTitle>데이터 분포</ReportSectionTitle>
             <WeeklyCareDonutChart
-              title={isStrategy ? '접점별 환자 니즈 사례 분포' : '치료 단계별 PVM 분포'}
+              title={isStrategy ? '접점별 환자 니즈 사례 분포' : '치료 단계별 환자 경험 자료 분포'}
               data={overviewChartData}
             />
             <p className="mt-4 text-xs text-gray-500 leading-relaxed">
               {isStrategy
-                ? '※ 접점별 건수는 본 리포트에 인용된 PVM 사례 수입니다. 5대 암종 전체 1,300여 건 DB와는 집계 기준이 다릅니다.'
-                : '※ 단계별 건수는 PVM 데이터셋 전체 분포이며, 아래 인용문은 이번 주 대표 사례입니다.'}
+                ? '※ 접점별 건수는 본 리포트에 인용된 환자 경험 사례 수입니다. 5대 암종 전체 1,300여 건 DB와는 집계 기준이 다릅니다.'
+                : '※ 단계별 건수는 환자 경험 자료 전체 분포이며, 아래 인용문은 이번 주 대표 사례입니다.'}
             </p>
           </section>
         )}
@@ -155,7 +155,7 @@ export function WeeklyCareReportPage({
           <ReportSectionTitle>{isStrategy ? '접점 개요' : '치료 단계 개요'}</ReportSectionTitle>
           <EmotionGrid items={sectionGrid} />
           <p className="mt-4 text-xs text-gray-500 leading-relaxed">
-            ※ 비율은 본 리포트에 인용된 PVM 목소리 건수 기준이며, 전체 데이터셋 분포와는 다를 수 있습니다.
+            ※ 비율은 본 리포트에 인용된 환자 인용 건수 기준이며, 전체 데이터셋 분포와는 다를 수 있습니다.
           </p>
         </section>
 
@@ -190,7 +190,7 @@ export function WeeklyCareReportPage({
                             <StrategyBlock
                               key={`${voice.ref}-${voice.quote.slice(0, 24)}`}
                               type={voice.ref}
-                              title={needLabel || '환자 PVM'}
+                              title={needLabel || '환자 경험 자료'}
                               body={voice.quote}
                               color={accent}
                             />
@@ -252,7 +252,7 @@ export function WeeklyCareReportPage({
         </section>
 
         <footer className="mt-16 pt-8 text-xs leading-relaxed" style={{ borderTop: '1px solid var(--navy-100)', color: 'var(--navy-400)' }}>
-          본 리포트는 환자 실제 목소리(PVM)를 단계별로 정리한 정보 자료입니다. LS AX 컨설팅 · 암환자 케어 콘텐츠 /
+          본 리포트는 환자의 실제 목소리를 단계별로 정리한 정보 자료입니다. LS AX 컨설팅 · 암환자 케어 콘텐츠 /
           lsconsulting.co.kr
         </footer>
       </div>

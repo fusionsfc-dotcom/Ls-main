@@ -46,7 +46,7 @@ export function StomachCancerReport() {
     <div className="min-h-screen bg-white pt-20">
       <Helmet>
         <title>위암 환자 니즈 분석 리포트 | LS AX Consulting</title>
-        <meta name="description" content="2026년 2월 위암 환자 PVM 데이터 기반 수술 후 식이 관리, 체중 감소, 덤핑 증후군 등 회복 과정 니즈 분석." />
+        <meta name="description" content="2026년 2월 위암 환자 경험 자료 기반 수술 후 식이 관리, 체중 감소, 덤핑 증후군 등 회복 과정 니즈 분석." />
         
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="article" />
@@ -78,7 +78,7 @@ export function StomachCancerReport() {
         </h1>
         
         <p className="text-xl mb-8" style={{ color: '#666666' }}>
-          PVM 데이터 기반 회복 전략 인사이트
+          환자 경험 자료 기반 회복 전략 인사이트
         </p>
         
         <div className="flex flex-wrap gap-4 text-sm pb-8 border-b" style={{ color: '#666666' }}>

@@ -15,6 +15,10 @@
   scroll-margin-top: 6rem;
 }
 
+.free-diagnosis .med-button {
+  min-height: 44px;
+}
+
 .diagnosis-columns {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -37,7 +41,14 @@
 .diagnosis-form fieldset {
   min-width: 0;
   display: grid;
-  gap: 8px;
+  gap: 16px;
+}
+
+.diagnosis-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  scroll-margin-block: 5rem 1rem;
 }
 
 .diagnosis-form label {
@@ -47,13 +58,33 @@
 .diagnosis-form input,
 .diagnosis-form select {
   width: 100%;
+  min-width: 0;
   min-height: 48px;
-  margin-bottom: 8px;
   padding: 8px 12px;
   border: 1px solid #8594b2;
   border-radius: 8px;
   background: #fff;
   font-size: 16px;
+}
+
+.diagnosis-field :is(input, select)[aria-invalid="true"] {
+  border-color: #a33544;
+}
+
+.diagnosis-field-hint,
+.diagnosis-field-error {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.diagnosis-field-hint {
+  color: #495b7a;
+}
+
+.diagnosis-field-error {
+  color: #a33544;
+  font-weight: 650;
 }
 
 .diagnosis-form fieldset .med-button {
@@ -67,6 +98,18 @@
 .diagnosis-status {
   margin: 12px 0;
   line-height: 1.6;
+  scroll-margin-top: 5rem;
+}
+
+.diagnosis-status:empty {
+  margin: 0;
+}
+
+.diagnosis-status-error:not(:empty) {
+  padding: 10px 12px;
+  border-left: 3px solid #a33544;
+  background: #fff1f4;
+  color: #791f2f;
 }
 
 .diagnosis-group-title {
@@ -157,6 +200,7 @@
   color: var(--diagnosis-ink);
   font-size: clamp(18px, 2vw, 28px);
   font-weight: 750;
+  white-space: nowrap;
 }
 
 .diagnosis-vat {
@@ -185,5 +229,29 @@
   .diagnosis-work-areas,
   .diagnosis-example dl {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 460px) {
+  .diagnosis-package-grid {
+    gap: 8px;
+  }
+
+  .diagnosis-package-grid li {
+    padding-inline: 12px;
+  }
+
+  .diagnosis-price {
+    font-size: clamp(16px, 4.2vw, 18px);
+  }
+
+  .diagnosis-form .med-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 350px) {
+  .diagnosis-package-grid {
+    grid-template-columns: 1fr;
   }
 }

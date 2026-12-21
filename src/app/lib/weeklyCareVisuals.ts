@@ -54,7 +54,7 @@ export function getSectionEmotionGrid(sections: WeeklyCareSection[]): EmotionGri
     return {
       pct: totalVoices > 0 ? `${Math.round((section.voices.length / totalVoices) * 100)}%` : '—',
       title,
-      keywords: `PVM ${section.voices.length}건 · 연결 ${section.departments.length}건`,
+      keywords: `환자 경험 자료 ${section.voices.length}건 · 연결 ${section.departments.length}건`,
       colorBg: style.colorBg,
       colorText: style.colorText,
       colorSub: style.colorSub,
@@ -70,7 +70,7 @@ export function buildKpiItems(data: WeeklyCareReportData) {
 
   if (isStrategy) {
     return [
-      { num: `${meta.totalCases.toLocaleString()}건`, label: 'PVM 니즈 신호', color: 'blue' as const },
+      { num: `${meta.totalCases.toLocaleString()}건`, label: '환자 요구 신호', color: 'blue' as const },
       { num: `${sections.length}개`, label: '병원 준비 접점', color: 'teal' as const },
       { num: `${totalVoices}건`, label: '환자 니즈 사례', color: 'amber' as const },
       { num: `${totalDepts}개`, label: '실행 준비 포인트', color: 'coral' as const },
@@ -81,7 +81,7 @@ export function buildKpiItems(data: WeeklyCareReportData) {
   const topStage = [...stages].sort((a, b) => b.count - a.count)[0];
 
   return [
-    { num: `${meta.totalCases.toLocaleString()}건`, label: 'PVM 분석 건수', color: 'blue' as const },
+    { num: `${meta.totalCases.toLocaleString()}건`, label: '환자 경험 분석 건수', color: 'blue' as const },
     {
       num: topStage ? `${topStage.count}건` : `${sections.length}단계`,
       label: topStage ? `최다 ${topStage.label}` : '치료 단계',

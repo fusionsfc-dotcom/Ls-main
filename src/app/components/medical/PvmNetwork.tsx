@@ -129,10 +129,10 @@ export function PvmNetwork({ variant = 'hero', tone = 'care' }: Props) {
     document.addEventListener('visibilitychange',visibility);resize();
     return ()=>{elapsed.current=time;cancelAnimationFrame(raf);observer.disconnect();layoutObserver.disconnect();intersection.disconnect();host.removeEventListener('pointermove',move);host.removeEventListener('pointerleave',leave);document.removeEventListener('visibilitychange',visibility);};
   },[paused,variant,tone]);
-  return <figure className={`pvm-network pvm-network-${variant}`} data-paused={paused} ref={frame} aria-label="PVM 실제 문서 연결 구조를 입체적으로 재구성한 배경">
+  return <figure className={`pvm-network pvm-network-${variant}`} data-paused={paused} ref={frame} aria-label="환자 경험 연구 문서의 연결 구조를 입체적으로 표현한 그림">
     <div className="pvm-network-stage">
       <img className={`pvm-network-fallback ${ready?'is-ready':''}`} src="/images/optimized-v1/pvm-network.svg" width="1200" height="700" alt="" aria-hidden="true" decoding="async" fetchPriority="high" /><canvas ref={canvas} aria-hidden="true"/>
     </div>
-    <figcaption><div><strong>PVM KNOWLEDGE NETWORK</strong><span>실제 문서 연결 구조 · 시각적 재구성</span></div></figcaption>
+    <figcaption><div><strong>환자 경험 자료 연결망</strong><span>실제 문서 연결 구조 · 시각적 재구성</span></div></figcaption>
   </figure>;
 }

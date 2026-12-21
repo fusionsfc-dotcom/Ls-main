@@ -59,7 +59,7 @@ export function CancerJourneyExecutionManual() {
     <div className="min-h-screen bg-white">
       <SEO 
         title="암요양 재활 2차병원 환자여정 실행 매뉴얼 | LS AX 컨설팅"
-        description="PVM 데이터 기반 암환자 요양·재활 의료서비스 설계 및 실행 전략 리포트"
+        description="환자 경험 자료 기반 암환자 요양·재활 의료서비스 설계 및 실행 전략 리포트"
         url="https://www.lsconsulting.co.kr/report/cancer-journey-execution-manual"
       />
 
@@ -88,7 +88,7 @@ export function CancerJourneyExecutionManual() {
         </h1>
         
         <p className="text-xl mb-8 leading-relaxed" style={{ color: '#0F2B46', opacity: 0.7 }}>
-          PVM 1,190건 데이터 분석을 기반으로<br />
+          환자 경험 자료 1,190건 분석을 기반으로<br />
           암환자의 전체 여정을 재설계한 실행 전략 보고서
         </p>
 
@@ -524,7 +524,7 @@ export function CancerJourneyExecutionManual() {
               border: '2px solid #0F2B46'
             }}
           >
-            PVM 기반 전략 상담 신청
+            환자 경험 자료 기반 전략 상담 신청
           </Link>
         </div>
       </section>

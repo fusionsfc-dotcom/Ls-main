@@ -25,7 +25,7 @@ export function ReportHero({
       <div className="max-w-4xl mx-auto px-4 py-10 sm:py-12">
         <div className="mb-6">
           <span className="inline-block text-[10px] sm:text-xs font-semibold tracking-wide border border-white/35 rounded-full px-3 py-1">
-            {disease} PVM 리포트
+            {disease} 환자 경험 리포트
           </span>
         </div>
         <h1

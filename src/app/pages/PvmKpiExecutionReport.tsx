@@ -266,7 +266,7 @@ export function PvmKpiExecutionReport() {
         
         <h1 className="text-4xl lg:text-5xl font-bold mb-4 leading-tight" style={{ color: '#222222' }}>
           암요양 및 재활 병원을 위한<br />
-          PVM 기반 KPI 실행 설계 보고서
+          환자 경험 자료 기반 KPI 실행 설계 보고서
         </h1>
         
         <p className="text-2xl mb-8" style={{ color: '#666666' }}>
@@ -274,7 +274,7 @@ export function PvmKpiExecutionReport() {
         </p>
         
         <div className="flex flex-wrap gap-4 text-sm pb-8 border-b" style={{ color: '#666666' }}>
-          <span>PVM 1,190건 분석 기반</span>
+          <span>환자 경험 자료 1,190건 분석 기반</span>
           <span>•</span>
           <span>2026년 2월</span>
           <span>•</span>
@@ -290,7 +290,7 @@ export function PvmKpiExecutionReport() {
         
         <div className="p-8 rounded-lg report-editorial-panel" style={{ backgroundColor: '#F7F7F7' }}>
           <p className="text-lg leading-relaxed" style={{ color: '#222222' }}>
-            PVM 전체 데이터 분석 결과, 암환자와 보호자는 치료 자체보다 <strong>상태 해석, 시간 구조, 부작용 관리, 생활 회복, 행정 안정성</strong>을 반복적으로 질문하고 있습니다.
+            환자 경험 자료 전체 분석 결과, 암환자와 보호자는 치료 자체보다 <strong>상태 해석, 시간 구조, 부작용 관리, 생활 회복, 행정 안정성</strong>을 반복적으로 질문하고 있습니다.
           </p>
           <div className="my-6 h-px bg-gray-300"></div>
           <p className="text-lg leading-relaxed" style={{ color: '#222222' }}>
@@ -438,7 +438,7 @@ export function PvmKpiExecutionReport() {
           
           <div className="p-6 rounded-lg text-center report-editorial-panel" style={{ backgroundColor: '#F7F7F7' }}>
             <div className="text-4xl font-bold mb-2" style={{ color: '#0F2B46' }}>1,190건</div>
-            <div className="text-sm" style={{ color: '#666666' }}>PVM 데이터 분석</div>
+            <div className="text-sm" style={{ color: '#666666' }}>환자 경험 자료 분석</div>
           </div>
         </div>
       </section>

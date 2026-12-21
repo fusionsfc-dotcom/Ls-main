@@ -8,7 +8,7 @@ const NAVY_900 = '#0F2B46';
 
 const title = "유방암 환자의 88%는 '불안'하지만 경험공유로 서로를 치료한다";
 const description =
-  '2026년 4월 1주 유방암 커뮤니티 200건 심층분석. 네이버 카페 암 환자 커뮤니티 기반 PVM 인사이트 리포트(Executive Summary, 데이터 시각화, 부서별 실행 초점, 니즈 TOP5).';
+  '2026년 4월 1주 유방암 커뮤니티 200건 심층분석. 네이버 카페 암 환자 커뮤니티의 경험을 분석한 리포트(Executive Summary, 데이터 시각화, 부서별 실행 초점, 니즈 TOP5).';
 
 export function BreastCancerCommunityReport202604() {
   const canonical = 'https://www.lsconsulting.co.kr/reports/breast-cancer-community-2026-04-w1';

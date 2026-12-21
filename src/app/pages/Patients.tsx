@@ -746,7 +746,7 @@ export function Patients() {
 
           <p className="text-center opacity-80 mb-12">
             남겨주신 질문은 익명으로 처리되며,<br />
-            PVM 데이터 분석에 반영됩니다.
+            환자 경험 자료 분석에 반영됩니다.
           </p>
 
           <form onSubmit={handleQuestionSubmit} className="patient-reading-panel bg-white p-8 lg:p-12 text-gray-900">
@@ -944,7 +944,7 @@ export function Patients() {
                     </div>
                   </div>
                   <span className="text-sm leading-relaxed" style={{ color: 'var(--navy-900)' }}>
-                    개인정보 수집 및 이용에 동의합니다. (수집 항목: 이메일, 암 종류, 치료 단계, 지역 / 목적: 질문 답변 및 PVM 데이터 분석 / 보관 기간: 3년)
+                    개인정보 수집 및 이용에 동의합니다. (수집 항목: 이메일, 암 종류, 치료 단계, 지역 / 목적: 질문 답변 및 환자 경험 자료 분석 / 보관 기간: 3년)
                   </span>
                 </label>
               </div>

@@ -152,7 +152,7 @@ export function PatientPersonaExecution() {
         },
         {
           title: '데이터 기반 상담 프로토콜 구축',
-          content: 'PVM 데이터 활용이 필요합니다'
+          content: '환자 경험 자료 활용이 필요합니다'
         }
       ]
     }
@@ -176,7 +176,7 @@ export function PatientPersonaExecution() {
         </p>
         
         <div className="flex flex-wrap gap-4 text-sm pb-8 border-b" style={{ color: '#666666' }}>
-          <span>PVM 전체 데이터 기반</span>
+          <span>환자 경험 전체 자료 기반</span>
           <span>•</span>
           <span>2026년 2월 분석</span>
           <span>•</span>
@@ -192,7 +192,7 @@ export function PatientPersonaExecution() {
         
         <div className="p-8 rounded-lg mb-8 report-editorial-panel" style={{ backgroundColor: '#F7F7F7' }}>
           <p className="text-lg leading-relaxed mb-4" style={{ color: '#222222' }}>
-            PVM 전체 <strong>1,190건 분석 결과</strong>, 암환자와 보호자의 질문은 치료 정보 중심이 아니었습니다.
+            환자 경험 자료 전체 <strong>1,190건 분석 결과</strong>, 암환자와 보호자의 질문은 치료 정보 중심이 아니었습니다.
           </p>
           <p className="text-lg leading-relaxed" style={{ color: '#222222' }}>
             그들은 다음을 반복적으로 확인하고 있습니다:
@@ -360,7 +360,7 @@ export function PatientPersonaExecution() {
         <div className="grid md:grid-cols-3 gap-6">
           <div className="p-6 rounded-lg text-center report-editorial-panel" style={{ backgroundColor: '#F7F7F7' }}>
             <div className="text-4xl font-bold mb-2" style={{ color: '#0F2B46' }}>1,190건</div>
-            <div className="text-sm" style={{ color: '#666666' }}>PVM 전체 데이터</div>
+            <div className="text-sm" style={{ color: '#666666' }}>환자 경험 전체 자료</div>
           </div>
           
           <div className="p-6 rounded-lg text-center report-editorial-panel" style={{ backgroundColor: '#F7F7F7' }}>

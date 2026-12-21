@@ -118,7 +118,7 @@ export function ReportDetail() {
             className="inline-block px-4 py-2 rounded-full text-sm mb-6 border"
             style={{ borderColor: '#3A6FF8', color: '#3A6FF8' }}
           >
-            {report.category ?? 'PVM INSIGHT REPORT'}
+            {report.category ?? '환자 경험 리포트'}
           </div>
 
           <h1 className="text-4xl lg:text-5xl font-bold mb-6 leading-tight text-white whitespace-pre-line">
@@ -193,7 +193,7 @@ export function ReportDetail() {
             </div>
           )}
 
-          {/* PVM 메타 정보 */}
+          {/* 환자 경험 자료 메타 정보 */}
           {(report.pvm_data_count || report.pvm_period) && (
             <div
               className="flex flex-wrap items-center gap-6 p-6 rounded-xl border text-sm"
@@ -239,7 +239,7 @@ export function ReportDetail() {
             우리 병원에 맞는 분석이 필요하신가요?
           </h2>
           <p className="text-gray-300 mb-8">
-            PVM 데이터 기반 맞춤 컨설팅을 신청하세요.
+            환자 경험 자료 기반 맞춤 컨설팅을 신청하세요.
           </p>
           <Link
             to="/consultation"

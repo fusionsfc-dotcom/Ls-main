@@ -346,7 +346,7 @@ export function RadarArt() {
           })}
           <motion.g {...pop(on, 0.6)}>
             <rect x="468" y="120" width="138" height="56" rx="14" fill={N900} />
-            <text x="484" y="143" fontSize="10.5" fill={N300} fontWeight="700">PVM ANALYSIS</text>
+            <text x="484" y="143" fontSize="10.5" fill={N300} fontWeight="700">환자 경험 분석</text>
             <text x="484" y="163" fontSize="15" fill="#fff" fontWeight="800">13개 분석 축</text>
           </motion.g>
           <motion.g {...pop(on, 0.8)}>

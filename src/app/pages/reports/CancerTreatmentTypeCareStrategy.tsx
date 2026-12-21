@@ -238,7 +238,7 @@ export function CancerTreatmentTypeCareStrategy() {
       <section className="pt-32 pb-20 px-8 lg:px-16" style={{ background: 'linear-gradient(135deg, #0E1B3D 0%, #0F2B46 100%)' }}>
         <div className="max-w-[1200px] mx-auto">
           <div className="inline-block px-4 py-2 rounded-full text-sm mb-6 border" style={{ borderColor: '#3A6FF8', color: '#3A6FF8' }}>
-            PVM INSIGHT REPORT
+            환자 경험 리포트
           </div>
           
           <h1 className="text-4xl lg:text-6xl font-bold mb-6 leading-tight text-white">
@@ -268,11 +268,11 @@ export function CancerTreatmentTypeCareStrategy() {
         </div>
       </section>
 
-      {/* PVM 핵심 진단 섹션 */}
+      {/* 환자 경험 자료 핵심 진단 섹션 */}
       <section className="py-20 px-8 lg:px-16" style={{ backgroundColor: '#F8F9FA' }}>
         <div className="max-w-[1200px] mx-auto">
           <h2 className="text-3xl lg:text-4xl font-bold mb-12 text-center" style={{ color: '#0E1B3D' }}>
-            PVM 데이터가 보여준 현실
+            환자 경험 자료가 보여준 현실
           </h2>
           
           <div className="grid md:grid-cols-3 gap-8 mb-12">
@@ -294,7 +294,7 @@ export function CancerTreatmentTypeCareStrategy() {
           {/* 데이터 블록 추가 */}
           <div className="mb-12 p-8 rounded-2xl bg-white border-2 report-editorial-panel" style={{ borderColor: '#3A6FF8' }}>
             <h3 className="text-xl font-bold mb-6" style={{ color: '#0F2B46' }}>
-              최근 PVM DB 2월 분석 기준
+              최근 환자 경험 자료 2월 분석 기준
             </h3>
             <div className="grid md:grid-cols-4 gap-6">
               {pvmDataStats.map((stat, idx) => (
@@ -781,7 +781,7 @@ export function CancerTreatmentTypeCareStrategy() {
               className="inline-flex items-center justify-center px-8 py-4 rounded-lg font-semibold transition-all hover:bg-[#0F2B46] hover:text-white border-2"
               style={{ borderColor: '#0F2B46', color: '#0F2B46' }}
             >
-              PVM 데이터 기반 컨설팅 문의
+              환자 경험 자료 기반 컨설팅 문의
             </Link>
           </div>
         </div>

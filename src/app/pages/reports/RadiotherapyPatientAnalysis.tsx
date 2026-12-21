@@ -201,7 +201,7 @@ export function RadiotherapyPatientAnalysis() {
       <section className="pt-32 pb-20 px-8 lg:px-16" style={{ background: 'linear-gradient(135deg, #0E1B3D 0%, #0F2B46 100%)' }}>
         <div className="max-w-[1200px] mx-auto">
           <div className="inline-block px-4 py-2 rounded-full text-sm mb-6 border" style={{ borderColor: '#3A6FF8', color: '#3A6FF8' }}>
-            PVM INSIGHT REPORT
+            환자 경험 리포트
           </div>
           
           <h1 className="text-4xl lg:text-6xl font-bold mb-6 leading-tight text-white">
@@ -211,7 +211,7 @@ export function RadiotherapyPatientAnalysis() {
           
           <p className="text-xl lg:text-2xl mb-8 leading-relaxed text-gray-300">
             방사선치료 중 환자와 보호자가 실제로 반복하는 질문을<br />
-            PVM 데이터 기반으로 분석했습니다.<br />
+            환자 경험 자료 기반으로 분석했습니다.<br />
             <br />
             2차 암요양·재활병원이<br />
             부서별로 어떻게 대응해야 하는지<br />
@@ -229,17 +229,17 @@ export function RadiotherapyPatientAnalysis() {
               className="inline-flex items-center justify-center px-8 py-4 rounded-lg font-semibold transition-all hover:bg-white hover:text-[#0F2B46] border-2"
               style={{ borderColor: '#FFFFFF', color: '#FFFFFF' }}
             >
-              PVM 데이터 기반 컨설팅 문의
+              환자 경험 자료 기반 컨설팅 문의
             </Link>
           </div>
         </div>
       </section>
 
-      {/* PVM 핵심 진단 섹션 */}
+      {/* 환자 경험 자료 핵심 진단 섹션 */}
       <section className="py-20 px-8 lg:px-16" style={{ backgroundColor: '#F8F9FA' }}>
         <div className="max-w-[1200px] mx-auto">
           <h2 className="text-3xl lg:text-4xl font-bold mb-12 text-center" style={{ color: '#0E1B3D' }}>
-            PVM 핵심 진단
+            환자 경험 자료 핵심 진단
           </h2>
           
           <div className="grid md:grid-cols-3 gap-8 mb-12">
@@ -409,7 +409,7 @@ export function RadiotherapyPatientAnalysis() {
               className="inline-flex items-center justify-center px-8 py-4 rounded-lg font-semibold transition-all hover:bg-[#0F2B46] hover:text-white border-2"
               style={{ borderColor: '#0F2B46', color: '#0F2B46' }}
             >
-              PVM 데이터 기반 컨설팅 문의
+              환자 경험 자료 기반 컨설팅 문의
             </Link>
           </div>
         </div>

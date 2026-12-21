@@ -655,7 +655,7 @@ export function CancerAnxietyVoiceExecution() {
               border: '2px solid #0F2B46'
             }}
           >
-            PVM 기반 전략 상담 신청
+            환자 경험 자료 기반 전략 상담 신청
           </Link>
         </div>
       </section>

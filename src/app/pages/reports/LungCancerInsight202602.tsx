@@ -335,7 +335,7 @@ export function LungCancerInsight202602() {
               className="px-8 py-4 font-semibold rounded-lg border-2 transition-all hover:bg-opacity-5"
               style={{ borderColor: '#0F2B46', color: '#0F2B46', backgroundColor: 'transparent' }}
             >
-              PVM 기반 전략 상담 신청
+              환자 경험 자료 기반 전략 상담 신청
             </Link>
           </div>
         </div>

@@ -92,7 +92,7 @@ export function LungCancerReport202603() {
         </section>
 
         <section>
-          <SectionTitle>환자 목소리 — 이달의 주요 PVM</SectionTitle>
+          <SectionTitle>환자 목소리 — 이달의 주요 질문</SectionTitle>
           <VoiceCarousel voices={carouselVoices} />
         </section>
 
@@ -141,7 +141,7 @@ export function LungCancerReport202603() {
         </div>
 
         <footer className="pt-4 border-t border-gray-100 text-center text-xs text-gray-500">
-          LS AX 컨설팅 | 2026년 3월 PVM 분석 | 폐암 환자 커뮤니티 160건
+          LS AX 컨설팅 | 2026년 3월 환자 경험 분석 | 폐암 환자 커뮤니티 160건
         </footer>
       </div>
     </div>

@@ -59,7 +59,7 @@ export function ColonCancerReport() {
         </h1>
         
         <p className="text-xl mb-8" style={{ color: '#666666' }}>
-          PVM 데이터 기반 장 기능 회복 전략
+          환자 경험 자료 기반 장 기능 회복 전략
         </p>
         
         <div className="flex flex-wrap gap-4 text-sm pb-8 border-b" style={{ color: '#666666' }}>

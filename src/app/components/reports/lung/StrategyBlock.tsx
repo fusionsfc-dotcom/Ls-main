@@ -16,7 +16,7 @@ function voiceToCard(voice: string): PatientVoice {
   }
   return {
     text: t,
-    category: 'PVM 인용',
+    category: '환자 목소리 인용',
     tags: [],
     emotion: '',
   };

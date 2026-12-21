@@ -22,7 +22,7 @@ export function Strategy() {
             환자 데이터에서 시작하는 시스템입니다
           </h1>
           <p className="text-xl lg:text-2xl mt-8 max-w-3xl leading-relaxed opacity-70" style={{ color: 'var(--navy-900)' }}>
-            LS AX 컨설팅은 국내 최대 암 환자 니즈 분석 DB(PVM™)를 기반으로<br />
+            LS AX 컨설팅은 암 환자의 필요를 분석한 자료를 기반으로<br />
             병원의 의료서비스·조직·운영 구조를 재설계합니다.
           </p>
         </div>
@@ -34,7 +34,7 @@ export function Strategy() {
           <div className="relative h-[500px] w-full">
             <img
               src={topImageUrl}
-              alt="PVM 환자 경험 분석과 병원 전략 연결 구조 도식"
+              alt="환자 경험 분석을 병원 전략에 반영하는 구조"
               className="w-full h-full object-cover"
             />
           </div>
@@ -63,7 +63,7 @@ export function Strategy() {
                   </h3>
                 </div>
                 <p className="text-lg leading-relaxed opacity-70 pl-16" style={{ color: 'var(--navy-900)' }}>
-                  PVM™ 환자 니즈 DB를 기반으로<br />
+                  환자 니즈 자료를 기반으로<br />
                   질환·치료 단계·증상별 환자 결핍을 도출합니다.
                 </p>
               </div>
@@ -163,18 +163,18 @@ export function Strategy() {
         </div>
       </section>
 
-      {/* Patient Journey Section - PVM 기반 환자 여정 재설계 모델 */}
+      {/* Patient Journey Section - 환자 경험 자료 기반 환자 여정 재설계 모델 */}
       <section className="py-32 px-8 lg:px-16" style={{ backgroundColor: 'white' }}>
         <div className="max-w-[1400px] mx-auto">
           <h2 
             className="text-3xl lg:text-4xl mb-12 tracking-tight"
             style={{ color: 'var(--navy-900)' }}
           >
-            PVM 기반 환자 여정 재설계 모델
+            환자 경험 자료 기반 환자 여정 재설계 모델
           </h2>
           
           <p className="text-lg mb-20 opacity-70 max-w-3xl" style={{ color: 'var(--navy-900)' }}>
-            각 단계마다 환자 실제 행동 → PVM 분석 결과 → 병원 적용 전략으로 구성됩니다
+            각 단계마다 환자 실제 행동 → 환자 경험 분석 결과 → 병원 적용 전략으로 구성됩니다
           </p>
 
           {/* Step 1: 정보 탐색 */}
@@ -196,7 +196,7 @@ export function Strategy() {
                 </p>
               </div>
               <div>
-                <div className="text-sm mb-2 font-bold opacity-60" style={{ color: 'var(--navy-900)' }}>PVM 분석</div>
+                <div className="text-sm mb-2 font-bold opacity-60" style={{ color: 'var(--navy-900)' }}>환자 경험 분석</div>
                 <p className="text-base leading-relaxed" style={{ color: 'var(--navy-900)' }}>
                   3~4회차 항암 환자 불안 키워드 급증<br />
                   "요양병원 선택 기준" 반복 질문
@@ -232,7 +232,7 @@ export function Strategy() {
                 </p>
               </div>
               <div>
-                <div className="text-sm mb-2 font-bold opacity-60" style={{ color: 'var(--navy-900)' }}>PVM 분석</div>
+                <div className="text-sm mb-2 font-bold opacity-60" style={{ color: 'var(--navy-900)' }}>환자 경험 분석</div>
                 <p className="text-base leading-relaxed" style={{ color: 'var(--navy-900)' }}>
                   상담 후 '설명 부족' 리뷰 빈도 분석
                 </p>
@@ -267,7 +267,7 @@ export function Strategy() {
                 </p>
               </div>
               <div>
-                <div className="text-sm mb-2 font-bold opacity-60" style={{ color: 'var(--navy-900)' }}>PVM 분석</div>
+                <div className="text-sm mb-2 font-bold opacity-60" style={{ color: 'var(--navy-900)' }}>환자 경험 분석</div>
                 <p className="text-base leading-relaxed" style={{ color: 'var(--navy-900)' }}>
                   식단·운동·심리 불안 질문 증가
                 </p>
@@ -302,7 +302,7 @@ export function Strategy() {
                 </p>
               </div>
               <div>
-                <div className="text-sm mb-2 font-bold opacity-60" style={{ color: 'var(--navy-900)' }}>PVM 분석</div>
+                <div className="text-sm mb-2 font-bold opacity-60" style={{ color: 'var(--navy-900)' }}>환자 경험 분석</div>
                 <p className="text-base leading-relaxed" style={{ color: 'var(--navy-900)' }}>
                   감정 변화 패턴 추적
                 </p>
@@ -335,7 +335,7 @@ export function Strategy() {
                 </p>
               </div>
               <div>
-                <div className="text-sm mb-2 font-bold opacity-60" style={{ color: 'var(--navy-900)' }}>PVM 분석</div>
+                <div className="text-sm mb-2 font-bold opacity-60" style={{ color: 'var(--navy-900)' }}>환자 경험 분석</div>
                 <p className="text-base leading-relaxed" style={{ color: 'var(--navy-900)' }}>
                   브랜드 신뢰 요인 분석
                 </p>
