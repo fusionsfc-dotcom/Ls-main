@@ -1,6 +1,3 @@
-import html2canvas from 'html2canvas';
-import { jsPDF } from 'jspdf';
-
 export interface PDFOptions {
   filename: string;
   elementId?: string;
@@ -18,6 +15,11 @@ export async function generatePDF(options: PDFOptions): Promise<void> {
       alert('PDF 생성 대상 요소를 찾을 수 없습니다.');
       return;
     }
+
+    const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
+      import('html2canvas'),
+      import('jspdf'),
+    ]);
 
     // 제외할 요소들을 임시로 숨김
     const excludedElements: Array<{ element: HTMLElement; originalDisplay: string }> = [];
