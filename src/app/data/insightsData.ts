@@ -23,6 +23,23 @@ export const insightsData: InsightItem[] = [
   "domain": "healthcare",
   "medicalBoard": "hospital-ax",
   "category": "병원·헬스케어 AI·AX",
+  "title": "병원 AI 일일 동향 | 진료기록·영상 협약·현장 안전",
+  "date": "2026.12.22",
+  "publishedAt": "2026-12-22",
+  "excerpt": "전자의무기록에 붙는 AI 도구, 병원의 직원 제안, 영상 도입 협약과 간호 현장의 안전 요구를 살펴봅니다. 가입 수, 연구 지표, 구축 계획을 실제 환자 성과와 구분했습니다.",
+  "readTime": "일일 동향 · 5분",
+  "highlights": [
+    "국내 병원 업무 개선·전자의무기록 연동",
+    "영상 협약과 데이터 연계 계획",
+    "간호 현장의 AI 안전 요구"
+  ],
+  "isFeatured": true,
+  "link": "/reports/hospital-ax/ls-ax-hospital-2026-12-22.html"
+},
+{
+  "domain": "healthcare",
+  "medicalBoard": "hospital-ax",
+  "category": "병원·헬스케어 AI·AX",
   "title": "병원 AI 일일 동향 | 진료기록·상담전화·병원 간 협력",
   "date": "2026.12.18",
   "publishedAt": "2026-12-18",
