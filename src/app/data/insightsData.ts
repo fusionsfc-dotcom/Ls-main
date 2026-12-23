@@ -23,6 +23,23 @@ export const insightsData: InsightItem[] = [
   "domain": "healthcare",
   "medicalBoard": "hospital-ax",
   "category": "병원·헬스케어 AI·AX",
+  "title": "병원 AI 일일 동향 | 영상 판독 보조·운영 AI·현장 안전",
+  "date": "2026.12.23",
+  "publishedAt": "2026-12-23",
+  "excerpt": "흉부 X선 AI 클라우드 변경 허가, 응급 뇌 CT 협력 모델, 수술실 운영 AI와 간호 현장의 안전 요구를 살펴봅니다. 계약·연구·설문·수가 제도의 실제 적용 범위를 구분했습니다.",
+  "readTime": "일일 동향 · 5분",
+  "highlights": [
+    "흉부 X선 클라우드 변경 허가와 응급 뇌 CT 연구",
+    "수술실 운영 AI와 간호 현장의 안전 요구",
+    "미국 외래 수가 구분과 실제 보장 범위"
+  ],
+  "isFeatured": true,
+  "link": "/reports/hospital-ax/ls-ax-hospital-2026-12-23.html"
+},
+{
+  "domain": "healthcare",
+  "medicalBoard": "hospital-ax",
+  "category": "병원·헬스케어 AI·AX",
   "title": "병원 AI 일일 동향 | 진료기록·영상 협약·현장 안전",
   "date": "2026.12.22",
   "publishedAt": "2026-12-22",
