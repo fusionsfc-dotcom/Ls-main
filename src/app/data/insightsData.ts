@@ -23,6 +23,23 @@ export const insightsData: InsightItem[] = [
   "domain": "healthcare",
   "medicalBoard": "hospital-ax",
   "category": "병원·헬스케어 AI·AX",
+  "title": "병원 AI 일일 동향 | 현장 중심 AI 개발·검증·연구데이터",
+  "date": "2026.12.24",
+  "publishedAt": "2026-12-24",
+  "excerpt": "병원 직원 주도 AI 개발, 분당차병원 인재 양성, 명지병원 기록 AI 협약, 영상 AI 통합, 연구데이터와 보건의료 R&D를 살펴봅니다.",
+  "readTime": "일일 동향 · 5분",
+  "highlights": [
+    "직원 중심 AI 도구 개발과 검토 절차",
+    "진료기록 AI 협약과 영상 통합",
+    "보건의료 연구데이터·AI 관리"
+  ],
+  "isFeatured": true,
+  "link": "/reports/hospital-ax/ls-ax-hospital-2026-12-24.html"
+},
+{
+  "domain": "healthcare",
+  "medicalBoard": "hospital-ax",
+  "category": "병원·헬스케어 AI·AX",
   "title": "병원 AI 일일 동향 | 영상 판독 보조·운영 AI·현장 안전",
   "date": "2026.12.23",
   "publishedAt": "2026-12-23",
