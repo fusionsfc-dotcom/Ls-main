@@ -23,6 +23,23 @@ export const insightsData: InsightItem[] = [
   "domain": "healthcare",
   "medicalBoard": "hospital-ax",
   "category": "병원·헬스케어 AI·AX",
+  "title": "병원 AI 일일 동향 | 대화 안전성·예외 처리·비대면진료",
+  "date": "2026.12.25",
+  "publishedAt": "2026-12-25",
+  "excerpt": "다회차 의료 AI 안전성 연구, 병원 AI 시범사업의 중단과 확대, 비대면진료 제도 시행 및 병원 현장 사례를 검토합니다.",
+  "readTime": "일일 동향 · 6분",
+  "highlights": [
+    "의료 AI 다회차 대화 안전성 연구",
+    "병원 AI 시범사업 중단과 예외 처리",
+    "비대면진료 시행 및 국내외 도입 사례"
+  ],
+  "isFeatured": true,
+  "link": "/reports/hospital-ax/ls-ax-hospital-2026-12-25.html"
+},
+{
+  "domain": "healthcare",
+  "medicalBoard": "hospital-ax",
+  "category": "병원·헬스케어 AI·AX",
   "title": "병원 AI 일일 동향 | 현장 중심 AI 개발·검증·연구데이터",
   "date": "2026.12.24",
   "publishedAt": "2026-12-24",
