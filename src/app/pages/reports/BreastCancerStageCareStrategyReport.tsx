@@ -291,17 +291,17 @@ export function BreastCancerStageCareStrategyReport() {
       </header>
 
       <div id="pdf-content">
-        <section className="pt-32 pb-20 px-8 lg:px-16" style={{ background: 'linear-gradient(135deg, #0E1B3D 0%, #0F2B46 100%)' }}>
+        <section className="ls-cancer-cover max-w-[1200px] mx-auto">
           <div className="max-w-[1200px] mx-auto">
-            <div className="inline-block px-4 py-2 rounded-full text-sm mb-6 border" style={{ borderColor: BLUE, color: BLUE }}>
+            <div className="ls-cancer-cover-label">
               PVM INSIGHT REPORT
             </div>
-            <h1 className="text-4xl lg:text-6xl font-bold mb-6 leading-tight text-white">
+            <h1>
               유방암 환자 니즈 기반
               <br />
               치료 단계별 케어 전략
             </h1>
-            <p className="text-xl lg:text-2xl mb-8 leading-relaxed text-gray-300">
+            <p className="text-xl lg:text-2xl mb-8 leading-relaxed ls-cancer-cover-muted">
               2026년 3월 620건의 데이터 분석 결과
               <br />
               환자는 치료보다 “치료를 버티는 방법”을 더 많이 묻고 있습니다.
@@ -311,27 +311,27 @@ export function BreastCancerStageCareStrategyReport() {
               <br />
               병원의 실제 운영 전략을 재정의합니다.
             </p>
-            <div className="mt-14 pt-10 border-t border-white/25">
+            <div className="mt-14 pt-10 border-t ls-cancer-cover-rule">
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
                 {HERO_KPIS.map((k, i) => (
                   <div
                     key={k.label}
-                    className={`text-center lg:text-left ${i > 0 ? 'lg:border-l lg:border-white/20 lg:pl-6' : ''}`}
+                    className={`text-center lg:text-left ${i > 0 ? 'lg:border-l ls-cancer-cover-rule lg:pl-6' : ''}`}
                   >
-                    <div className="text-3xl sm:text-4xl font-bold text-white tabular-nums">
+                    <div className="text-3xl sm:text-4xl font-bold tabular-nums">
                       {k.value}
                       {k.unit ? <span className="text-2xl sm:text-3xl font-bold ml-0.5">{k.unit}</span> : null}
                     </div>
-                    <div className="text-xs sm:text-sm text-gray-400 mt-2 leading-snug">{k.label}</div>
+                    <div className="text-xs sm:text-sm ls-cancer-cover-muted mt-2 leading-snug">{k.label}</div>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="flex items-center space-x-4 text-sm mb-12 text-gray-400 mt-12">
+            <div className="flex items-center space-x-4 text-sm mb-12 ls-cancer-cover-muted mt-12">
               <span>Last Updated: 2026.04</span>
             </div>
             <div className="flex flex-col sm:flex-row gap-4">
-              <button onClick={handleDownload} className="inline-flex items-center justify-center px-8 py-4 rounded-lg font-semibold transition-all hover:opacity-90" style={{ backgroundColor: BLUE, color: 'white' }}>
+              <button onClick={handleDownload} className="ls-cancer-cover-action inline-flex items-center justify-center px-8 py-4 rounded-lg font-semibold transition-all">
                 리포트 다운로드
               </button>
             </div>

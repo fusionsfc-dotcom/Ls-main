@@ -1,3 +1,4 @@
+import { applyStaticCancerCover, hasCancerReportCover, isCancerReport, isStaticCancerReport, readCancerCoverStyles } from './static-cancer-report-cover';
 import { sharePreview } from '../src/app/data/sharePreview';
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
@@ -63,6 +64,10 @@ export async function prerenderMarketingPages(root: string) {
       for(const value of [report.publishedAt,report.updatedAt].filter(Boolean))if(!/^\d{4}-\d{2}-\d{2}(?:T.*(?:Z|[+-]\d{2}:\d{2}))?$/.test(value)||!Number.isFinite(Date.parse(value)))throw new Error('Invalid publication date: '+report.link);
     }
     const marketing=render.renderPublicMarketingPages(),reports=render.renderReportPages();
+    const cancerPaths=new Set(render.insightsData.filter(isCancerReport).map((report: {link: string})=>report.link));
+    for(const report of reports){
+      if(cancerPaths.has(report.path)&&!hasCancerReportCover(report.body,false))throw new Error('Cancer report title needs a shared cover: '+report.path);
+    }
     const reportCss=readdirSync(path.join(dist,'assets')).filter(f=>f.endsWith('.css')&&!template.includes('/assets/'+f)).map(f=>`<link rel="stylesheet" href="/assets/${f}"/>`).join('');
     for(const report of reports)report.head+=reportCss;
     const all=[...marketing,...reports];
@@ -83,6 +88,7 @@ export async function prerenderMarketingPages(root: string) {
     const publications=render.insightsData;
     // Static reports run outside React, including when displayed inside the detail iframe.
     const animationCss=readFileSync(path.join(root,'src/styles/ax-motion.css'),'utf8');
+    const coverCss=readCancerCoverStyles(root);
     const reportMotion=await build({
       stdin:{contents:"import {observeReveals} from './src/app/components/experience/scrollReveal'; observeReveals(document.body);",resolveDir:root},
       bundle:true,write:false,platform:'browser',format:'iife',target:'es2020',minify:true
@@ -108,6 +114,10 @@ export async function prerenderMarketingPages(root: string) {
       const relatedCss=readFileSync(path.join(root,'src/app/components/reports/related-reports.css'),'utf8');
       html=html.replace('</head>',`<style id="ls-related-styles">${relatedCss}</style></head>`);
       html=html.replace(/<body(\s[^>]*)?>/i,tag=>tag.includes('class=')?tag.replace(/class=(["'])/,'class=$1ax-report-motion '):tag.replace('<body','<body class="ax-report-motion"'));
+      if(isStaticCancerReport(report)){
+        if(!hasCancerReportCover(html,true))throw new Error('Cancer report title needs a shared cover: '+report.link);
+        html=applyStaticCancerCover(html,coverCss);
+      }
       html=html.replace('</head>',`<style id="ls-page-motion">${animationCss}</style><script defer src="/assets/${animationFile}"></script></head>`);
       html=html.replace('</main>',`</main>${render.renderRelatedReports(report.link)}`);
       writeFileSync(target,html);

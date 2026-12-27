@@ -1,0 +1,173 @@
+/* React covers and the static cancer articles use the same palette and typography. */
+:is(.ls-cancer-cover, body.ls-cancer-article main > .hero) {
+  --cover-ink: #f7faff;
+  --cover-muted: #d8e4f6;
+  --cover-accent: #e2eaff;
+  --cover-border: #4d6490;
+  --cover-label-bg: #23385b;
+  --cover-aside-bg: #192b4b;
+  --cover-action-bg: #e2ebff;
+  --cover-action-ink: #172b50;
+  --cover-gutter: clamp(1.25rem, 4.4vw, 3.5rem);
+  /* The edge uses the exact LS symbol gradient, with deeper tints across the reading area. */
+  --cover-brand: linear-gradient(112deg, #26a9c5, #5683ef 40%, #8e6fe8 72%, #bb7acb);
+  background: var(--cover-brand) top / 100% 5px no-repeat,
+    radial-gradient(ellipse at 96% -18%, rgba(86, 131, 239, .26), transparent 62%),
+    radial-gradient(ellipse at 112% 110%, rgba(142, 111, 232, .32), transparent 62%),
+    linear-gradient(116deg, #0f293c, #182c50 46%, #231d47);
+  border: 1px solid var(--cover-border);
+  border-radius: 1.25rem;
+  box-shadow: none;
+  box-sizing: border-box;
+  color: var(--cover-ink);
+  padding: var(--cover-gutter);
+}
+
+:is(.ls-cancer-cover, body.ls-cancer-article main > .hero) h1 {
+  color: var(--cover-ink);
+  font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  font-size: clamp(1.75rem, 1.05rem + 2.65vw, 3.25rem);
+  font-weight: 750;
+  letter-spacing: -.043em;
+  line-height: 1.24;
+  margin: .75rem 0 1rem;
+  max-width: 24ch;
+  overflow-wrap: anywhere;
+  text-shadow: none;
+  text-wrap: pretty;
+  word-break: keep-all;
+}
+
+:is(.ls-cancer-cover, body.ls-cancer-article main > .hero) h1 em {
+  color: inherit;
+  font-size: inherit;
+  font-style: inherit;
+}
+
+.ls-cancer-cover-label,
+body.ls-cancer-article main > .hero :is(.eyebrow, .eyebrow.mint) {
+  align-self: start;
+  background: var(--cover-label-bg);
+  border: 1px solid var(--cover-border);
+  border-radius: 999px;
+  color: var(--cover-accent);
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .045em;
+  line-height: 1.45;
+  max-width: 100%;
+  padding: .375rem .7rem;
+}
+
+.ls-cancer-cover :is(.ls-cancer-cover-muted, p),
+body.ls-cancer-article main > .hero :is(p, .hero-desc, .lede, .meta, .hero-foot > span, .hero-foot p small, .issue-stamp b) {
+  color: var(--cover-muted);
+}
+
+.ls-cancer-cover .ls-cancer-cover-rule { border-color: var(--cover-border); }
+
+.ls-cancer-cover .ls-cancer-cover-action {
+  background: var(--cover-action-bg);
+  color: var(--cover-action-ink);
+}
+
+.ls-cancer-cover .ls-cancer-cover-action:hover { background: #fff; }
+
+body.ls-cancer-article main > .hero > .wrap { width: min(100%, 68rem); }
+
+body.ls-cancer-article main > .hero .hero-top {
+  align-items: center;
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3.75rem);
+  grid-template-columns: minmax(0, 1fr) minmax(13rem, .43fr);
+  padding-bottom: 0;
+}
+
+body.ls-cancer-article main > .hero .hero-top:has(+ .hero-foot) {
+  padding-bottom: 1.5rem;
+}
+
+body.ls-cancer-article main > .hero :is(.hero-desc, .lede) {
+  font-size: clamp(.9375rem, .83rem + .45vw, 1.125rem);
+  line-height: 1.75;
+  max-width: 50ch;
+}
+
+body.ls-cancer-article main > .hero .hero-aside {
+  background: var(--cover-aside-bg);
+  border: 1px solid var(--cover-border);
+  border-radius: 1rem;
+  box-shadow: 0 .625rem 1.625rem rgba(9, 16, 35, .18);
+  display: block;
+  margin: 0;
+  min-width: 0;
+  padding: clamp(1.125rem, 2.4vw, 1.75rem);
+}
+
+body.ls-cancer-article main > .hero .hero-aside > .eyebrow { margin: 0; }
+
+body.ls-cancer-article main > .hero .hero-aside :is(.big-date, h2) {
+  color: var(--cover-ink);
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+body.ls-cancer-article main > .hero .hero-aside .big-date {
+  font-family: inherit;
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -.036em;
+  line-height: 1.32;
+  margin: .75rem 0;
+}
+
+body.ls-cancer-article main > .hero .hero-aside .big-date span { color: var(--cover-muted); }
+
+body.ls-cancer-article main > .hero .hero-aside p {
+  font-size: .9375rem;
+  line-height: 1.65;
+  margin: .625rem 0;
+}
+
+body.ls-cancer-article main > .hero .hero-aside a {
+  border-color: var(--cover-border);
+  color: var(--cover-accent);
+  font-size: .875rem;
+  padding: .625rem 0;
+}
+
+body.ls-cancer-article main > .hero .hero-pills { flex-wrap: wrap; }
+
+body.ls-cancer-article main > .hero .hero-pills span {
+  background: var(--cover-label-bg);
+  border-color: var(--cover-border);
+  color: var(--cover-accent);
+  font-size: .75rem;
+}
+
+body.ls-cancer-article main > .hero :is(.hero-foot, .issue-stamp) { border-color: var(--cover-border); }
+
+.ls-cancer-cover :is(a, button):focus-visible,
+body.ls-cancer-article main > .hero a:focus-visible {
+  outline: 2px solid var(--cover-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  :is(.ls-cancer-cover, body.ls-cancer-article main > .hero) { border-radius: 1rem; }
+
+  body.ls-cancer-article main > .hero .hero-top { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media print {
+  :is(.ls-cancer-cover, body.ls-cancer-article main > .hero) {
+    --cover-ink: #162a48;
+    --cover-muted: #344b69;
+    --cover-accent: #304699;
+    --cover-border: #ccd7eb;
+    --cover-label-bg: #f1f4fc;
+    --cover-aside-bg: #fff;
+    background: #fff;
+  }
+}

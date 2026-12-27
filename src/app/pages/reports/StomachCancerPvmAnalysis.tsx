@@ -75,27 +75,27 @@ export function StomachCancerPvmAnalysis() {
       </header>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-16 px-8 lg:px-16">
-        <div className="max-w-[960px] mx-auto">
-          <div className="inline-block px-4 py-2 rounded-full text-sm mb-6" style={{ backgroundColor: '#0F2B46', color: 'white' }}>
+      <section className="ls-cancer-cover max-w-[960px] mx-auto">
+        <div>
+          <div className="ls-cancer-cover-label">
             Monthly Cancer Voice Report
           </div>
           
-          <h1 className="text-4xl lg:text-5xl font-bold mb-6 leading-tight" style={{ color: '#0E1B3D' }}>
+          <h1>
             2026년 2월간 위암 환자 질문 유형 분석 보고서
           </h1>
           
-          <p className="text-xl lg:text-2xl mb-4 leading-relaxed font-semibold" style={{ color: '#0F2B46' }}>
+          <p className="text-xl lg:text-2xl mb-4 leading-relaxed font-semibold">
             위암 환자는 치료보다 "관리의 확실성"을 원합니다
           </p>
 
-          <p className="text-lg lg:text-xl mb-8 leading-relaxed" style={{ color: '#0E1B3D', opacity: 0.7 }}>
+          <p className="text-lg lg:text-xl mb-8 leading-relaxed">
             최근 1개월 PVM 분석 결과,<br />
             위암 환자의 질문은 치료 자체보다<br />
             회복 과정의 불확실성에서 집중되었습니다.
           </p>
 
-          <div className="flex items-center space-x-4 text-sm" style={{ color: '#0E1B3D', opacity: 0.6 }}>
+          <div className="flex items-center space-x-4 text-sm ls-cancer-cover-muted">
             <span>February 2026</span>
             <span>•</span>
             <span>Monthly Cancer Voice Report</span>

@@ -1,5 +1,6 @@
 import { RelatedReports } from './RelatedReports';
 import './report-editorial.css';
+import './cancer-report-cover.css';
 import { InDetailSheet } from '../SheetContext';
 import { useContext, type ReactNode } from 'react';
 import { useLocation } from 'react-router';

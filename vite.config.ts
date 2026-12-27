@@ -1,9 +1,12 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import path from 'path'
+import { readFile } from 'node:fs/promises'
 import { bodyLimit, reportLimit } from './server/consult.js'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { prerenderMarketingPages } from './scripts/prerender'
+import { applyStaticCancerCover, isStaticCancerReport, readCancerCoverStyles } from './scripts/static-cancer-report-cover'
+import { insightsData } from './src/app/data/insightsData'
 
 const SITE_URL = 'https://www.lsconsulting.co.kr'
 
@@ -67,12 +70,34 @@ function devApiRoutes(env:Record<string,string>): Plugin {
   }
 }
 
+function devStaticCancerCovers(): Plugin {
+  const reports = new Set(insightsData.filter(isStaticCancerReport).map(report => report.link))
+  return {
+    name: 'ls-static-cancer-covers',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        const pathname = req.url?.split('?')[0]
+        if (req.method !== 'GET' || !pathname || !reports.has(pathname)) return next()
+        try {
+          const html = await readFile(path.join(__dirname, 'public', pathname.slice(1)), 'utf8')
+          res.setHeader('Content-Type', 'text/html; charset=utf-8')
+          res.end(applyStaticCancerCover(html, readCancerCoverStyles(__dirname)))
+        } catch (error) {
+          next(error)
+        }
+      })
+    },
+  }
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
 
   return {
     plugins: [
       devApiRoutes(env),
+      devStaticCancerCovers(),
       figmaAssetFallback(),
       { name: 'prerender-medical-marketing', apply: 'build', writeBundle: { sequential: true, order: 'post', handler: () => prerenderMarketingPages(__dirname) } },
       // The React and Tailwind plugins are both required for Make, even if

@@ -127,23 +127,23 @@ export function PatientDischargeTransferStructure() {
       </header>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-16 px-8 lg:px-16">
-        <div className="max-w-[960px] mx-auto">
-          <div className="inline-block px-4 py-2 rounded-full text-sm mb-6" style={{ backgroundColor: '#0F2B46', color: 'white' }}>
+      <section className="ls-cancer-cover max-w-[960px] mx-auto">
+        <div>
+          <div className="ls-cancer-cover-label">
             Healthcare Strategy Notes
           </div>
           
-          <h1 className="text-4xl lg:text-5xl font-bold mb-6 leading-tight" style={{ color: '#0E1B3D' }}>
+          <h1>
             환자는 왜 떠나는가<br />
             그리고 어떻게 머물게 할 것인가
           </h1>
           
-          <p className="text-xl lg:text-2xl mb-8 leading-relaxed" style={{ color: '#0F2B46', opacity: 0.9 }}>
+          <p className="text-xl lg:text-2xl mb-8 leading-relaxed">
             퇴원과 전원은 치료 실패 때문이 아니라<br />
             관리의 불확실성에서 시작됩니다.
           </p>
 
-          <div className="flex items-center space-x-4 text-sm mb-12" style={{ color: '#0E1B3D', opacity: 0.6 }}>
+          <div className="flex items-center space-x-4 text-sm mb-12 ls-cancer-cover-muted">
             <span>March 2026</span>
             <span>•</span>
             <span>Healthcare Strategy Notes</span>

@@ -97,21 +97,21 @@ export function ReportDetail() {
       </Helmet>
 
       {/* 리포트 헤더 */}
-      <section className="py-16 px-6 lg:px-8 max-w-[960px] mx-auto">
-        <div className="inline-block px-4 py-2 rounded-full text-white text-sm mb-6" style={{ backgroundColor: '#0F2B46' }}>
+      <section className="ls-cancer-cover max-w-[960px] mx-auto">
+        <div className="ls-cancer-cover-label">
           Monthly Cancer Voice Report
         </div>
         
-        <h1 className="text-4xl lg:text-5xl font-bold mb-4 leading-tight" style={{ color: '#222222' }}>
+        <h1>
           2026년 2월 폐암 환자<br />
           온라인 니즈 분석 보고서
         </h1>
         
-        <p className="text-xl mb-8" style={{ color: '#666666' }}>
+        <p className="text-xl mb-8">
           312건의 폐암 환자 보이스 분석
         </p>
         
-        <div className="flex flex-wrap gap-4 text-sm pb-8 border-b" style={{ color: '#666666' }}>
+        <div className="flex flex-wrap gap-4 text-sm pb-8 border-b ls-cancer-cover-rule ls-cancer-cover-muted">
           <span>PVM 데이터 기반</span>
           <span>•</span>
           <span>2026년 2월 분석</span>

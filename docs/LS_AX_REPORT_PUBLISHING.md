@@ -9,6 +9,12 @@
 - 승인된 글의 URL만 `src/app/constants/publicSampleReportLinks.ts`에 추가한다. 다른 보고서의 접근 정책은 변경하지 않는다.
 - `GuardedReportLink`는 공개 HTML 상세를 문서 탐색으로 연다. SPA 화면 안에 HTML 경로를 잘못 처리하지 않도록 한다.
 
+## 암 리포트 표지
+
+- 새 정적 암 리포트는 `<main>` 안에 `<section class="hero wrap">`을 두고, 그 안에 제목 `<h1>`을 넣는다. `src/app/data/insightsData.ts`에 공개 URL을 등록하면 빌드가 LS 표지 스타일을 적용한다.
+- 새 React 암 리포트는 공통 `ReportCover`를 사용한다. 기존 표지 구성이 필요한 경우 제목을 감싸는 영역에 `ls-cancer-cover` 클래스를 쓴다.
+- 빌드는 공개 암 리포트의 제목이 공통 표지 영역에 들어 있는지 검사한다. 제목이나 표지 영역이 빠져 빌드가 실패하면 해당 리포트의 마크업을 수정한다.
+
 ## 중복과 개정
 
 - 공개 식별자는 리포트 날짜와 공개 개정 번호다. `public/reports/daily/catalog.json`에 날짜·version·URL·SHA-256을 기록한다.

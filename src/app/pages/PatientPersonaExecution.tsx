@@ -168,21 +168,21 @@ export function PatientPersonaExecution() {
   return (
     <div id="report-content" className="min-h-screen bg-white pt-20">
       {/* HERO SECTION */}
-      <section className="py-16 px-6 lg:px-8 max-w-[960px] mx-auto">
-        <div className="inline-block px-4 py-2 rounded-full text-white text-sm mb-6" style={{ backgroundColor: '#0F2B46' }}>
+      <section className="ls-cancer-cover max-w-[960px] mx-auto">
+        <div className="ls-cancer-cover-label">
           Healthcare Strategy Research
         </div>
         
-        <h1 className="text-4xl lg:text-5xl font-bold mb-4 leading-tight" style={{ color: '#222222' }}>
+        <h1>
           암환자 및 보호자 질문 유형 기반<br />
           병원컨설팅 실행 보고서
         </h1>
         
-        <p className="text-2xl mb-8" style={{ color: '#666666' }}>
+        <p className="text-2xl mb-8">
           환자는 정보를 요구하지 않았고, 확신 구조를 원했습니다
         </p>
         
-        <div className="flex flex-wrap gap-4 text-sm pb-8 border-b" style={{ color: '#666666' }}>
+        <div className="flex flex-wrap gap-4 text-sm pb-8 border-b ls-cancer-cover-rule ls-cancer-cover-muted">
           <span>PVM 전체 데이터 기반</span>
           <span>•</span>
           <span>2026년 2월 분석</span>

@@ -87,22 +87,21 @@ export function CancerAnxietyVoiceExecution() {
       </div>
 
       {/* HERO SECTION */}
-      <header className="py-12 px-6 lg:px-8 max-w-[960px] mx-auto">
-        <div className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold mb-6" 
-             style={{ backgroundColor: '#0F2B46', color: 'white' }}>
+      <header className="ls-cancer-cover max-w-[960px] mx-auto">
+        <div className="ls-cancer-cover-label">
           Healthcare Strategy Report
         </div>
         
-        <h1 className="text-4xl lg:text-5xl font-bold mb-6 leading-tight" style={{ color: '#0F2B46' }}>
+        <h1>
           암환자 불안 점수 변화 추적 분석 보고서
         </h1>
         
-        <p className="text-xl mb-8 leading-relaxed" style={{ color: '#0F2B46', opacity: 0.7 }}>
+        <p className="text-xl mb-8 leading-relaxed">
           환자보이스를 기반으로<br />
           2차병원 각 부서의 실행 전략을 제시합니다.
         </p>
 
-        <div className="flex flex-wrap gap-4 text-sm" style={{ color: '#0F2B46', opacity: 0.6 }}>
+        <div className="flex flex-wrap gap-4 text-sm ls-cancer-cover-muted">
           <span>March 2026</span>
           <span>•</span>
           <span>20 min read</span>

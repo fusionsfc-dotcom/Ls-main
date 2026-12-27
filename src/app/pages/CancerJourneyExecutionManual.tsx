@@ -76,23 +76,22 @@ export function CancerJourneyExecutionManual() {
       </div>
 
       {/* HERO SECTION */}
-      <header className="py-12 px-6 lg:px-8 max-w-[960px] mx-auto">
-        <div className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold mb-6" 
-             style={{ backgroundColor: '#0F2B46', color: 'white' }}>
+      <header className="ls-cancer-cover max-w-[960px] mx-auto">
+        <div className="ls-cancer-cover-label">
           Healthcare Strategy Report
         </div>
         
-        <h1 className="text-4xl lg:text-5xl font-bold mb-6 leading-tight" style={{ color: '#0F2B46' }}>
+        <h1>
           암환자 요양·재활 2차병원을 위한<br />
           환자여정 기반 이상적 의료서비스 실행 매뉴얼
         </h1>
         
-        <p className="text-xl mb-8 leading-relaxed" style={{ color: '#0F2B46', opacity: 0.7 }}>
+        <p className="text-xl mb-8 leading-relaxed">
           PVM 1,190건 데이터 분석을 기반으로<br />
           암환자의 전체 여정을 재설계한 실행 전략 보고서
         </p>
 
-        <div className="flex flex-wrap gap-4 text-sm" style={{ color: '#0F2B46', opacity: 0.6 }}>
+        <div className="flex flex-wrap gap-4 text-sm ls-cancer-cover-muted">
           <span>March 2026</span>
           <span>•</span>
           <span>20 min read</span>

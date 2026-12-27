@@ -235,24 +235,24 @@ export function CancerTreatmentTypeCareStrategy() {
 
       <div id="pdf-content">
       {/* Hero Section */}
-      <section className="pt-32 pb-20 px-8 lg:px-16" style={{ background: 'linear-gradient(135deg, #0E1B3D 0%, #0F2B46 100%)' }}>
+      <section className="ls-cancer-cover max-w-[1200px] mx-auto">
         <div className="max-w-[1200px] mx-auto">
-          <div className="inline-block px-4 py-2 rounded-full text-sm mb-6 border" style={{ borderColor: '#3A6FF8', color: '#3A6FF8' }}>
+          <div className="ls-cancer-cover-label">
             PVM INSIGHT REPORT
           </div>
           
-          <h1 className="text-4xl lg:text-6xl font-bold mb-6 leading-tight text-white">
+          <h1>
             암치료 형태별<br />
             암요양·재활 맞춤 케어 전략
           </h1>
           
-          <p className="text-xl lg:text-2xl mb-8 leading-relaxed text-gray-300">
+          <p className="text-xl lg:text-2xl mb-8 leading-relaxed ls-cancer-cover-muted">
             수술·항암·방사선 치료 단계별<br />
             환자의 실제 질문 데이터를 기반으로<br />
             2차 암병원의 역할과 KPI 실행 전략을 제시합니다.
           </p>
 
-          <div className="flex items-center space-x-4 text-sm mb-12 text-gray-400">
+          <div className="flex items-center space-x-4 text-sm mb-12 ls-cancer-cover-muted">
             <span>Last Updated: 2026.02</span>
           </div>
 
@@ -260,7 +260,7 @@ export function CancerTreatmentTypeCareStrategy() {
           <div className="flex flex-col sm:flex-row gap-4">
             <Link
               to="/consultation"
-              className="inline-flex items-center justify-center px-8 py-4 rounded-lg font-semibold transition-all hover:bg-white border-2 border-white text-white hover:text-[#0E1B3D]"
+              className="inline-flex items-center justify-center px-8 py-4 rounded-lg font-semibold transition-all ls-cancer-cover-action"
             >
               우리 병원 맞춤 분석 신청
             </Link>

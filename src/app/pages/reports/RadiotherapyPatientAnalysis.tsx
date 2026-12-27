@@ -198,18 +198,18 @@ export function RadiotherapyPatientAnalysis() {
 
       <div id="pdf-content">
       {/* Hero Section */}
-      <section className="pt-32 pb-20 px-8 lg:px-16" style={{ background: 'linear-gradient(135deg, #0E1B3D 0%, #0F2B46 100%)' }}>
+      <section className="ls-cancer-cover max-w-[1200px] mx-auto">
         <div className="max-w-[1200px] mx-auto">
-          <div className="inline-block px-4 py-2 rounded-full text-sm mb-6 border" style={{ borderColor: '#3A6FF8', color: '#3A6FF8' }}>
+          <div className="ls-cancer-cover-label">
             PVM INSIGHT REPORT
           </div>
           
-          <h1 className="text-4xl lg:text-6xl font-bold mb-6 leading-tight text-white">
+          <h1>
             암종별 방사선치료<br />
             환자 질문 분석 리포트
           </h1>
           
-          <p className="text-xl lg:text-2xl mb-8 leading-relaxed text-gray-300">
+          <p className="text-xl lg:text-2xl mb-8 leading-relaxed ls-cancer-cover-muted">
             방사선치료 중 환자와 보호자가 실제로 반복하는 질문을<br />
             PVM 데이터 기반으로 분석했습니다.<br />
             <br />
@@ -218,7 +218,7 @@ export function RadiotherapyPatientAnalysis() {
             실행 체크리스트와 KPI 가이드를 제시합니다.
           </p>
 
-          <div className="flex items-center space-x-4 text-sm mb-12 text-gray-400">
+          <div className="flex items-center space-x-4 text-sm mb-12 ls-cancer-cover-muted">
             <span>Last Updated: 2026.03</span>
           </div>
 
@@ -226,8 +226,7 @@ export function RadiotherapyPatientAnalysis() {
           <div className="flex flex-col sm:flex-row gap-4">
             <Link
               to="/consultation"
-              className="inline-flex items-center justify-center px-8 py-4 rounded-lg font-semibold transition-all hover:bg-white hover:text-[#0F2B46] border-2"
-              style={{ borderColor: '#FFFFFF', color: '#FFFFFF' }}
+              className="inline-flex items-center justify-center px-8 py-4 rounded-lg font-semibold transition-all ls-cancer-cover-action"
             >
               PVM 데이터 기반 컨설팅 문의
             </Link>

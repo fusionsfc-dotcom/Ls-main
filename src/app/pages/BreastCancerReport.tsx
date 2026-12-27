@@ -56,20 +56,20 @@ export function BreastCancerReport() {
         url="https://www.lsconsulting.co.kr/disease/breast-cancer-report"
       />
       {/* HERO SECTION */}
-      <section className="py-16 px-6 lg:px-8 max-w-[960px] mx-auto">
-        <div className="inline-block px-4 py-2 rounded-full text-white text-sm mb-6" style={{ backgroundColor: '#0F2B46' }}>
+      <section className="ls-cancer-cover max-w-[960px] mx-auto">
+        <div className="ls-cancer-cover-label">
           Disease Insight Report
         </div>
         
-        <h1 className="text-4xl lg:text-5xl font-bold mb-4 leading-tight" style={{ color: '#222222' }}>
+        <h1>
           2026년 2월 유방암 환자 니즈 분석 리포트
         </h1>
         
-        <p className="text-xl mb-8" style={{ color: '#666666' }}>
+        <p className="text-xl mb-8">
           PVM 데이터 140건 기반 전략 인사이트
         </p>
         
-        <div className="flex flex-wrap gap-4 text-sm pb-8 border-b" style={{ color: '#666666' }}>
+        <div className="flex flex-wrap gap-4 text-sm pb-8 border-b ls-cancer-cover-rule ls-cancer-cover-muted">
           <span>2026년 2월 분석</span>
           <span>•</span>
           <span>140건 데이터</span>

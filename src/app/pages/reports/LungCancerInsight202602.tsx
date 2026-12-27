@@ -106,22 +106,22 @@ export function LungCancerInsight202602() {
       </header>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-16 px-8 lg:px-16">
-        <div className="max-w-[960px] mx-auto">
-          <div className="inline-block px-4 py-2 rounded-full text-sm mb-6" style={{ backgroundColor: '#0F2B46', color: 'white' }}>
+      <section className="ls-cancer-cover max-w-[960px] mx-auto">
+        <div>
+          <div className="ls-cancer-cover-label">
             Monthly Cancer Voice Report
           </div>
           
-          <h1 className="text-4xl lg:text-5xl font-bold mb-6 leading-tight" style={{ color: '#0E1B3D' }}>
+          <h1>
             2026년 2월 폐암 환자 니즈 분석 보고서
           </h1>
           
-          <p className="text-xl lg:text-2xl mb-8 leading-relaxed" style={{ color: '#0F2B46', opacity: 0.8 }}>
+          <p className="text-xl lg:text-2xl mb-8 leading-relaxed">
             치료 단계별 질문 패턴과<br />
             2차병원의 실행 전략
           </p>
 
-          <div className="flex items-center space-x-4 text-sm" style={{ color: '#0E1B3D', opacity: 0.6 }}>
+          <div className="flex items-center space-x-4 text-sm ls-cancer-cover-muted">
             <span>February 2026</span>
             <span>•</span>
             <span>15 min read</span>
