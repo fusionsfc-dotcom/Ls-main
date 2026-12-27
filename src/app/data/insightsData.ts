@@ -21,6 +21,23 @@ export interface InsightItem {
 export const insightsData: InsightItem[] = [
 {
   "domain": "healthcare",
+  "medicalBoard": "cancer-report",
+  "category": "LS AX 리포트",
+  "title": "LS AX 리포트 - 유방암 회복을 위한 림프부종·관절통 관리와 생활 지원",
+  "date": "2026.12.28",
+  "publishedAt": "2026-12-28",
+  "excerpt": "유방암 환자의 재활·영양·운동·마음건강과 의료비 지원, 2차 암병원의 부서별 실무 대응을 정리했습니다.",
+  "readTime": "종합 리포트",
+  "highlights": [
+    "유방암 림프부종·재활운동",
+    "항호르몬제 관절통·골소실 관리",
+    "영양·심리·의료비 지원"
+  ],
+  "isFeatured": true,
+  "link": "/reports/daily/ls-ax-2026-12-28.html"
+},
+{
+  "domain": "healthcare",
   "medicalBoard": "hospital-ax",
   "category": "병원·헬스케어 AI·AX",
   "title": "병원 AI 일일 동향 | 대화 안전성·예외 처리·비대면진료",
