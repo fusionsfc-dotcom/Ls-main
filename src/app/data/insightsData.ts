@@ -21,6 +21,23 @@ export interface InsightItem {
 export const insightsData: InsightItem[] = [
 {
   "domain": "healthcare",
+  "medicalBoard": "hospital-ax",
+  "category": "병원·헬스케어 AI·AX",
+  "title": "병원 AI 일일 동향 | 의무기록 자동화의 성과와 청구·추적 관리",
+  "date": "2026.12.28",
+  "publishedAt": "2026-12-28",
+  "excerpt": "진료기록 AI의 시간 절감과 청구 검증, 응급실 혼잡 예측, CT 우연 폐결절 추적, 신약개발 연합학습 및 치과 AI 동향을 점검합니다.",
+  "readTime": "일일 동향 · 6분",
+  "highlights": [
+    "진료기록 작성시간과 문서 길이",
+    "청구 정확성 및 환자 비용 안내",
+    "응급실·CT 추적·연합학습 사례"
+  ],
+  "isFeatured": true,
+  "link": "/reports/hospital-ax/ls-ax-hospital-2026-12-28.html"
+},
+{
+  "domain": "healthcare",
   "medicalBoard": "cancer-report",
   "category": "LS AX 리포트",
   "title": "LS AX 리포트 - 유방암 회복을 위한 림프부종·관절통 관리와 생활 지원",
