@@ -21,6 +21,23 @@ export interface InsightItem {
 export const insightsData: InsightItem[] = [
 {
   "domain": "healthcare",
+  "medicalBoard": "cancer-report",
+  "category": "LS AX 리포트",
+  "title": "LS AX 리포트 - 대장암 회복을 위한 운동 코칭·배변 재활·영양 관리",
+  "date": "2026.12.29",
+  "publishedAt": "2026-12-29",
+  "excerpt": "대장암 치료 후 운동 코칭 연구와 배변·장루·말초신경병증 관리, 단계별 영양 및 2차 암병원의 부서별 실행 전략을 살펴봅니다.",
+  "readTime": "종합 리포트",
+  "highlights": [
+    "대장암 구조화 운동·생존 연구",
+    "배변 재활·장루·신경병증 관리",
+    "단계별 영양·심리·의료비 안내"
+  ],
+  "isFeatured": true,
+  "link": "/reports/daily/ls-ax-2026-12-29.html"
+},
+{
+  "domain": "healthcare",
   "medicalBoard": "hospital-ax",
   "category": "병원·헬스케어 AI·AX",
   "title": "병원 AI 일일 동향 | 의무기록 자동화의 성과와 청구·추적 관리",
