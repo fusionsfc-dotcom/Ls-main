@@ -21,6 +21,23 @@ export interface InsightItem {
 export const insightsData: InsightItem[] = [
 {
   "domain": "healthcare",
+  "medicalBoard": "hospital-ax",
+  "category": "병원·헬스케어 AI·AX",
+  "title": "병원 AI 일일 동향 | 응급 이송·기록 오류·AI 안전성 검증",
+  "date": "2026.12.29",
+  "publishedAt": "2026-12-29",
+  "excerpt": "환자 안전 감지와 군 의료 문진 실증, 경기소방 AI 이송추천, 이집트 유방암 검진, 미국 인증 규칙 변경과 기록 오류 연구를 살펴봅니다.",
+  "readTime": "일일 동향 · 6분",
+  "highlights": [
+    "공간 감지·군 의료 문진·응급 이송 추천",
+    "국가 유방암 검진 AI 공급",
+    "HTI-5 변경·기록 오류와 안전 검증"
+  ],
+  "isFeatured": true,
+  "link": "/reports/hospital-ax/ls-ax-hospital-2026-12-29.html"
+},
+{
+  "domain": "healthcare",
   "medicalBoard": "cancer-report",
   "category": "LS AX 리포트",
   "title": "LS AX 리포트 - 대장암 회복을 위한 운동 코칭·배변 재활·영양 관리",
