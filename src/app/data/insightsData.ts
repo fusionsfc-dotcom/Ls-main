@@ -21,6 +21,23 @@ export interface InsightItem {
 export const insightsData: InsightItem[] = [
 {
   "domain": "healthcare",
+  "medicalBoard": "cancer-report",
+  "category": "LS AX 리포트",
+  "title": "LS AX 리포트 - 위암 수술 후 영양·덤핑증후군·근감소증 관리",
+  "date": "2026.12.30",
+  "publishedAt": "2026-12-30",
+  "excerpt": "위절제술 후 식사 적응, 덤핑증후군과 영양 결핍, 근력·골밀도 관리 및 2차 암병원의 부서별 회복 지원 전략을 정리합니다.",
+  "readTime": "종합 리포트",
+  "highlights": [
+    "위절제술 후 영양과 덤핑증후군",
+    "근감소증·골밀도와 재활운동",
+    "병원 부서별 관리·의료비 안내"
+  ],
+  "isFeatured": true,
+  "link": "/reports/daily/ls-ax-2026-12-30.html"
+},
+{
+  "domain": "healthcare",
   "medicalBoard": "hospital-ax",
   "category": "병원·헬스케어 AI·AX",
   "title": "병원 AI 일일 동향 | 응급 이송·기록 오류·AI 안전성 검증",
