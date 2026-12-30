@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-31",
+    "version": 1,
+    "title": "LS AX 리포트 - 간암 치료와 회복을 위한 간 기능·근감소증·영양 관리",
+    "path": "/reports/daily/ls-ax-2026-12-31.html",
+    "sha256": "fb9a793660d67189bc6b054e5410755d6b499002f8b0acdfd9b85cecb6d0b7e1"
+  },
+  {
     "date": "2026-12-30",
     "version": 1,
     "title": "LS AX 리포트 - 위암 수술 후 영양·덤핑증후군·근감소증 관리",

@@ -21,6 +21,23 @@ export interface InsightItem {
 export const insightsData: InsightItem[] = [
 {
   "domain": "healthcare",
+  "medicalBoard": "cancer-report",
+  "category": "LS AX 리포트",
+  "title": "LS AX 리포트 - 간암 치료와 회복을 위한 간 기능·근감소증·영양 관리",
+  "date": "2026.12.31",
+  "publishedAt": "2026-12-31",
+  "excerpt": "2026년 간세포암종 진료지침과 전신항암 심사기준, 근감소증 예방 운동·영양 관리, 부작용 대응 및 2차 암병원의 회복 지원 전략을 살펴봅니다.",
+  "readTime": "종합 리포트",
+  "highlights": [
+    "2026년 간암 진료지침·전신항암 심사기준",
+    "근감소증·LES 영양·재활운동",
+    "치료별 이상반응과 병원 회복 지원"
+  ],
+  "isFeatured": true,
+  "link": "/reports/daily/ls-ax-2026-12-31.html"
+},
+{
+  "domain": "healthcare",
   "medicalBoard": "hospital-ax",
   "category": "병원·헬스케어 AI·AX",
   "title": "병원 AI 일일 동향 | 병원 협업·의료 AI 급여 논의·전산 복구",
