@@ -21,6 +21,23 @@ export interface InsightItem {
 export const insightsData: InsightItem[] = [
 {
   "domain": "healthcare",
+  "medicalBoard": "hospital-ax",
+  "category": "병원·헬스케어 AI·AX",
+  "title": "병원 AI 일일 동향 | 병원 협업·의료 AI 급여 논의·전산 복구",
+  "date": "2026.12.30",
+  "publishedAt": "2026-12-30",
+  "excerpt": "인하대병원의 AI 협업 환경, 국내 일반병동 실증과 수가 논의, 해외 EHR 원무 연계 및 전산 장애 복구를 살펴봅니다.",
+  "readTime": "일일 동향 · 6분",
+  "highlights": [
+    "전 직원 AI 협업·일반병동 연구",
+    "의료 AI 급여 논의·EHR 원무 연계",
+    "AI 광고 규제·전산 복구"
+  ],
+  "isFeatured": true,
+  "link": "/reports/hospital-ax/ls-ax-hospital-2026-12-30.html"
+},
+{
+  "domain": "healthcare",
   "medicalBoard": "cancer-report",
   "category": "LS AX 리포트",
   "title": "LS AX 리포트 - 위암 수술 후 영양·덤핑증후군·근감소증 관리",
