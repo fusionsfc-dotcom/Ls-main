@@ -21,6 +21,23 @@ export interface InsightItem {
 export const insightsData: InsightItem[] = [
 {
   "domain": "healthcare",
+  "medicalBoard": "hospital-ax",
+  "category": "병원·헬스케어 AI·AX",
+  "title": "병원 AI 일일 동향 | 생성형 AI 보안·도입 후 평가·심사 혁신",
+  "date": "2026.12.31",
+  "publishedAt": "2026-12-31",
+  "excerpt": "서울성모병원 데이터 등급별 AI 활용 지침, 서울아산병원 도입 후 평가, 심평원 심사 혁신과 해외 의료데이터 보안 동향을 살펴봅니다.",
+  "readTime": "일일 동향 · 6분",
+  "highlights": [
+    "생성형 AI 데이터 등급·보안",
+    "의료 AI 사전·사후 평가와 심사 혁신",
+    "해외 보안·선별 연구·EMR 전환"
+  ],
+  "isFeatured": true,
+  "link": "/reports/hospital-ax/ls-ax-hospital-2026-12-31.html"
+},
+{
+  "domain": "healthcare",
   "medicalBoard": "cancer-report",
   "category": "LS AX 리포트",
   "title": "LS AX 리포트 - 간암 치료와 회복을 위한 간 기능·근감소증·영양 관리",
