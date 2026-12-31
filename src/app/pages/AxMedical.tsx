@@ -42,7 +42,7 @@ export function AxMedical() {
     <section className="med-section" id="inquiry-demo" aria-labelledby="demo-heading">
       <div className="med-wrap">
         <span className="demo-label">개발 중인 흐름 · 예시 화면</span>
-        <h2 id="demo-heading">보호자가 입원 문의를 하고 답을 받기까지</h2>
+        <h2 id="demo-heading">환자와 보호자가 입원 문의를 하고 답을 받기까지</h2>
         <p className="med-lead">가상의 상담 사례입니다. 문의를 접수해도 입원이 확정되지는 않습니다. 병상과 비용, 입원 가능 여부는 병원 담당자가 별도로 확인합니다.</p>
         <ol className="inquiry-scenes">
           {scenes.map(({icon: Icon, app, title, message, status}, index) => (
