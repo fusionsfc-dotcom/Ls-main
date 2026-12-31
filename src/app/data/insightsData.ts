@@ -21,6 +21,23 @@ export interface InsightItem {
 export const insightsData: InsightItem[] = [
 {
   "domain": "healthcare",
+  "medicalBoard": "cancer-report",
+  "category": "LS AX 리포트",
+  "title": "LS AX 리포트 - 폐암 치료와 회복을 위한 호흡재활·영양·폐렴 조기대응",
+  "date": "2027.01.01",
+  "publishedAt": "2027-01-01",
+  "excerpt": "폐암 환자의 호흡재활과 고단백 영양, 치료별 폐렴 위험 신호 및 2차 암병원의 다학제 회복 지원 전략을 살펴봅니다.",
+  "readTime": "종합 리포트",
+  "highlights": [
+    "폐암 수술 전후 및 비수술 호흡재활",
+    "암악액질·고단백 영양 관리",
+    "방사선·면역관련폐렴 대응과 병원 회복 지원"
+  ],
+  "isFeatured": true,
+  "link": "/reports/daily/ls-ax-2027-01-01.html"
+},
+{
+  "domain": "healthcare",
   "medicalBoard": "hospital-ax",
   "category": "병원·헬스케어 AI·AX",
   "title": "병원 AI 일일 동향 | 생성형 AI 보안·도입 후 평가·심사 혁신",
