@@ -81,7 +81,7 @@ export const hospitalProjects: HospitalProject[] = [{
 }, {
   id: 'beautiful',
   name: '뷰티풀한방병원',
-  category: '한방병원',
+  category: '컨설팅 · 홈페이지 · 온라인 홍보',
   tags: ['홍보·경영지원'],
   image: { src: '/images/optimized-v1/bt-960.webp', srcSet: '/images/optimized-v1/bt-480.webp 480w, /images/optimized-v1/bt-768.webp 768w, /images/optimized-v1/bt-960.webp 960w, /images/optimized-v1/bt-1280.webp 1280w', alt: '뷰티풀한방병원 사진' },
   website: 'https://www.btful.co.kr/',
@@ -100,6 +100,17 @@ export const hospitalProjects: HospitalProject[] = [{
   image: { src: '/images/optimized-v1/nature.webp', srcSet: '/images/optimized-v1/nature.webp 590w', alt: '네이처요양병원 전경' },
   website: 'https://www.naturehospital.co.kr/',
   records: [{ scope: '홈페이지 제작, 온라인 홍보대행' }]
+}, {
+  id: 'heungdeok-woori',
+  name: '흥덕우리요양병원',
+  category: '홈페이지, 온라인 홍보',
+  tags: ['홍보·경영지원'],
+  image: {
+    src: '/images/optimized-v1/heungdeok-woori.webp',
+    srcSet: '/images/optimized-v1/heungdeok-woori.webp 474w',
+    alt: '흥덕우리요양병원 전경'
+  },
+  records: [{ scope: '홈페이지 제작과 온라인 홍보' }]
 }];
 
 const featuredIds = ['seoul-healing', 'rusk-seoul', 'beautiful'];

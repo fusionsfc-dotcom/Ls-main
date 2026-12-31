@@ -22,12 +22,13 @@ const banners = [
   ],
   ['digital', '병원 업무의 AI 전환', 'AI 상담과 AI 오피스', 'AI 상담과 AI 오피스는 어떻게 쓰나요?'],
 ];
-const projects = [
+const projects: [id: string, detail?: string][] = [
   ['seoul-healing', '개원 기획 · 홍보 · 경영지원'],
   ['happy', '의료 AX · 환자용 웹과 앱'],
-  ['beautiful', 'AI 최적화 홈페이지 구축'],
+  ['beautiful'],
   ['nature', '홈페이지 제작 · 온라인 홍보대행'],
   ['rusk-seoul', '암병동 유치 · 직원 교육'],
+  ['heungdeok-woori'],
 ];
 const services = [
   [
@@ -228,7 +229,7 @@ function Work() {
                 </span>
               </span>
               <b>{product ? '해피라이프케어' : project?.name}</b>
-              <small>{detail}</small>
+              <small>{detail ?? project?.category}</small>
             </Link>
           );
         })}
