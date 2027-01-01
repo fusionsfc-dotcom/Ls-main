@@ -1,4 +1,5 @@
 export const PUBLIC_SAMPLE_REPORT_LINKS = [
+  '/reports/daily/ls-ax-2027-01-02.html',
   '/reports/daily/ls-ax-2027-01-01.html',
   '/reports/daily/ls-ax-2026-12-31.html',
   '/reports/daily/ls-ax-2026-12-30.html',

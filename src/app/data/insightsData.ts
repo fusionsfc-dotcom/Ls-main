@@ -21,6 +21,23 @@ export interface InsightItem {
 export const insightsData: InsightItem[] = [
 {
   "domain": "healthcare",
+  "medicalBoard": "cancer-report",
+  "category": "LS AX 리포트",
+  "title": "LS AX 리포트 - 갑상선암 수술 후 경부·음성 재활과 호르몬 관리",
+  "date": "2027.01.02",
+  "publishedAt": "2027-01-02",
+  "excerpt": "갑상선암 환자의 경부·음성 재활, 저요오드식과 호르몬제 복용, 저칼슘혈증 대응 및 2차 암병원의 회복 지원 전략을 살펴봅니다.",
+  "readTime": "종합 리포트",
+  "highlights": [
+    "수술 후 경부·음성·연하 재활",
+    "갑상선호르몬제·저요오드식 관리",
+    "저칼슘혈증 대응과 병원 회복 지원"
+  ],
+  "isFeatured": true,
+  "link": "/reports/daily/ls-ax-2027-01-02.html"
+},
+{
+  "domain": "healthcare",
   "medicalBoard": "hospital-ax",
   "category": "병원·헬스케어 AI·AX",
   "title": "병원 AI 일일 동향 | AI 전화 상담·재활로봇·임상 안전",
