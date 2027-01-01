@@ -21,6 +21,23 @@ export interface InsightItem {
 export const insightsData: InsightItem[] = [
 {
   "domain": "healthcare",
+  "medicalBoard": "hospital-ax",
+  "category": "병원·헬스케어 AI·AX",
+  "title": "병원 AI 일일 동향 | AI 전화 상담·재활로봇·임상 안전",
+  "date": "2027.01.01",
+  "publishedAt": "2027-01-01",
+  "excerpt": "병원 AI 전화 상담과 재활로봇 도입, 임상영양 검증, 아부다비 응급 이송, 에이전트 보안과 2027년 의료 AI 규제를 살펴봅니다.",
+  "readTime": "일일 동향 · 6분",
+  "highlights": [
+    "병원 전화 상담 AI와 재활로봇 공급",
+    "임상영양 검증 및 응급 이송 지표",
+    "AI 에이전트 권한 관리·2027년 규제"
+  ],
+  "isFeatured": true,
+  "link": "/reports/hospital-ax/ls-ax-hospital-2027-01-01.html"
+},
+{
+  "domain": "healthcare",
   "medicalBoard": "cancer-report",
   "category": "LS AX 리포트",
   "title": "LS AX 리포트 - 폐암 치료와 회복을 위한 호흡재활·영양·폐렴 조기대응",
